@@ -92,7 +92,7 @@ export const RoundTransition: React.FC<RoundTransitionProps> = ({
 
   return (
     <div
-      className={`mt-4 rounded-[6px] bg-[#1B1D22] border-2 ${accentBorder} p-4 sm:p-5 space-y-4`}
+      className={`w-full max-w-2xl rounded-[8px] bg-[#1B1D22] border-2 ${accentBorder} p-4 sm:p-5 space-y-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.75)]`}
     >
       {/* Top verdict */}
       <div className="flex flex-wrap items-start justify-between gap-3">

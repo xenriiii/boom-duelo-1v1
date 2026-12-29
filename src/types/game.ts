@@ -161,7 +161,7 @@ export const TAUNT_PRESETS = [
 
 export const BET_OPTIONS = [0, 100, 250, 500] as const;
 
-export const INTRO_CINEMATIC_MS = 1350;
+export const INTRO_CINEMATIC_MS = 2800;
 export const BETTING_DURATION_MS = 10000;
 export const MAX_GADGET_SLOTS = 3;
 
