@@ -137,7 +137,7 @@ export const Lobby: React.FC<LobbyProps> = ({
             <div className="mb-5 px-3 py-2 rounded-[5px] bg-[#18221F] border border-wireGreen/50 flex items-center justify-between gap-2 text-[11px]">
               <span className="inline-flex items-center gap-2 font-mono uppercase tracking-wider text-wireGreen">
                 <span className="w-2 h-2 rounded-full bg-wireGreen animate-pulse" />
-                ENLACE DIRECTO P2P ACTIVO
+                SERVIDOR EN TIEMPO REAL ACTIVO
               </span>
               <span className="font-mono text-[10px] text-muted">SIN REGISTRO</span>
             </div>
