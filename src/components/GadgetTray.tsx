@@ -8,6 +8,7 @@ import {
   Wrench,
   X,
   Zap,
+  type LucideIcon,
 } from 'lucide-react';
 import {
   GADGET_META,
@@ -29,7 +30,7 @@ export interface GadgetTrayProps {
   playClick: () => void;
 }
 
-const GADGET_ICONS: Record<GadgetType, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+const GADGET_ICONS: Record<GadgetType, LucideIcon> = {
   remote_snip: Scissors,
   adrenaline: Magnet,
   shield_fuse: Shield,
