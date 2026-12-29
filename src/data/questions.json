@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "q1",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿Cuál de estos colores NO aparece en la bandera olímpica?",
+    "options": [
+      { "text": "Naranja", "isCorrect": true },
+      { "text": "Verde", "isCorrect": false },
+      { "text": "Negro", "isCorrect": false },
+      { "text": "Amarillo", "isCorrect": false }
+    ],
+    "explanation": "Los cinco aros olímpicos son azul, amarillo, negro, verde y rojo sobre fondo blanco; el naranja no forma parte de ella."
+  },
+  {
+    "id": "q2",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿Qué instrumento musical tiene exactamente 88 teclas en su versión estándar moderna?",
+    "options": [
+      { "text": "Acordeón", "isCorrect": false },
+      { "text": "Piano", "isCorrect": true },
+      { "text": "Clave", "isCorrect": false },
+      { "text": "Órgano Hammond", "isCorrect": false }
+    ],
+    "explanation": "El piano moderno estándar cuenta con 88 teclas: 52 blancas y 36 negras."
+  },
+  {
+    "id": "q3",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿Qué famoso pintor español fue el autor de 'El Guernica'?",
+    "options": [
+      { "text": "Salvador Dalí", "isCorrect": false },
+      { "text": "Joan Miró", "isCorrect": false },
+      { "text": "Pablo Picasso", "isCorrect": true },
+      { "text": "Diego Velázquez", "isCorrect": false }
+    ],
+    "explanation": "Pablo Picasso pintó 'El Guernica' en 1937 como denuncia del bombardeo sobre la localidad vasca."
+  },
+  {
+    "id": "q4",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿De qué país es originario el plato tradicional conocido como 'feijoada'?",
+    "options": [
+      { "text": "Argentina", "isCorrect": false },
+      { "text": "Colombia", "isCorrect": false },
+      { "text": "Perú", "isCorrect": false },
+      { "text": "Brasil", "isCorrect": true }
+    ],
+    "explanation": "La feijoada es uno de los platos nacionales más emblemáticos de Brasil, elaborado con frijoles negros y carne de cerdo."
+  },
+  {
+    "id": "q5",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿Cuántas piezas tiene cada jugador sobre el tablero al empezar una partida de ajedrez?",
+    "options": [
+      { "text": "16 piezas", "isCorrect": true },
+      { "text": "12 piezas", "isCorrect": false },
+      { "text": "18 piezas", "isCorrect": false },
+      { "text": "20 piezas", "isCorrect": false }
+    ],
+    "explanation": "Cada bando inicia una partida de ajedrez con 16 piezas: 8 peones, 2 torres, 2 caballos, 2 alfiles, 1 dama y 1 rey."
+  },
+  {
+    "id": "q6",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿Qué idioma es el más hablado del mundo por número de hablantes nativos?",
+    "options": [
+      { "text": "Inglés", "isCorrect": false },
+      { "text": "Chino mandarín", "isCorrect": true },
+      { "text": "Español", "isCorrect": false },
+      { "text": "Hindi", "isCorrect": false }
+    ],
+    "explanation": "El chino mandarín supera los 900 millones de hablantes nativos, encabezando el ranking mundial."
+  },
+  {
+    "id": "q7",
+    "category": "Cultura General Mix",
+    "difficulty": "facil",
+    "question": "¿En qué ciudad italiana se encuentra la famosa Torre Inclinada?",
+    "options": [
+      { "text": "Florencia", "isCorrect": false },
+      { "text": "Bolonia", "isCorrect": false },
+      { "text": "Pisa", "isCorrect": true },
+      { "text": "Siena", "isCorrect": false }
+    ],
+    "explanation": "La Torre de Pisa es el campanario de la catedral de Pisa y comenzó a inclinarse durante su construcción en el siglo XII."
+  },
+  {
+    "id": "q8",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Qué palabra describe el miedo irracional a los espacios abiertos o concurridos?",
+    "options": [
+      { "text": "Claustrofobia", "isCorrect": false },
+      { "text": "Acrofobia", "isCorrect": false },
+      { "text": "Aracnofobia", "isCorrect": false },
+      { "text": "Agorafobia", "isCorrect": true }
+    ],
+    "explanation": "La agorafobia deriva del griego 'ágora' (plaza pública) y refiere al temor a espacios abiertos o lugares de difícil escape."
+  },
+  {
+    "id": "q9",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Quién escribió la novela distópica 'Un mundo feliz' (Brave New World)?",
+    "options": [
+      { "text": "Aldous Huxley", "isCorrect": true },
+      { "text": "George Orwell", "isCorrect": false },
+      { "text": "Ray Bradbury", "isCorrect": false },
+      { "text": "H. G. Wells", "isCorrect": false }
+    ],
+    "explanation": "Aldous Huxley publicó 'Un mundo feliz' en 1932, imaginando una sociedad controlada mediante ingeniería genética y consumo."
+  },
+  {
+    "id": "q10",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Cuál es la moneda oficial de Suiza?",
+    "options": [
+      { "text": "Euro", "isCorrect": false },
+      { "text": "Franco suizo", "isCorrect": true },
+      { "text": "Corona suiza", "isCorrect": false },
+      { "text": "Marco alpino", "isCorrect": false }
+    ],
+    "explanation": "Suiza no pertenece a la eurozona y mantiene como moneda oficial el franco suizo (CHF)."
+  },
+  {
+    "id": "q11",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Qué famoso arquitecto diseñó la Casa Batlló en Barcelona?",
+    "options": [
+      { "text": "Lluís Domènech i Montaner", "isCorrect": false },
+      { "text": "Santiago Calatrava", "isCorrect": false },
+      { "text": "Antoni Gaudí", "isCorrect": true },
+      { "text": "Rafael Moneo", "isCorrect": false }
+    ],
+    "explanation": "Antoni Gaudí remodeló por completo la Casa Batlló entre 1904 y 1906, convirtiéndola en un icono del modernismo catalán."
+  },
+  {
+    "id": "q12",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Qué país alberga la sede principal de la Corte Internacional de Justicia?",
+    "options": [
+      { "text": "Suiza", "isCorrect": false },
+      { "text": "Bélgica", "isCorrect": false },
+      { "text": "Austria", "isCorrect": false },
+      { "text": "Países Bajos", "isCorrect": true }
+    ],
+    "explanation": "La Corte Internacional de Justicia tiene su sede en el Palacio de la Paz, en La Haya, Países Bajos."
+  },
+  {
+    "id": "q13",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Qué banda británica lanzó en 1973 el icónico álbum 'The Dark Side of the Moon'?",
+    "options": [
+      { "text": "Pink Floyd", "isCorrect": true },
+      { "text": "Led Zeppelin", "isCorrect": false },
+      { "text": "Queen", "isCorrect": false },
+      { "text": "The Rolling Stones", "isCorrect": false }
+    ],
+    "explanation": "Pink Floyd editó 'The Dark Side of the Moon' en 1973, con su célebre portada del prisma descomponiendo la luz."
+  },
+  {
+    "id": "q14",
+    "category": "Cultura General Mix",
+    "difficulty": "medio",
+    "question": "¿Qué especia es la más cara del mundo por peso?",
+    "options": [
+      { "text": "Cardamomo", "isCorrect": false },
+      { "text": "Azafrán", "isCorrect": true },
+      { "text": "Vainilla de Madagascar", "isCorrect": false },
+      { "text": "Clavo de olor", "isCorrect": false }
+    ],
+    "explanation": "El azafrán se obtiene a mano de los estigmas de la flor Crocus sativus, necesitando miles de flores para producir un solo gramo."
+  },
+  {
+    "id": "q15",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿Qué escritor ganó el Premio Nobel de Literatura en 1982 por obras como 'Cien años de soledad'?",
+    "options": [
+      { "text": "Mario Vargas Llosa", "isCorrect": false },
+      { "text": "Octavio Paz", "isCorrect": false },
+      { "text": "Gabriel García Márquez", "isCorrect": true },
+      { "text": "Jorge Luis Borges", "isCorrect": false }
+    ],
+    "explanation": "El colombiano Gabriel García Márquez recibió el Nobel de Literatura en 1982 como máximo exponente del realismo mágico."
+  },
+  {
+    "id": "q16",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿Cuál es la única letra del abecedario español que no aparece en el nombre de ningún elemento de la tabla periódica (en español)?",
+    "options": [
+      { "text": "La K", "isCorrect": false },
+      { "text": "La Ñ", "isCorrect": false },
+      { "text": "La X", "isCorrect": false },
+      { "text": "La J", "isCorrect": true }
+    ],
+    "explanation": "En español existen el kriptón, el estaño y el xenón, pero ningún elemento químico incluye la letra J en su nombre."
+  },
+  {
+    "id": "q17",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿Qué figura retórica consiste en atribuir cualidades humanas a objetos inanimados o animales?",
+    "options": [
+      { "text": "Prosopopeya", "isCorrect": true },
+      { "text": "Metonimia", "isCorrect": false },
+      { "text": "Sinécdoque", "isCorrect": false },
+      { "text": "Oxímoron", "isCorrect": false }
+    ],
+    "explanation": "La prosopopeya (o personificación) otorga rasgos, acciones o emociones humanas a seres inanimados o irracionales."
+  },
+  {
+    "id": "q18",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿En qué museo se conserva el cuadro 'La noche estrellada' de Vincent van Gogh?",
+    "options": [
+      { "text": "Museo de Orsay (París)", "isCorrect": false },
+      { "text": "MoMA (Nueva York)", "isCorrect": true },
+      { "text": "Museo Van Gogh (Ámsterdam)", "isCorrect": false },
+      { "text": "National Gallery (Londres)", "isCorrect": false }
+    ],
+    "explanation": "'La noche estrellada' forma parte de la colección permanente del Museo de Arte Moderno (MoMA) de Nueva York desde 1941."
+  },
+  {
+    "id": "q19",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿Qué compositor clásico escribió la ópera 'La flauta mágica' pocos meses antes de morir?",
+    "options": [
+      { "text": "Ludwig van Beethoven", "isCorrect": false },
+      { "text": "Giuseppe Verdi", "isCorrect": false },
+      { "text": "Wolfgang Amadeus Mozart", "isCorrect": true },
+      { "text": "Gioachino Rossini", "isCorrect": false }
+    ],
+    "explanation": "Mozart estrenó 'La flauta mágica' en Viena en septiembre de 1791 y falleció en diciembre de ese mismo año."
+  },
+  {
+    "id": "q20",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿Cómo se llama el alfabeto utilizado oficialmente en Mongolia junto con el mongol tradicional y en países como Rusia o Bulgaria?",
+    "options": [
+      { "text": "Glagolítico", "isCorrect": false },
+      { "text": "Armenio", "isCorrect": false },
+      { "text": "Copto", "isCorrect": false },
+      { "text": "Cirílico", "isCorrect": true }
+    ],
+    "explanation": "El alfabeto cirílico fue desarrollado en el Primer Imperio búlgaro y hoy lo emplean el ruso, el búlgaro y el mongol, entre otros."
+  },
+  {
+    "id": "q21",
+    "category": "Cultura General Mix",
+    "difficulty": "dificil",
+    "question": "¿Qué tipo de queso italiano es indispensable en la receta auténtica del tiramisú?",
+    "options": [
+      { "text": "Mascarpone", "isCorrect": true },
+      { "text": "Ricotta", "isCorrect": false },
+      { "text": "Burrata", "isCorrect": false },
+      { "text": "Provolone", "isCorrect": false }
+    ],
+    "explanation": "El mascarpone aporta la textura cremosa característica del tiramisú tradicional del Véneto."
+  },
+  {
+    "id": "q22",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿Qué director de cine estuvo detrás de 'Jurassic Park' y 'La lista de Schindler'?",
+    "options": [
+      { "text": "James Cameron", "isCorrect": false },
+      { "text": "Steven Spielberg", "isCorrect": true },
+      { "text": "Ridley Scott", "isCorrect": false },
+      { "text": "George Lucas", "isCorrect": false }
+    ],
+    "explanation": "Steven Spielberg estrenó ambas obras maestras en 1993, arrasando tanto en taquilla como en los premios Óscar."
+  },
+  {
+    "id": "q23",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿Cómo se llama el pueblo ficticio donde transcurre la serie 'Stranger Things'?",
+    "options": [
+      { "text": "Derry", "isCorrect": false },
+      { "text": "Sunnydale", "isCorrect": false },
+      { "text": "Hawkins", "isCorrect": true },
+      { "text": "Riverdale", "isCorrect": false }
+    ],
+    "explanation": "La trama de 'Stranger Things' se desarrolla en Hawkins, una pequeña localidad ficticia del estado de Indiana."
+  },
+  {
+    "id": "q24",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿Qué actor interpreta a Tony Stark / Iron Man en el Universo Cinematográfico de Marvel?",
+    "options": [
+      { "text": "Chris Evans", "isCorrect": false },
+      { "text": "Mark Ruffalo", "isCorrect": false },
+      { "text": "Chris Hemsworth", "isCorrect": false },
+      { "text": "Robert Downey Jr.", "isCorrect": true }
+    ],
+    "explanation": "Robert Downey Jr. inauguró el UCM en 2008 encarnando a Tony Stark en 'Iron Man'."
+  },
+  {
+    "id": "q25",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿En qué película animada de Pixar el protagonista ata miles de globos a su casa para volar a Sudamérica?",
+    "options": [
+      { "text": "Up", "isCorrect": true },
+      { "text": "Coco", "isCorrect": false },
+      { "text": "Soul", "isCorrect": false },
+      { "text": "WALL·E", "isCorrect": false }
+    ],
+    "explanation": "En 'Up' (2009), Carl Fredricksen viaja en su casa flotante hasta las Cataratas del Paraíso."
+  },
+  {
+    "id": "q26",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿Qué profesión tiene Walter White al comienzo de la serie 'Breaking Bad'?",
+    "options": [
+      { "text": "Farmacéutico", "isCorrect": false },
+      { "text": "Profesor de química", "isCorrect": true },
+      { "text": "Médico forense", "isCorrect": false },
+      { "text": "Ingeniero industrial", "isCorrect": false }
+    ],
+    "explanation": "Walter White empieza la serie como un profesor de química de instituto en Albuquerque con graves apuros económicos."
+  },
+  {
+    "id": "q27",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿Cómo se llama el bar al que suele acudir Homer Simpson?",
+    "options": [
+      { "text": "La Taberna de Barney", "isCorrect": false },
+      { "text": "El Bar de Duff", "isCorrect": false },
+      { "text": "La Taberna de Moe", "isCorrect": true },
+      { "text": "El Pub de Lenny", "isCorrect": false }
+    ],
+    "explanation": "La Taberna de Moe, regentada por Moe Szyslak, es el punto de reunión habitual de Homer y sus amigos en Springfield."
+  },
+  {
+    "id": "q28",
+    "category": "Cine y Series",
+    "difficulty": "facil",
+    "question": "¿Cuál es el apodo del personaje interpretado por Álvaro Morte en 'La Casa de Papel'?",
+    "options": [
+      { "text": "Berlín", "isCorrect": false },
+      { "text": "Palermo", "isCorrect": false },
+      { "text": "Bogotá", "isCorrect": false },
+      { "text": "El Profesor", "isCorrect": true }
+    ],
+    "explanation": "Sergio Marquina, conocido como El Profesor, es el cerebro que planifica los atracos en 'La Casa de Papel'."
+  },
+  {
+    "id": "q29",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Qué película surcoreana hizo historia en 2020 al ganar el Óscar a Mejor Película?",
+    "options": [
+      { "text": "Parásitos", "isCorrect": true },
+      { "text": "Oldboy", "isCorrect": false },
+      { "text": "Tren a Busan", "isCorrect": false },
+      { "text": "La doncella", "isCorrect": false }
+    ],
+    "explanation": "'Parásitos', dirigida por Bong Joon-ho, fue la primera cinta de habla no inglesa en ganar el Óscar a Mejor Película."
+  },
+  {
+    "id": "q30",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Qué actor rechazó el papel de Neo en 'Matrix' para protagonizar 'Wild Wild West'?",
+    "options": [
+      { "text": "Brad Pitt", "isCorrect": false },
+      { "text": "Will Smith", "isCorrect": true },
+      { "text": "Tom Cruise", "isCorrect": false },
+      { "text": "Leonardo DiCaprio", "isCorrect": false }
+    ],
+    "explanation": "Will Smith ha contado en entrevistas que no entendió del todo la propuesta de 'Matrix' y optó por 'Wild Wild West'."
+  },
+  {
+    "id": "q31",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Qué casa noble de 'Juego de Tronos' tiene como lema 'Se acerca el invierno'?",
+    "options": [
+      { "text": "Casa Lannister", "isCorrect": false },
+      { "text": "Casa Baratheon", "isCorrect": false },
+      { "text": "Casa Stark", "isCorrect": true },
+      { "text": "Casa Targaryen", "isCorrect": false }
+    ],
+    "explanation": "'Se acerca el invierno' (Winter is Coming) es el célebre lema de la Casa Stark de Invernalia."
+  },
+  {
+    "id": "q32",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Cómo se llama el planeta desértico que protagoniza la saga 'Dune'?",
+    "options": [
+      { "text": "Caladan", "isCorrect": false },
+      { "text": "Tatooine", "isCorrect": false },
+      { "text": "Giedi Prime", "isCorrect": false },
+      { "text": "Arrakis", "isCorrect": true }
+    ],
+    "explanation": "Arrakis es el único planeta del universo conocido donde se encuentra la valiosa especia melange."
+  },
+  {
+    "id": "q33",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Qué director japonés fundó Studio Ghibli junto a Isao Takahata y Toshio Suzuki?",
+    "options": [
+      { "text": "Hayao Miyazaki", "isCorrect": true },
+      { "text": "Akira Kurosawa", "isCorrect": false },
+      { "text": "Makoto Shinkai", "isCorrect": false },
+      { "text": "Satoshi Kon", "isCorrect": false }
+    ],
+    "explanation": "Hayao Miyazaki cofundó Studio Ghibli en 1985 y dirigió clásicos como 'El viaje de Chihiro' y 'Mi vecino Totoro'."
+  },
+  {
+    "id": "q34",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Qué película de Quentin Tarantino comienza y termina en la misma cafetería durante un atraco?",
+    "options": [
+      { "text": "Reservoir Dogs", "isCorrect": false },
+      { "text": "Pulp Fiction", "isCorrect": true },
+      { "text": "Jackie Brown", "isCorrect": false },
+      { "text": "Malditos bastardos", "isCorrect": false }
+    ],
+    "explanation": "'Pulp Fiction' emplea una narrativa no lineal que abre y cierra con Pumpkin y Honey Bunny atracando la cafetería."
+  },
+  {
+    "id": "q35",
+    "category": "Cine y Series",
+    "difficulty": "medio",
+    "question": "¿Cómo se llama la empresa de papel en la que trabajan los protagonistas de 'The Office' (EE. UU.)?",
+    "options": [
+      { "text": "Sterling Cooper", "isCorrect": false },
+      { "text": "Wernham Hogg", "isCorrect": false },
+      { "text": "Dunder Mifflin", "isCorrect": true },
+      { "text": "Initech", "isCorrect": false }
+    ],
+    "explanation": "La sucursal de Scranton de Dunder Mifflin es el escenario principal de la versión estadounidense de 'The Office'."
+  },
+  {
+    "id": "q36",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿Cuál fue la primera película de la historia en ganar los cinco premios Óscar principales ('Big Five')?",
+    "options": [
+      { "text": "Lo que el viento se llevó", "isCorrect": false },
+      { "text": "Casablanca", "isCorrect": false },
+      { "text": "Alguien voló sobre el nido del cuco", "isCorrect": false },
+      { "text": "Sucedió una noche", "isCorrect": true }
+    ],
+    "explanation": "'Sucedió una noche' (1934), de Frank Capra, fue la primera en ganar Película, Director, Actor, Actriz y Guion."
+  },
+  {
+    "id": "q37",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿Qué compositor creó la inquietante banda sonora de 'Interstellar' y 'Origen'?",
+    "options": [
+      { "text": "Hans Zimmer", "isCorrect": true },
+      { "text": "John Williams", "isCorrect": false },
+      { "text": "Ennio Morricone", "isCorrect": false },
+      { "text": "Howard Shore", "isCorrect": false }
+    ],
+    "explanation": "Hans Zimmer es el colaborador habitual de Christopher Nolan y compuso las partituras de ambas películas."
+  },
+  {
+    "id": "q38",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿En qué año se estrenó la película '2001: Una odisea del espacio' de Stanley Kubrick?",
+    "options": [
+      { "text": "1965", "isCorrect": false },
+      { "text": "1968", "isCorrect": true },
+      { "text": "1971", "isCorrect": false },
+      { "text": "1974", "isCorrect": false }
+    ],
+    "explanation": "Stanley Kubrick estrenó '2001: Una odisea del espacio' en abril de 1968, un año antes de la llegada del Apolo 11 a la Luna."
+  },
+  {
+    "id": "q39",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿Qué serie de HBO creada por David Simon retrata el narcotráfico y las instituciones de Baltimore?",
+    "options": [
+      { "text": "Los Soprano", "isCorrect": false },
+      { "text": "Boardwalk Empire", "isCorrect": false },
+      { "text": "The Wire", "isCorrect": true },
+      { "text": "True Detective", "isCorrect": false }
+    ],
+    "explanation": "'The Wire' (2002-2008) analiza cada temporada una faceta distinta de Baltimore: policía, puertos, política, escuelas y prensa."
+  },
+  {
+    "id": "q40",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿Qué actriz ostenta el récord histórico de más premios Óscar ganados en categorías de interpretación (cuatro)?",
+    "options": [
+      { "text": "Meryl Streep", "isCorrect": false },
+      { "text": "Ingrid Bergman", "isCorrect": false },
+      { "text": "Frances McDormand", "isCorrect": false },
+      { "text": "Katharine Hepburn", "isCorrect": true }
+    ],
+    "explanation": "Katharine Hepburn ganó cuatro premios Óscar a Mejor Actriz a lo largo de su carrera, récord aún imbatido."
+  },
+  {
+    "id": "q41",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿Qué director español ganó el Óscar a Mejor Película Extranjera con 'Todo sobre mi madre' en el año 2000?",
+    "options": [
+      { "text": "Pedro Almodóvar", "isCorrect": true },
+      { "text": "Alejandro Amenábar", "isCorrect": false },
+      { "text": "Fernando Trueba", "isCorrect": false },
+      { "text": "José Luis Garci", "isCorrect": false }
+    ],
+    "explanation": "Pedro Almodóvar obtuvo su primer Óscar en el año 2000 por 'Todo sobre mi madre' y luego ganó Mejor Guion Original por 'Hable con ella'."
+  },
+  {
+    "id": "q42",
+    "category": "Cine y Series",
+    "difficulty": "dificil",
+    "question": "¿Cómo se llama el motel ficticio donde transcurre la película 'Psicosis' de Alfred Hitchcock?",
+    "options": [
+      { "text": "Overlook Motel", "isCorrect": false },
+      { "text": "Bates Motel", "isCorrect": true },
+      { "text": "Dusk Motel", "isCorrect": false },
+      { "text": "Crane Motel", "isCorrect": false }
+    ],
+    "explanation": "Norman Bates regenta el Bates Motel en la película 'Psicosis' (1960), basada en la novela de Robert Bloch."
+  },
+  {
+    "id": "q43",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿Cómo se llama el hermano de Mario en la franquicia de Nintendo?",
+    "options": [
+      { "text": "Wario", "isCorrect": false },
+      { "text": "Toad", "isCorrect": false },
+      { "text": "Luigi", "isCorrect": true },
+      { "text": "Yoshi", "isCorrect": false }
+    ],
+    "explanation": "Luigi es el hermano menor de Mario, reconocible por su gorra verde y su mayor altura."
+  },
+  {
+    "id": "q44",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿Qué videojuego de construcción con bloques se convirtió en el más vendido de la historia?",
+    "options": [
+      { "text": "Terraria", "isCorrect": false },
+      { "text": "Roblox", "isCorrect": false },
+      { "text": "Fortnite", "isCorrect": false },
+      { "text": "Minecraft", "isCorrect": true }
+    ],
+    "explanation": "Minecraft, creado originalmente por Markus 'Notch' Persson y desarrollado por Mojang, supera los 300 millones de copias vendidas."
+  },
+  {
+    "id": "q45",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿De qué color es Sonic, la famosa mascota de SEGA?",
+    "options": [
+      { "text": "Azul", "isCorrect": true },
+      { "text": "Rojo", "isCorrect": false },
+      { "text": "Amarillo", "isCorrect": false },
+      { "text": "Verde", "isCorrect": false }
+    ],
+    "explanation": "Sonic es un erizo antropomórfico azul capaz de correr a velocidades supersónicas."
+  },
+  {
+    "id": "q46",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿Cómo se llama el protagonista silencioso que empuña la Espada Maestra en 'The Legend of Zelda'?",
+    "options": [
+      { "text": "Zelda", "isCorrect": false },
+      { "text": "Link", "isCorrect": true },
+      { "text": "Ganondorf", "isCorrect": false },
+      { "text": "Sheik", "isCorrect": false }
+    ],
+    "explanation": "Aunque la saga lleva el nombre de la princesa Zelda, el héroe jugable es Link."
+  },
+  {
+    "id": "q47",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿Qué criatura eléctrica amarilla es el compañero más icónico de Ash Ketchum en Pokémon?",
+    "options": [
+      { "text": "Eevee", "isCorrect": false },
+      { "text": "Charmander", "isCorrect": false },
+      { "text": "Pikachu", "isCorrect": true },
+      { "text": "Raichu", "isCorrect": false }
+    ],
+    "explanation": "Pikachu, el Pokémon número 25 de la Pokédex, es el emblema mundial de la franquicia."
+  },
+  {
+    "id": "q48",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿Qué compañía desarrolló la consola PlayStation?",
+    "options": [
+      { "text": "Nintendo", "isCorrect": false },
+      { "text": "Microsoft", "isCorrect": false },
+      { "text": "SEGA", "isCorrect": false },
+      { "text": "Sony", "isCorrect": true }
+    ],
+    "explanation": "Sony lanzó la primera PlayStation en Japón en diciembre de 1994 tras romperse su acuerdo de lector de CD con Nintendo."
+  },
+  {
+    "id": "q49",
+    "category": "Videojuegos",
+    "difficulty": "facil",
+    "question": "¿Cuántos fantasmas persiguen al jugador en el laberinto clásico de 'Pac-Man'?",
+    "options": [
+      { "text": "4", "isCorrect": true },
+      { "text": "3", "isCorrect": false },
+      { "text": "5", "isCorrect": false },
+      { "text": "6", "isCorrect": false }
+    ],
+    "explanation": "En el 'Pac-Man' original hay cuatro fantasmas: Blinky (rojo), Pinky (rosa), Inky (cian) y Clyde (naranja)."
+  },
+  {
+    "id": "q50",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿En qué ciudad ficticia ambientada en California transcurre 'Grand Theft Auto V'?",
+    "options": [
+      { "text": "Vice City", "isCorrect": false },
+      { "text": "Los Santos", "isCorrect": true },
+      { "text": "Liberty City", "isCorrect": false },
+      { "text": "San Fierro", "isCorrect": false }
+    ],
+    "explanation": "Los Santos está inspirada en Los Ángeles y es el escenario principal de 'GTA V' y parte de 'GTA: San Andreas'."
+  },
+  {
+    "id": "q51",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿Qué estudio polaco creó la aclamada trilogía de 'The Witcher' y 'Cyberpunk 2077'?",
+    "options": [
+      { "text": "Larian Studios", "isCorrect": false },
+      { "text": "Remedy Entertainment", "isCorrect": false },
+      { "text": "CD Projekt Red", "isCorrect": true },
+      { "text": "Techland", "isCorrect": false }
+    ],
+    "explanation": "CD Projekt Red, con sede en Varsovia, adaptó las novelas de Andrzej Sapkowski al videojuego con enorme éxito."
+  },
+  {
+    "id": "q52",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿Qué famoso juego de puzles fue diseñado por el programador soviético Alekséi Pázhitnov en 1984?",
+    "options": [
+      { "text": "Columns", "isCorrect": false },
+      { "text": "Arkanoid", "isCorrect": false },
+      { "text": "Sokoban", "isCorrect": false },
+      { "text": "Tetris", "isCorrect": true }
+    ],
+    "explanation": "Pázhitnov creó Tetris mientras trabajaba en la Academia de Ciencias de la URSS en Moscú."
+  },
+  {
+    "id": "q53",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿Cómo se llama el protagonista espartano de la saga 'God of War'?",
+    "options": [
+      { "text": "Kratos", "isCorrect": true },
+      { "text": "Atreus", "isCorrect": false },
+      { "text": "Deimos", "isCorrect": false },
+      { "text": "Ares", "isCorrect": false }
+    ],
+    "explanation": "Kratos, el Fantasma de Esparta, protagoniza tanto la etapa griega como la nórdica de 'God of War'."
+  },
+  {
+    "id": "q54",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿Qué desarrolladora japonesa creó 'Dark Souls', 'Bloodborne' y 'Elden Ring'?",
+    "options": [
+      { "text": "Capcom", "isCorrect": false },
+      { "text": "FromSoftware", "isCorrect": true },
+      { "text": "Square Enix", "isCorrect": false },
+      { "text": "Bandai Namco", "isCorrect": false }
+    ],
+    "explanation": "FromSoftware, dirigida por Hidetaka Miyazaki, definió el subgénero 'soulslike' con estos títulos."
+  },
+  {
+    "id": "q55",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿Cuál es el nombre de la inteligencia artificial sarcástica que somete a pruebas al jugador en 'Portal'?",
+    "options": [
+      { "text": "SHODAN", "isCorrect": false },
+      { "text": "Cortana", "isCorrect": false },
+      { "text": "GLaDOS", "isCorrect": true },
+      { "text": "VEGA", "isCorrect": false }
+    ],
+    "explanation": "GLaDOS (Genetic Lifeform and Disk Operating System) controla las instalaciones de Aperture Science en 'Portal'."
+  },
+  {
+    "id": "q56",
+    "category": "Videojuegos",
+    "difficulty": "medio",
+    "question": "¿En qué año se lanzó originalmente 'World of Warcraft' en Norteamérica?",
+    "options": [
+      { "text": "2001", "isCorrect": false },
+      { "text": "2007", "isCorrect": false },
+      { "text": "2009", "isCorrect": false },
+      { "text": "2004", "isCorrect": true }
+    ],
+    "explanation": "Blizzard Entertainment estrenó 'World of Warcraft' el 23 de noviembre de 2004, coincidiendo con el 10.º aniversario de la saga Warcraft."
+  },
+  {
+    "id": "q57",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿Cuál fue el nombre original de Mario cuando debutó en el arcade 'Donkey Kong' de 1981?",
+    "options": [
+      { "text": "Jumpman", "isCorrect": true },
+      { "text": "Mr. Video", "isCorrect": false },
+      { "text": "Plumber Joe", "isCorrect": false },
+      { "text": "Red Cap", "isCorrect": false }
+    ],
+    "explanation": "En 'Donkey Kong' (1981) el personaje se llamaba Jumpman; poco después adoptó el nombre de Mario en honor a Mario Segale."
+  },
+  {
+    "id": "q58",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿Qué motor gráfico de id Software impulsó originalmente el primer 'Quake' en 1996?",
+    "options": [
+      { "text": "Unreal Engine", "isCorrect": false },
+      { "text": "id Tech 2 (Quake Engine)", "isCorrect": true },
+      { "text": "Source Engine", "isCorrect": false },
+      { "text": "CryEngine", "isCorrect": false }
+    ],
+    "explanation": "John Carmack programó el Quake Engine (id Tech 2), pionero en renderizado 3D real en tiempo real para shooters."
+  },
+  {
+    "id": "q59",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿En qué videojuego apareció por primera vez el famoso 'Código Konami'?",
+    "options": [
+      { "text": "Contra (NES)", "isCorrect": false },
+      { "text": "Castlevania (NES)", "isCorrect": false },
+      { "text": "Gradius (NES)", "isCorrect": true },
+      { "text": "Metal Gear (MSX)", "isCorrect": false }
+    ],
+    "explanation": "Kazuhisa Hashimoto incluyó el Código Konami por primera vez en la versión de NES de 'Gradius' (1986) para facilitar las pruebas."
+  },
+  {
+    "id": "q60",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿Qué estudio español desarrolló el metroidvania 'Blasphemous'?",
+    "options": [
+      { "text": "MercurySteam", "isCorrect": false },
+      { "text": "Tequila Works", "isCorrect": false },
+      { "text": "Nomada Studio", "isCorrect": false },
+      { "text": "The Game Kitchen", "isCorrect": true }
+    ],
+    "explanation": "The Game Kitchen, estudio afincado en Sevilla, creó 'Blasphemous' inspirándose en el folclore y el arte religioso andaluz."
+  },
+  {
+    "id": "q61",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿Cuál fue la primera consola doméstica de la historia en salir al mercado en 1972?",
+    "options": [
+      { "text": "Magnavox Odyssey", "isCorrect": true },
+      { "text": "Atari 2600", "isCorrect": false },
+      { "text": "ColecoVision", "isCorrect": false },
+      { "text": "Intellivision", "isCorrect": false }
+    ],
+    "explanation": "La Magnavox Odyssey, diseñada por Ralph Baer, se lanzó en 1972 y es considerada la primera videoconsola doméstica comercial."
+  },
+  {
+    "id": "q62",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿Qué diseñador japonés creó la saga 'Metal Gear' y 'Death Stranding'?",
+    "options": [
+      { "text": "Shinji Mikami", "isCorrect": false },
+      { "text": "Hideo Kojima", "isCorrect": true },
+      { "text": "Yu Suzuki", "isCorrect": false },
+      { "text": "Fumito Ueda", "isCorrect": false }
+    ],
+    "explanation": "Hideo Kojima revolucionó el género del sigilo con 'Metal Gear' (1987) y fundó posteriormente Kojima Productions."
+  },
+  {
+    "id": "q63",
+    "category": "Videojuegos",
+    "difficulty": "dificil",
+    "question": "¿En qué juego independiente de 2017 encarnas a un pequeño caballero insecto que explora las ruinas de Hallownest?",
+    "options": [
+      { "text": "Celeste", "isCorrect": false },
+      { "text": "Dead Cells", "isCorrect": false },
+      { "text": "Hollow Knight", "isCorrect": true },
+      { "text": "Ori and the Blind Forest", "isCorrect": false }
+    ],
+    "explanation": "'Hollow Knight', creado por el estudio australiano Team Cherry, transcurre en el reino subterráneo de Hallownest."
+  },
+  {
+    "id": "q64",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿Cuántos jugadores de un mismo equipo están en el campo a la vez en un partido de fútbol 11?",
+    "options": [
+      { "text": "9", "isCorrect": false },
+      { "text": "10", "isCorrect": false },
+      { "text": "12", "isCorrect": false },
+      { "text": "11", "isCorrect": true }
+    ],
+    "explanation": "En el fútbol reglamentario cada equipo juega con 11 futbolistas en el terreno de juego, incluido el portero."
+  },
+  {
+    "id": "q65",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿En qué deporte se utiliza el término 'ace' para un saque directo que el rival no logra tocar?",
+    "options": [
+      { "text": "Tenis", "isCorrect": true },
+      { "text": "Balonmano", "isCorrect": false },
+      { "text": "Béisbol", "isCorrect": false },
+      { "text": "Rugby", "isCorrect": false }
+    ],
+    "explanation": "En el tenis (y también en el voleibol), un 'ace' es un saque legal que el oponente no consigue devolver ni tocar."
+  },
+  {
+    "id": "q66",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿Qué selección nacional ganó el Mundial de Fútbol masculino de Qatar 2022?",
+    "options": [
+      { "text": "Francia", "isCorrect": false },
+      { "text": "Argentina", "isCorrect": true },
+      { "text": "Brasil", "isCorrect": false },
+      { "text": "Croacia", "isCorrect": false }
+    ],
+    "explanation": "Argentina derrotó a Francia en la tanda de penaltis tras un épico 3-3, logrando su tercera Copa del Mundo."
+  },
+  {
+    "id": "q67",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿Cuántos puntos vale una canasta anotada desde detrás de la línea de triple en baloncesto?",
+    "options": [
+      { "text": "2 puntos", "isCorrect": false },
+      { "text": "4 puntos", "isCorrect": false },
+      { "text": "3 puntos", "isCorrect": true },
+      { "text": "1 punto", "isCorrect": false }
+    ],
+    "explanation": "Un lanzamiento encestado desde fuera del arco de triple suma 3 puntos al marcador del equipo."
+  },
+  {
+    "id": "q68",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿Qué tenista español es conocido como el 'Rey de la Tierra Batida' por sus 14 títulos de Roland Garros?",
+    "options": [
+      { "text": "Carlos Alcaraz", "isCorrect": false },
+      { "text": "David Ferrer", "isCorrect": false },
+      { "text": "Juan Carlos Ferrero", "isCorrect": false },
+      { "text": "Rafael Nadal", "isCorrect": true }
+    ],
+    "explanation": "Rafael Nadal conquistó 14 veces el torneo de Roland Garros, un récord absoluto en cualquier Grand Slam."
+  },
+  {
+    "id": "q69",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿Cada cuántos años se celebran normalmente los Juegos Olímpicos de Verano?",
+    "options": [
+      { "text": "Cada 4 años", "isCorrect": true },
+      { "text": "Cada 2 años", "isCorrect": false },
+      { "text": "Cada 3 años", "isCorrect": false },
+      { "text": "Cada 5 años", "isCorrect": false }
+    ],
+    "explanation": "Los Juegos Olímpicos de Verano se disputan cada cuatro años, periodo conocido tradicionalmente como una olimpiada."
+  },
+  {
+    "id": "q70",
+    "category": "Deportes",
+    "difficulty": "facil",
+    "question": "¿De qué color es el maillot que distingue al líder de la clasificación general del Tour de Francia?",
+    "options": [
+      { "text": "Rosa", "isCorrect": false },
+      { "text": "Amarillo", "isCorrect": true },
+      { "text": "Rojo", "isCorrect": false },
+      { "text": "Blanco", "isCorrect": false }
+    ],
+    "explanation": "El maillot amarillo del Tour de Francia se instauró en 1919 en referencia al color de las páginas del diario L'Auto."
+  },
+  {
+    "id": "q71",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿Qué velocista jamaicano posee el récord mundial de los 100 metros lisos con 9,58 segundos?",
+    "options": [
+      { "text": "Yohan Blake", "isCorrect": false },
+      { "text": "Asafa Powell", "isCorrect": false },
+      { "text": "Usain Bolt", "isCorrect": true },
+      { "text": "Carl Lewis", "isCorrect": false }
+    ],
+    "explanation": "Usain Bolt marcó 9,58 segundos en el Mundial de Atletismo de Berlín en agosto de 2009."
+  },
+  {
+    "id": "q72",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿Cuál es la distancia oficial de una maratón en kilómetros?",
+    "options": [
+      { "text": "40,000 km", "isCorrect": false },
+      { "text": "45,195 km", "isCorrect": false },
+      { "text": "38,500 km", "isCorrect": false },
+      { "text": "42,195 km", "isCorrect": true }
+    ],
+    "explanation": "La distancia oficial de 42,195 km se fijó a partir de los Juegos Olímpicos de Londres 1908."
+  },
+  {
+    "id": "q73",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿Qué escudería de Fórmula 1 es la más laureada en campeonatos de constructores?",
+    "options": [
+      { "text": "Ferrari", "isCorrect": true },
+      { "text": "McLaren", "isCorrect": false },
+      { "text": "Mercedes", "isCorrect": false },
+      { "text": "Williams", "isCorrect": false }
+    ],
+    "explanation": "Scuderia Ferrari acumula 16 títulos mundiales de constructores y ha participado en todas las temporadas desde 1950."
+  },
+  {
+    "id": "q74",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿Qué nadador estadounidense ganó 23 medallas de oro olímpicas en su carrera?",
+    "options": [
+      { "text": "Mark Spitz", "isCorrect": false },
+      { "text": "Michael Phelps", "isCorrect": true },
+      { "text": "Ryan Lochte", "isCorrect": false },
+      { "text": "Caeleb Dressel", "isCorrect": false }
+    ],
+    "explanation": "Michael Phelps sumó 28 medallas olímpicas en total (23 oros, 3 platas y 2 bronces), récord histórico absoluto."
+  },
+  {
+    "id": "q75",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿Con qué franquicia de la NBA ganó Michael Jordan sus seis anillos de campeón?",
+    "options": [
+      { "text": "Los Angeles Lakers", "isCorrect": false },
+      { "text": "Boston Celtics", "isCorrect": false },
+      { "text": "Chicago Bulls", "isCorrect": true },
+      { "text": "Detroit Pistons", "isCorrect": false }
+    ],
+    "explanation": "Michael Jordan conquistó seis campeonatos con los Chicago Bulls en dos rachas de tres títulos (1991-93 y 1996-98)."
+  },
+  {
+    "id": "q76",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿En qué país se originó el judo a finales del siglo XIX?",
+    "options": [
+      { "text": "Corea del Sur", "isCorrect": false },
+      { "text": "China", "isCorrect": false },
+      { "text": "Tailandia", "isCorrect": false },
+      { "text": "Japón", "isCorrect": true }
+    ],
+    "explanation": "Jigorō Kanō fundó el judo en Japón en 1882 al crear la escuela Kodokan en Tokio."
+  },
+  {
+    "id": "q77",
+    "category": "Deportes",
+    "difficulty": "medio",
+    "question": "¿Qué torneo de tenis del Grand Slam se disputa sobre hierba?",
+    "options": [
+      { "text": "Wimbledon", "isCorrect": true },
+      { "text": "US Open", "isCorrect": false },
+      { "text": "Abierto de Australia", "isCorrect": false },
+      { "text": "Roland Garros", "isCorrect": false }
+    ],
+    "explanation": "Wimbledon, celebrado en Londres desde 1877, es el único Grand Slam que sigue jugándose sobre césped."
+  },
+  {
+    "id": "q78",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿Qué país organizó y ganó la primera Copa Mundial de Fútbol de la FIFA en 1930?",
+    "options": [
+      { "text": "Italia", "isCorrect": false },
+      { "text": "Uruguay", "isCorrect": true },
+      { "text": "Argentina", "isCorrect": false },
+      { "text": "Brasil", "isCorrect": false }
+    ],
+    "explanation": "Uruguay fue la sede del primer Mundial en 1930 y venció a Argentina por 4-2 en la final de Montevideo."
+  },
+  {
+    "id": "q79",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿Qué gimnasta rumana logró el primer 10 perfecto de la historia olímpica en Montreal 1976?",
+    "options": [
+      { "text": "Larisa Latynina", "isCorrect": false },
+      { "text": "Olga Korbut", "isCorrect": false },
+      { "text": "Nadia Comăneci", "isCorrect": true },
+      { "text": "Simone Biles", "isCorrect": false }
+    ],
+    "explanation": "Con solo 14 años, Nadia Comăneci obtuvo el primer 10 perfecto en barras asimétricas; el marcador electrónico ni siquiera estaba preparado para mostrar un 10,00."
+  },
+  {
+    "id": "q80",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿Cuántos hoyos conforman un recorrido reglamentario completo de golf?",
+    "options": [
+      { "text": "12 hoyos", "isCorrect": false },
+      { "text": "15 hoyos", "isCorrect": false },
+      { "text": "21 hoyos", "isCorrect": false },
+      { "text": "18 hoyos", "isCorrect": true }
+    ],
+    "explanation": "Un campo estándar de golf tiene 18 hoyos, tradición estandarizada en el histórico club de St Andrews en Escocia."
+  },
+  {
+    "id": "q81",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿Qué ciclista belga, apodado 'El Caníbal', ganó 5 Tours de Francia y 5 Giros de Italia?",
+    "options": [
+      { "text": "Eddy Merckx", "isCorrect": true },
+      { "text": "Bernard Hinault", "isCorrect": false },
+      { "text": "Miguel Induráin", "isCorrect": false },
+      { "text": "Jacques Anquetil", "isCorrect": false }
+    ],
+    "explanation": "Eddy Merckx es considerado el ciclista más grande de la historia tras sumar más de 500 victorias profesionales."
+  },
+  {
+    "id": "q82",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿En qué ciudad se celebraron los primeros Juegos Olímpicos de la era moderna en 1896?",
+    "options": [
+      { "text": "París", "isCorrect": false },
+      { "text": "Atenas", "isCorrect": true },
+      { "text": "Londres", "isCorrect": false },
+      { "text": "Roma", "isCorrect": false }
+    ],
+    "explanation": "Atenas acogió en abril de 1896 los primeros Juegos Olímpicos modernos impulsados por el barón Pierre de Coubertin."
+  },
+  {
+    "id": "q83",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿Qué jugador de baloncesto español fue elegido número 3 del draft de la NBA en 2001 y ganó dos anillos con los Lakers?",
+    "options": [
+      { "text": "Marc Gasol", "isCorrect": false },
+      { "text": "Ricky Rubio", "isCorrect": false },
+      { "text": "Pau Gasol", "isCorrect": true },
+      { "text": "Juan Carlos Navarro", "isCorrect": false }
+    ],
+    "explanation": "Pau Gasol fue Rookie del Año con Memphis Grizzlies y ganó los campeonatos de 2009 y 2010 junto a Kobe Bryant en los Lakers."
+  },
+  {
+    "id": "q84",
+    "category": "Deportes",
+    "difficulty": "dificil",
+    "question": "¿Cuánto pesa aproximadamente la bola reglamentaria de lanzamiento de peso masculino en atletismo sénior?",
+    "options": [
+      { "text": "5,00 kg", "isCorrect": false },
+      { "text": "6,25 kg", "isCorrect": false },
+      { "text": "8,50 kg", "isCorrect": false },
+      { "text": "7,26 kg", "isCorrect": true }
+    ],
+    "explanation": "La bola masculina sénior pesa exactamente 7,26 kg (equivalente a 16 libras), mientras que la femenina pesa 4 kg."
+  },
+  {
+    "id": "q85",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿Cuál es la capital de Australia?",
+    "options": [
+      { "text": "Canberra", "isCorrect": true },
+      { "text": "Sídney", "isCorrect": false },
+      { "text": "Melbourne", "isCorrect": false },
+      { "text": "Brisbane", "isCorrect": false }
+    ],
+    "explanation": "Canberra fue diseñada a propósito en 1913 como capital de compromiso entre las rivales Sídney y Melbourne."
+  },
+  {
+    "id": "q86",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿En qué año llegó Cristóbal Colón por primera vez a América?",
+    "options": [
+      { "text": "1482", "isCorrect": false },
+      { "text": "1492", "isCorrect": true },
+      { "text": "1502", "isCorrect": false },
+      { "text": "1519", "isCorrect": false }
+    ],
+    "explanation": "La expedición de Cristóbal Colón avistó tierra en la isla de Guanahani el 12 de octubre de 1492."
+  },
+  {
+    "id": "q87",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿Qué río atraviesa la ciudad de El Cairo y desemboca en el mar Mediterráneo?",
+    "options": [
+      { "text": "Éufrates", "isCorrect": false },
+      { "text": "Tigris", "isCorrect": false },
+      { "text": "Nilo", "isCorrect": true },
+      { "text": "Congo", "isCorrect": false }
+    ],
+    "explanation": "El río Nilo recorre el noreste de África de sur a norte y forma un amplio delta al desembocar en el Mediterráneo."
+  },
+  {
+    "id": "q88",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿Qué cordillera separa de forma natural a España de Francia?",
+    "options": [
+      { "text": "Los Alpes", "isCorrect": false },
+      { "text": "Los Apeninos", "isCorrect": false },
+      { "text": "Los Cárpatos", "isCorrect": false },
+      { "text": "Los Pirineos", "isCorrect": true }
+    ],
+    "explanation": "Los Pirineos se extienden a lo largo de unos 430 km entre el mar Cantábrico y el mar Mediterráneo, formando la frontera hispano-francesa."
+  },
+  {
+    "id": "q89",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿Qué civilización antigua construyó la ciudadela de Machu Picchu?",
+    "options": [
+      { "text": "Inca", "isCorrect": true },
+      { "text": "Maya", "isCorrect": false },
+      { "text": "Azteca", "isCorrect": false },
+      { "text": "Olmeca", "isCorrect": false }
+    ],
+    "explanation": "Machu Picchu fue levantada por el Imperio inca en el siglo XV en lo alto de los Andes peruanos."
+  },
+  {
+    "id": "q90",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿En qué continente se encuentra el desierto del Sáhara?",
+    "options": [
+      { "text": "Asia", "isCorrect": false },
+      { "text": "África", "isCorrect": true },
+      { "text": "Oceanía", "isCorrect": false },
+      { "text": "América", "isCorrect": false }
+    ],
+    "explanation": "El Sáhara ocupa gran parte del norte de África y es el desierto cálido más extenso del planeta."
+  },
+  {
+    "id": "q91",
+    "category": "Historia y Geografía",
+    "difficulty": "facil",
+    "question": "¿Qué país tiene la mayor superficie territorial del mundo?",
+    "options": [
+      { "text": "Canadá", "isCorrect": false },
+      { "text": "China", "isCorrect": false },
+      { "text": "Rusia", "isCorrect": true },
+      { "text": "Estados Unidos", "isCorrect": false }
+    ],
+    "explanation": "Rusia supera los 17 millones de kilómetros cuadrados y se extiende entre Europa Oriental y el norte de Asia."
+  },
+  {
+    "id": "q92",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿En qué año cayó el Muro de Berlín?",
+    "options": [
+      { "text": "1985", "isCorrect": false },
+      { "text": "1991", "isCorrect": false },
+      { "text": "1987", "isCorrect": false },
+      { "text": "1989", "isCorrect": true }
+    ],
+    "explanation": "El Muro de Berlín cayó la noche del 9 de noviembre de 1989, simbolizando el fin de la Guerra Fría."
+  },
+  {
+    "id": "q93",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿Qué estrecho separa Europa de África entre España y Marruecos?",
+    "options": [
+      { "text": "Estrecho de Gibraltar", "isCorrect": true },
+      { "text": "Estrecho del Bósforo", "isCorrect": false },
+      { "text": "Estrecho de Ormuz", "isCorrect": false },
+      { "text": "Estrecho de Mesina", "isCorrect": false }
+    ],
+    "explanation": "El estrecho de Gibraltar une el océano Atlántico con el mar Mediterráneo y en su punto más angosto mide apenas 14,4 km."
+  },
+  {
+    "id": "q94",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿Quién fue el primer emperador de Roma?",
+    "options": [
+      { "text": "Julio César", "isCorrect": false },
+      { "text": "Augusto", "isCorrect": true },
+      { "text": "Nerón", "isCorrect": false },
+      { "text": "Trajano", "isCorrect": false }
+    ],
+    "explanation": "Octavio Augusto inauguró el Imperio romano en el año 27 a. C.; Julio César fue dictador de la República, pero nunca emperador."
+  },
+  {
+    "id": "q95",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿Cuál es la capital de Canadá?",
+    "options": [
+      { "text": "Toronto", "isCorrect": false },
+      { "text": "Montreal", "isCorrect": false },
+      { "text": "Ottawa", "isCorrect": true },
+      { "text": "Vancouver", "isCorrect": false }
+    ],
+    "explanation": "Ottawa, situada en la provincia de Ontario, fue elegida por la reina Victoria en 1857 como capital canadiense."
+  },
+  {
+    "id": "q96",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿Qué famosa batalla de 1815 supuso la derrota definitiva de Napoleón Bonaparte?",
+    "options": [
+      { "text": "Austerlitz", "isCorrect": false },
+      { "text": "Trafalgar", "isCorrect": false },
+      { "text": "Leipzig", "isCorrect": false },
+      { "text": "Waterloo", "isCorrect": true }
+    ],
+    "explanation": "En Waterloo (actual Bélgica), las fuerzas aliadas comandadas por Wellington y Blücher derrotaron a Napoleón el 18 de junio de 1815."
+  },
+  {
+    "id": "q97",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿Qué país sudamericano NO tiene salida al mar junto con Paraguay?",
+    "options": [
+      { "text": "Bolivia", "isCorrect": true },
+      { "text": "Ecuador", "isCorrect": false },
+      { "text": "Uruguay", "isCorrect": false },
+      { "text": "Surinam", "isCorrect": false }
+    ],
+    "explanation": "Bolivia y Paraguay son los únicos dos países sin litoral de América del Sur."
+  },
+  {
+    "id": "q98",
+    "category": "Historia y Geografía",
+    "difficulty": "medio",
+    "question": "¿Qué navegante portugués lideró el inicio de la expedición que completó la primera vuelta al mundo en 1522?",
+    "options": [
+      { "text": "Vasco da Gama", "isCorrect": false },
+      { "text": "Fernando de Magallanes", "isCorrect": true },
+      { "text": "Bartolomé Díaz", "isCorrect": false },
+      { "text": "Pedro Álvares Cabral", "isCorrect": false }
+    ],
+    "explanation": "Magallanes partió en 1519 al servicio de la Corona española y, tras su muerte en Filipinas, Juan Sebastián Elcano completó la circunnavegación."
+  },
+  {
+    "id": "q99",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿En qué año se firmó la Paz de Westfalia, que puso fin a la Guerra de los Treinta Años?",
+    "options": [
+      { "text": "1618", "isCorrect": false },
+      { "text": "1635", "isCorrect": false },
+      { "text": "1648", "isCorrect": true },
+      { "text": "1660", "isCorrect": false }
+    ],
+    "explanation": "Los tratados de Osnabrück y Münster de 1648 pusieron fin a la Guerra de los Treinta Años y sentaron las bases del Estado moderno."
+  },
+  {
+    "id": "q100",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿Cuál es la capital de Kazajistán?",
+    "options": [
+      { "text": "Almatý", "isCorrect": false },
+      { "text": "Taskent", "isCorrect": false },
+      { "text": "Biskek", "isCorrect": false },
+      { "text": "Astaná", "isCorrect": true }
+    ],
+    "explanation": "Astaná sustituyó a Almatý como capital kazaja en 1997; se llamó brevemente Nursultán entre 2019 y 2022 antes de recuperar su nombre."
+  },
+  {
+    "id": "q101",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿Qué antigua ciudad de la actual Jordania es famosa por sus templos excavados en roca rosada?",
+    "options": [
+      { "text": "Petra", "isCorrect": true },
+      { "text": "Palmira", "isCorrect": false },
+      { "text": "Persépolis", "isCorrect": false },
+      { "text": "Ur", "isCorrect": false }
+    ],
+    "explanation": "Petra fue la capital del reino nabateo y es célebre por monumentos como Al-Khazneh (El Tesoro), tallados en arenisca."
+  },
+  {
+    "id": "q102",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿Qué isla es la más grande del mundo sin contar los continentes como Australia?",
+    "options": [
+      { "text": "Nueva Guinea", "isCorrect": false },
+      { "text": "Groenlandia", "isCorrect": true },
+      { "text": "Borneo", "isCorrect": false },
+      { "text": "Madagascar", "isCorrect": false }
+    ],
+    "explanation": "Groenlandia abarca unos 2,16 millones de km², siendo la mayor isla del planeta."
+  },
+  {
+    "id": "q103",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿Qué emperador bizantino ordenó la construcción de la basílica de Santa Sofía en Constantinopla en el siglo VI?",
+    "options": [
+      { "text": "Constantino I", "isCorrect": false },
+      { "text": "Teodosio I", "isCorrect": false },
+      { "text": "Justiniano I", "isCorrect": true },
+      { "text": "Heraclio", "isCorrect": false }
+    ],
+    "explanation": "Justiniano I mandó levantar la actual Santa Sofía entre los años 532 y 537 bajo dirección de Antemio de Trales e Isidoro de Mileto."
+  },
+  {
+    "id": "q104",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿Cuál es el lago de agua dulce más profundo del mundo?",
+    "options": [
+      { "text": "Lago Tanganica", "isCorrect": false },
+      { "text": "Lago Superior", "isCorrect": false },
+      { "text": "Lago Victoria", "isCorrect": false },
+      { "text": "Lago Baikal", "isCorrect": true }
+    ],
+    "explanation": "El lago Baikal, en Siberia (Rusia), alcanza 1.642 metros de profundidad y concentra alrededor del 20 % del agua dulce superficial no congelada."
+  },
+  {
+    "id": "q105",
+    "category": "Historia y Geografía",
+    "difficulty": "dificil",
+    "question": "¿Qué tratado de 1494 repartió las zonas de exploración del Nuevo Mundo entre España y Portugal?",
+    "options": [
+      { "text": "Tratado de Tordesillas", "isCorrect": true },
+      { "text": "Tratado de Utrecht", "isCorrect": false },
+      { "text": "Tratado de Zaragoza", "isCorrect": false },
+      { "text": "Tratado de Alcáçovas", "isCorrect": false }
+    ],
+    "explanation": "El Tratado de Tordesillas trazó un meridiano 370 leguas al oeste de Cabo Verde, adjudicando el este a Portugal y el oeste a Castilla."
+  },
+  {
+    "id": "q106",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿Cuál es el símbolo químico del oro en la tabla periódica?",
+    "options": [
+      { "text": "Ag", "isCorrect": false },
+      { "text": "Au", "isCorrect": true },
+      { "text": "Or", "isCorrect": false },
+      { "text": "Fe", "isCorrect": false }
+    ],
+    "explanation": "El símbolo Au proviene del latín 'aurum', que significa oro."
+  },
+  {
+    "id": "q107",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿Qué planeta de nuestro sistema solar es conocido como el 'Planeta Rojo'?",
+    "options": [
+      { "text": "Venus", "isCorrect": false },
+      { "text": "Júpiter", "isCorrect": false },
+      { "text": "Marte", "isCorrect": true },
+      { "text": "Mercurio", "isCorrect": false }
+    ],
+    "explanation": "Marte debe su color rojizo a la gran cantidad de óxido de hierro presente en su superficie."
+  },
+  {
+    "id": "q108",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿Cuál es el órgano más grande del cuerpo humano?",
+    "options": [
+      { "text": "El hígado", "isCorrect": false },
+      { "text": "El cerebro", "isCorrect": false },
+      { "text": "Los pulmones", "isCorrect": false },
+      { "text": "La piel", "isCorrect": true }
+    ],
+    "explanation": "La piel es el órgano más extenso y pesado del cuerpo humano, cubriendo unos 2 metros cuadrados en un adulto."
+  },
+  {
+    "id": "q109",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿Qué gas constituye aproximadamente el 78 % de la atmósfera terrestre?",
+    "options": [
+      { "text": "Nitrógeno", "isCorrect": true },
+      { "text": "Oxígeno", "isCorrect": false },
+      { "text": "Dióxido de carbono", "isCorrect": false },
+      { "text": "Argón", "isCorrect": false }
+    ],
+    "explanation": "El aire que respiramos es un 78 % nitrógeno, un 21 % oxígeno y un 1 % de otros gases como argón y CO2."
+  },
+  {
+    "id": "q110",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿Cuántos corazones tiene un pulpo?",
+    "options": [
+      { "text": "Uno", "isCorrect": false },
+      { "text": "Tres", "isCorrect": true },
+      { "text": "Dos", "isCorrect": false },
+      { "text": "Cuatro", "isCorrect": false }
+    ],
+    "explanation": "Los pulpos poseen tres corazones: dos bombean sangre a las branquias y uno la impulsa al resto del cuerpo."
+  },
+  {
+    "id": "q111",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿A qué temperatura hierve el agua pura al nivel del mar en grados Celsius?",
+    "options": [
+      { "text": "90 °C", "isCorrect": false },
+      { "text": "110 °C", "isCorrect": false },
+      { "text": "100 °C", "isCorrect": true },
+      { "text": "80 °C", "isCorrect": false }
+    ],
+    "explanation": "A una presión atmosférica estándar de 1 atm, el punto de ebullición del agua pura es exactamente 100 °C."
+  },
+  {
+    "id": "q112",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "facil",
+    "question": "¿Qué vitamina produce principalmente nuestra piel al exponerse a la luz solar?",
+    "options": [
+      { "text": "Vitamina C", "isCorrect": false },
+      { "text": "Vitamina B12", "isCorrect": false },
+      { "text": "Vitamina K", "isCorrect": false },
+      { "text": "Vitamina D", "isCorrect": true }
+    ],
+    "explanation": "La radiación ultravioleta B estimula la síntesis de vitamina D en la piel, esencial para la salud ósea."
+  },
+  {
+    "id": "q113",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Qué científico descubrió la penicilina por accidente en 1928?",
+    "options": [
+      { "text": "Alexander Fleming", "isCorrect": true },
+      { "text": "Louis Pasteur", "isCorrect": false },
+      { "text": "Robert Koch", "isCorrect": false },
+      { "text": "Edward Jenner", "isCorrect": false }
+    ],
+    "explanation": "Alexander Fleming observó que un hongo del género Penicillium impedía el crecimiento de bacterias en una placa de Petri olvidada."
+  },
+  {
+    "id": "q114",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Cuál es el único mamífero capaz de mantener un vuelo activo y sostenido?",
+    "options": [
+      { "text": "La ardilla voladora", "isCorrect": false },
+      { "text": "El murciélago", "isCorrect": true },
+      { "text": "El petauro del azúcar", "isCorrect": false },
+      { "text": "El colugo", "isCorrect": false }
+    ],
+    "explanation": "Los murciélagos son los únicos mamíferos con vuelo verdadero; otros, como las ardillas voladoras, solo planean."
+  },
+  {
+    "id": "q115",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "options": [
+      { "text": "La tibia", "isCorrect": false },
+      { "text": "El húmero", "isCorrect": false },
+      { "text": "El fémur", "isCorrect": true },
+      { "text": "El peroné", "isCorrect": false }
+    ],
+    "explanation": "El fémur, situado en el muslo, es el hueso más largo y resistente del esqueleto humano."
+  },
+  {
+    "id": "q116",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Qué planeta del sistema solar tiene el día (rotación sobre su eje) más largo que su propio año?",
+    "options": [
+      { "text": "Mercurio", "isCorrect": false },
+      { "text": "Urano", "isCorrect": false },
+      { "text": "Neptuno", "isCorrect": false },
+      { "text": "Venus", "isCorrect": true }
+    ],
+    "explanation": "Venus tarda 243 días terrestres en completar una rotación sideral, pero solo 225 días en dar una vuelta al Sol."
+  },
+  {
+    "id": "q117",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Cuál es el metal que se encuentra en estado líquido a temperatura ambiente?",
+    "options": [
+      { "text": "Mercurio", "isCorrect": true },
+      { "text": "Plomo", "isCorrect": false },
+      { "text": "Estaño", "isCorrect": false },
+      { "text": "Zinc", "isCorrect": false }
+    ],
+    "explanation": "El mercurio tiene un punto de fusión de -38,8 °C, por lo que permanece líquido a temperatura ambiente."
+  },
+  {
+    "id": "q118",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Qué parte de la célula contiene la mayor parte del material genético (ADN) en organismos eucariotas?",
+    "options": [
+      { "text": "Ribosoma", "isCorrect": false },
+      { "text": "Núcleo", "isCorrect": true },
+      { "text": "Aparato de Golgi", "isCorrect": false },
+      { "text": "Lisosoma", "isCorrect": false }
+    ],
+    "explanation": "El núcleo celular resguarda los cromosomas donde se almacena casi todo el ADN de la célula eucariota."
+  },
+  {
+    "id": "q119",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "medio",
+    "question": "¿Qué científica ganó dos premios Nobel en dos disciplinas científicas distintas (Física y Química)?",
+    "options": [
+      { "text": "Rosalind Franklin", "isCorrect": false },
+      { "text": "Ada Lovelace", "isCorrect": false },
+      { "text": "Marie Curie", "isCorrect": true },
+      { "text": "Lise Meitner", "isCorrect": false }
+    ],
+    "explanation": "Marie Curie obtuvo el Nobel de Física en 1903 y el de Química en 1911 por sus investigaciones sobre la radiactividad."
+  },
+  {
+    "id": "q120",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Qué partícula subatómica fue confirmada experimentalmente en el CERN en 2012?",
+    "options": [
+      { "text": "El neutrino estéril", "isCorrect": false },
+      { "text": "El quark cima", "isCorrect": false },
+      { "text": "El positrón", "isCorrect": false },
+      { "text": "El bosón de Higgs", "isCorrect": true }
+    ],
+    "explanation": "El Gran Colisionador de Hadrones (LHC) del CERN anunció en julio de 2012 el hallazgo del bosón de Higgs, clave para explicar la masa."
+  },
+  {
+    "id": "q121",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Cuál es la velocidad aproximada de la luz en el vacío?",
+    "options": [
+      { "text": "300.000 km/s", "isCorrect": true },
+      { "text": "150.000 km/s", "isCorrect": false },
+      { "text": "30.000 km/s", "isCorrect": false },
+      { "text": "1.080.000 km/s", "isCorrect": false }
+    ],
+    "explanation": "La luz viaja en el vacío a exactamente 299.792.458 metros por segundo, cerca de 300.000 km/s."
+  },
+  {
+    "id": "q122",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Qué mineral ocupa el número 10 (el más alto) en la escala de dureza de Mohs?",
+    "options": [
+      { "text": "Corindón", "isCorrect": false },
+      { "text": "Diamante", "isCorrect": true },
+      { "text": "Cuarzo", "isCorrect": false },
+      { "text": "Topacio", "isCorrect": false }
+    ],
+    "explanation": "El diamante es el mineral natural más duro conocido y encabeza la escala de Mohs con el valor 10."
+  },
+  {
+    "id": "q123",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Cómo se llama el fenómeno físico por el cual el tono de una sirena cambia al acercarse o alejarse de nosotros?",
+    "options": [
+      { "text": "Efecto Coriolis", "isCorrect": false },
+      { "text": "Efecto fotoeléctrico", "isCorrect": false },
+      { "text": "Efecto Doppler", "isCorrect": true },
+      { "text": "Efecto Venturi", "isCorrect": false }
+    ],
+    "explanation": "El efecto Doppler describe el cambio aparente de frecuencia de una onda debido al movimiento relativo entre la fuente y el observador."
+  },
+  {
+    "id": "q124",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Cuántos pares de cromosomas tiene normalmente una célula somática humana?",
+    "options": [
+      { "text": "21 pares", "isCorrect": false },
+      { "text": "24 pares", "isCorrect": false },
+      { "text": "46 pares", "isCorrect": false },
+      { "text": "23 pares", "isCorrect": true }
+    ],
+    "explanation": "Las células somáticas humanas poseen 46 cromosomas organizados en 23 pares (22 autosómicos y 1 par sexual)."
+  },
+  {
+    "id": "q125",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Cuál es la estrella más cercana a la Tierra después del Sol?",
+    "options": [
+      { "text": "Próxima Centauri", "isCorrect": true },
+      { "text": "Sirio", "isCorrect": false },
+      { "text": "Betelgeuse", "isCorrect": false },
+      { "text": "Vega", "isCorrect": false }
+    ],
+    "explanation": "Próxima Centauri es una enana roja situada a unos 4,24 años luz de distancia de nuestro sistema solar."
+  },
+  {
+    "id": "q126",
+    "category": "Ciencia y Curiosidades",
+    "difficulty": "dificil",
+    "question": "¿Qué número atómico corresponde al carbono en la tabla periódica?",
+    "options": [
+      { "text": "4", "isCorrect": false },
+      { "text": "6", "isCorrect": true },
+      { "text": "8", "isCorrect": false },
+      { "text": "12", "isCorrect": false }
+    ],
+    "explanation": "El carbono tiene número atómico 6 porque posee seis protones en su núcleo; 12 es su masa atómica más común."
+  }
+]
