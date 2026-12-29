@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Flame, Home, RotateCcw, Scissors, ShieldCheck } from 'lucide-react';
+import { Award, Flame, Home, RotateCcw, Scissors, ShieldCheck, Zap } from 'lucide-react';
 import type { RoomState } from '../types/game';
 import { Avatar } from './Avatar';
 import { InkStamp, ScrewHead } from './Icons';
@@ -154,13 +154,23 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1">
+                    <div className="flex items-center justify-between py-1 border-b border-[#2C2F38]">
                       <span className="inline-flex items-center gap-1.5 text-muted">
                         <Flame className="w-3.5 h-3.5 text-wireRed" />
                         Bombas explotadas
                       </span>
                       <span className="font-mono font-bold text-cream tabular-nums">
                         {player.explosions}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between py-1">
+                      <span className="inline-flex items-center gap-1.5 text-muted">
+                        <Zap className="w-3.5 h-3.5 text-wireMustard" />
+                        Mejor racha
+                      </span>
+                      <span className="font-mono font-bold text-wireMustard tabular-nums">
+                        {player.maxStreak ?? 0}
                       </span>
                     </div>
                   </div>

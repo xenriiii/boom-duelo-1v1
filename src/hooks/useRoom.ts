@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { onDisconnect, onValue, ref, serverTimestamp, update } from 'firebase/database';
 import { db, getServerNow, isFirebaseConfigured } from '../lib/firebase';
 import { subscribeP2PRoom } from '../lib/p2pRoom';
-import { advanceToNextRound } from '../lib/roomService';
+import { advanceToNextRound, resolveBettingTimeout } from '../lib/roomService';
 import type { RoomState } from '../types/game';
 
 export interface UseRoomResult {
@@ -117,6 +117,8 @@ export function useRoom(roomCode: string | null, playerId: string | null): UseRo
   const roomStatus = room?.status;
   const roundNumber = room?.currentRound?.roundNumber ?? null;
   const resultEndsAt = room?.currentRound?.resultEndsAt ?? null;
+  const bettingActive = room?.currentRound?.bettingPhase?.active ?? false;
+  const bettingEndsAt = room?.currentRound?.bettingPhase?.endsAt ?? null;
   const hostId = room?.hostId ?? null;
 
   useEffect(() => {
@@ -138,6 +140,34 @@ export function useRoom(roomCode: string | null, playerId: string | null): UseRo
       window.clearTimeout(timerId);
     };
   }, [normalizedCode, playerId, roomStatus, roundNumber, resultEndsAt, hostId]);
+
+  // Auto-resolve bettingPhase after bettingPhase.endsAt
+  useEffect(() => {
+    if (
+      !normalizedCode ||
+      !playerId ||
+      roomStatus !== 'playing' ||
+      !roundNumber ||
+      !bettingActive ||
+      !bettingEndsAt
+    ) {
+      return;
+    }
+
+    const isHost = hostId === playerId;
+    const fallbackDelayMs = isHost ? 0 : 1000;
+    const delayMs = Math.max(0, bettingEndsAt - getServerNow() + fallbackDelayMs);
+
+    const timerId = window.setTimeout(() => {
+      resolveBettingTimeout(normalizedCode, roundNumber).catch((err) => {
+        console.warn('[useRoom] Error al resolver fase de apuesta:', err);
+      });
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(timerId);
+    };
+  }, [normalizedCode, playerId, roomStatus, roundNumber, bettingActive, bettingEndsAt, hostId]);
 
   const isRivalDisconnected = useMemo(() => {
     if (!room || !playerId || !room.players) return false;

@@ -1,8 +1,17 @@
 import Peer, { type DataConnection } from 'peerjs';
 import { buildQuestionDeck, buildWiresForQuestion, getQuestionById } from './questionLoader';
 import {
+  ALL_GADGETS,
+  BET_OPTIONS,
+  BETTING_DURATION_MS,
+  BOMB_MODIFIER_META,
   DIFFICULTY_MULTIPLIERS,
+  INTRO_CINEMATIC_MS,
+  MAX_GADGET_SLOTS,
+  getStreakMultiplier,
   type AvatarShape,
+  type BombModifier,
+  type GadgetType,
   type Player,
   type Question,
   type RoomConfig,
@@ -16,6 +25,13 @@ const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const ROOM_CODE_LENGTH = 4;
 const RESULT_DURATION_MS = 4000;
 
+const SPECIAL_MODIFIERS: BombModifier[] = [
+  'double_detonator',
+  'express',
+  'blackout',
+  'betting',
+];
+
 const AVATAR_COLORS = ['#E85D04', '#2A9D8F', '#E09F3E', '#D62828', '#1D4ED8'] as const;
 const AVATAR_SHAPES: readonly AvatarShape[] = [
   'circle',
@@ -28,8 +44,10 @@ const AVATAR_SHAPES: readonly AvatarShape[] = [
 const DEFAULT_ROOM_CONFIG: RoomConfig = {
   totalBombs: 10,
   difficulty: 'mixto',
-  turnSeconds: 15,
+  turnSeconds: 30,
   category: 'Cultura General Mix',
+  specialBombsEnabled: true,
+  gadgetsEnabled: true,
 };
 
 const PEER_OPTIONS = {
@@ -48,7 +66,12 @@ type GuestMessage =
   | { type: 'TIMEOUT'; expectedRoundNumber: number; expectedActivePlayerId: string }
   | { type: 'ADVANCE' }
   | { type: 'REMATCH' }
-  | { type: 'LEAVE'; playerId: string };
+  | { type: 'LEAVE'; playerId: string }
+  | { type: 'PLACE_BET'; playerId: string; amount: number }
+  | { type: 'RESOLVE_BET_TIMEOUT'; roundNumber: number }
+  | { type: 'USE_GADGET'; playerId: string; gadget: GadgetType; targetGadgetIndex?: number }
+  | { type: 'HOVER_WIRE'; playerId: string; wireIndex: number | null }
+  | { type: 'TAUNT'; playerId: string; text: string };
 
 type HostMessage =
   | { type: 'STATE'; room: RoomState; hostNow: number }
@@ -99,32 +122,115 @@ function getRivalId(room: RoomState, playerId: string): string | null {
   return order.find((id) => id !== playerId) ?? null;
 }
 
+function pickRandomGadget(): GadgetType {
+  return ALL_GADGETS[Math.floor(Math.random() * ALL_GADGETS.length)];
+}
+
+function dealInitialGadgets(gadgetsEnabled: boolean): GadgetType[] {
+  if (!gadgetsEnabled) return [];
+  return [pickRandomGadget(), pickRandomGadget()];
+}
+
+function pickBombModifier(
+  roundNumber: number,
+  totalBombs: number,
+  specialBombsEnabled: boolean,
+  previousModifier?: BombModifier
+): BombModifier {
+  if (!specialBombsEnabled) return 'standard';
+  if (roundNumber === totalBombs) return 'golden_final';
+  if (roundNumber === 1) return 'standard';
+  if (Math.random() < 0.65) {
+    const pool = SPECIAL_MODIFIERS.filter((m) => m !== previousModifier);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  return 'standard';
+}
+
 function createRoundState(
   roundNumber: number,
   question: Question,
   startingPlayerId: string,
-  turnSeconds: number,
-  now: number
+  config: RoomConfig,
+  playerIds: string[],
+  now: number,
+  previousModifier?: BombModifier,
+  supplyDropNotice: string | null = null
 ): RoundState {
+  const modifier = pickBombModifier(
+    roundNumber,
+    config.totalBombs,
+    Boolean(config.specialBombsEnabled),
+    previousModifier
+  );
+  const modifierMultiplier = BOMB_MODIFIER_META[modifier].multiplier;
+  const effectiveTurnSeconds =
+    modifier === 'express'
+      ? Math.max(10, Math.round(config.turnSeconds / 2))
+      : config.turnSeconds;
+
+  const wires = buildWiresForQuestion(question);
+  if (modifier === 'double_detonator') {
+    const safeCandidates = wires.filter((w) => !w.isCorrect);
+    if (safeCandidates.length > 0) {
+      const overloaded = safeCandidates[Math.floor(Math.random() * safeCandidates.length)];
+      overloaded.isOverloaded = true;
+    }
+  }
+
+  const introEndsAt = now + INTRO_CINEMATIC_MS;
+  let bettingPhase: RoundState['bettingPhase'] = null;
+  let roundStartedAt = introEndsAt;
+  let turnStartedAt = introEndsAt;
+  let turnDeadline = introEndsAt + effectiveTurnSeconds * 1000;
+
+  if (modifier === 'betting') {
+    const bets: Record<string, number | null> = {};
+    for (const id of playerIds) {
+      bets[id] = null;
+    }
+    const bettingEndsAt = introEndsAt + BETTING_DURATION_MS;
+    bettingPhase = {
+      active: true,
+      bets,
+      endsAt: bettingEndsAt,
+    };
+    roundStartedAt = bettingEndsAt;
+    turnStartedAt = bettingEndsAt;
+    turnDeadline = bettingEndsAt + effectiveTurnSeconds * 1000;
+  }
+
   return {
     roundNumber,
     questionId: question.id,
     category: question.category,
     difficulty: question.difficulty,
+    modifier,
+    modifierMultiplier,
+    effectiveTurnSeconds,
     question: question.question,
     explanation: question.explanation,
-    wires: buildWiresForQuestion(question),
+    wires,
     pot: 0,
     activePlayerId: startingPlayerId,
     startingPlayerId,
-    turnStartedAt: now,
-    turnDeadline: now + turnSeconds * 1000,
+    introEndsAt,
+    roundStartedAt,
+    turnStartedAt,
+    turnDeadline,
+    doubleOrNothingActive: false,
+    doubleOrNothingBy: null,
+    shieldActiveFor: null,
+    handcuffedPlayerId: null,
+    bettingPhase,
+    hoverWireIndex: null,
     outcome: 'playing',
     loserId: null,
     winnerId: null,
     awardedPoints: 0,
     triggeredWireIndex: null,
     resultEndsAt: null,
+    supplyDropNotice,
   };
 }
 
@@ -173,10 +279,18 @@ function adjustTimestampsForGuest(room: RoomState, hostNow: number): RoomState {
   const offset = Date.now() - hostNow;
   if (!room.currentRound || Math.abs(offset) < 100) return room;
   const round = { ...room.currentRound };
+  round.introEndsAt = round.introEndsAt + offset;
+  round.roundStartedAt = round.roundStartedAt + offset;
   round.turnStartedAt = round.turnStartedAt + offset;
   round.turnDeadline = round.turnDeadline + offset;
   if (round.resultEndsAt !== null) {
     round.resultEndsAt = round.resultEndsAt + offset;
+  }
+  if (round.bettingPhase) {
+    round.bettingPhase = {
+      ...round.bettingPhase,
+      endsAt: round.bettingPhase.endsAt + offset,
+    };
   }
   return { ...room, currentRound: round };
 }
@@ -238,6 +352,9 @@ function hostApplyJoin(playerId: string, playerName: string, conn: DataConnectio
     safeCuts: 0,
     explosions: 0,
     defusals: 0,
+    streak: 0,
+    maxStreak: 0,
+    gadgets: [],
   };
 
   currentRoom.players[playerId] = guestPlayer;
@@ -248,10 +365,221 @@ function hostApplyJoin(playerId: string, playerName: string, conn: DataConnectio
   broadcastFromHost();
 }
 
+function finalizeBettingPhase(room: RoomState, byPlayerId: string | null, now: number): void {
+  const round = room.currentRound;
+  if (!round || !round.bettingPhase) return;
+
+  const order = Array.isArray(room.playerOrder) ? room.playerOrder : Object.keys(room.players);
+  for (const id of order) {
+    const player = room.players[id];
+    if (!player) continue;
+    const rawBet = round.bettingPhase.bets[id];
+    const bet = typeof rawBet === 'number' ? rawBet : 0;
+    round.bettingPhase.bets[id] = bet;
+    const deducted = Math.min(player.score, bet);
+    player.score = Math.max(0, player.score - deducted);
+    round.pot += bet;
+  }
+
+  round.bettingPhase.active = false;
+  round.roundStartedAt = now;
+  round.turnStartedAt = now;
+  round.turnDeadline = now + round.effectiveTurnSeconds * 1000;
+  room.lastEvent = {
+    type: 'bet_locked',
+    byPlayerId,
+    timestamp: now,
+  };
+}
+
+function hostApplyPlaceBet(playerId: string, amount: number): void {
+  if (!currentRoom || currentRoom.status !== 'playing' || !currentRoom.currentRound) return;
+  const round = currentRoom.currentRound;
+  if (round.outcome !== 'playing' || !round.bettingPhase || !round.bettingPhase.active) return;
+  if (!(BET_OPTIONS as readonly number[]).includes(amount)) return;
+  if (!currentRoom.players[playerId]) return;
+  if (typeof round.bettingPhase.bets[playerId] === 'number') return;
+
+  round.bettingPhase.bets[playerId] = amount;
+
+  const order = Array.isArray(currentRoom.playerOrder)
+    ? currentRoom.playerOrder
+    : Object.keys(currentRoom.players);
+  const allBet = order.every((id) => typeof round.bettingPhase?.bets[id] === 'number');
+
+  if (allBet) {
+    finalizeBettingPhase(currentRoom, playerId, Date.now());
+  }
+
+  broadcastFromHost();
+}
+
+function hostApplyResolveBettingTimeout(roundNumber: number): void {
+  if (!currentRoom || currentRoom.status !== 'playing' || !currentRoom.currentRound) return;
+  const round = currentRoom.currentRound;
+  if (
+    round.outcome !== 'playing' ||
+    round.roundNumber !== roundNumber ||
+    !round.bettingPhase ||
+    !round.bettingPhase.active
+  ) {
+    return;
+  }
+
+  const now = Date.now();
+  if (now < round.bettingPhase.endsAt - 250) return;
+
+  finalizeBettingPhase(currentRoom, null, now);
+  broadcastFromHost();
+}
+
+function applyNonAdrenalineGadget(
+  gadget: Exclude<GadgetType, 'adrenaline'>,
+  playerId: string,
+  rivalId: string,
+  round: RoundState
+): boolean {
+  switch (gadget) {
+    case 'double_or_nothing': {
+      if (round.doubleOrNothingActive) return false;
+      round.doubleOrNothingActive = true;
+      round.doubleOrNothingBy = playerId;
+      return true;
+    }
+    case 'shield_fuse': {
+      if (round.shieldActiveFor === playerId) return false;
+      round.shieldActiveFor = playerId;
+      return true;
+    }
+    case 'handcuffs': {
+      if (round.handcuffedPlayerId === rivalId) return false;
+      round.handcuffedPlayerId = rivalId;
+      return true;
+    }
+    case 'remote_snip': {
+      const safeUncut = round.wires.filter((w) => !w.cut && !w.isCorrect && !w.isOverloaded);
+      if (safeUncut.length < 2) return false;
+      const chosen = safeUncut[Math.floor(Math.random() * safeUncut.length)];
+      chosen.cut = true;
+      chosen.cutBy = playerId;
+      chosen.result = 'remote';
+      if (round.hoverWireIndex === chosen.index) {
+        round.hoverWireIndex = null;
+      }
+      return true;
+    }
+  }
+}
+
+function hostApplyUseGadget(
+  playerId: string,
+  gadget: GadgetType,
+  targetGadgetIndex?: number
+): void {
+  if (!currentRoom || currentRoom.status !== 'playing' || !currentRoom.currentRound) return;
+  const round = currentRoom.currentRound;
+  if (round.outcome !== 'playing' || round.bettingPhase?.active || round.activePlayerId !== playerId) {
+    return;
+  }
+
+  const rivalId = getRivalId(currentRoom, playerId);
+  if (!rivalId) return;
+
+  const activePlayer = currentRoom.players[playerId];
+  const rivalPlayer = currentRoom.players[rivalId];
+  if (!activePlayer || !rivalPlayer) return;
+
+  const playerGadgets = Array.isArray(activePlayer.gadgets) ? [...activePlayer.gadgets] : [];
+  const gadgetIndex = playerGadgets.indexOf(gadget);
+  if (gadgetIndex === -1) return;
+
+  const now = Date.now();
+
+  if (gadget === 'adrenaline') {
+    const rivalGadgets = Array.isArray(rivalPlayer.gadgets) ? [...rivalPlayer.gadgets] : [];
+    let stealIdx = -1;
+    if (
+      typeof targetGadgetIndex === 'number' &&
+      targetGadgetIndex >= 0 &&
+      targetGadgetIndex < rivalGadgets.length &&
+      rivalGadgets[targetGadgetIndex] !== 'adrenaline'
+    ) {
+      stealIdx = targetGadgetIndex;
+    } else {
+      stealIdx = rivalGadgets.findIndex((g) => g !== 'adrenaline');
+    }
+    if (stealIdx === -1) return;
+
+    const stolen = rivalGadgets[stealIdx] as Exclude<GadgetType, 'adrenaline'>;
+    const applied = applyNonAdrenalineGadget(stolen, playerId, rivalId, round);
+    if (!applied) return;
+
+    rivalGadgets.splice(stealIdx, 1);
+    rivalPlayer.gadgets = rivalGadgets;
+    playerGadgets.splice(gadgetIndex, 1);
+    activePlayer.gadgets = playerGadgets;
+
+    currentRoom.lastEvent = {
+      type: 'gadget_used',
+      byPlayerId: playerId,
+      gadget: 'adrenaline',
+      timestamp: now,
+    };
+    broadcastFromHost();
+    return;
+  }
+
+  const applied = applyNonAdrenalineGadget(gadget, playerId, rivalId, round);
+  if (!applied) return;
+
+  playerGadgets.splice(gadgetIndex, 1);
+  activePlayer.gadgets = playerGadgets;
+
+  currentRoom.lastEvent = {
+    type: 'gadget_used',
+    byPlayerId: playerId,
+    gadget,
+    timestamp: now,
+  };
+  broadcastFromHost();
+}
+
+function hostApplyHoverWire(playerId: string, wireIndex: number | null): void {
+  if (!currentRoom || currentRoom.status !== 'playing' || !currentRoom.currentRound) return;
+  const round = currentRoom.currentRound;
+  if (round.outcome !== 'playing' || round.activePlayerId !== playerId) return;
+  if (round.hoverWireIndex === wireIndex) return;
+
+  round.hoverWireIndex = wireIndex;
+  broadcastFromHost();
+}
+
+function hostApplySendTaunt(playerId: string, text: string): void {
+  if (!currentRoom) return;
+  const cleanText = text.trim();
+  if (!cleanText) return;
+  const sender = currentRoom.players[playerId];
+  if (!sender) return;
+
+  const now = Date.now();
+  currentRoom.lastTaunt = {
+    id: `t_${now.toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+    fromPlayerId: playerId,
+    fromPlayerName: sender.name,
+    text: cleanText,
+    timestamp: now,
+  };
+  broadcastFromHost();
+}
+
 function hostApplyCutWire(playerId: string, wireIndex: number): void {
   if (!currentRoom || currentRoom.status !== 'playing' || !currentRoom.currentRound) return;
   const round = currentRoom.currentRound;
   if (round.outcome !== 'playing' || round.activePlayerId !== playerId) return;
+  if (round.bettingPhase?.active) return;
+
+  const now = Date.now();
+  if (now < round.introEndsAt - 200) return;
 
   const wire = round.wires[wireIndex];
   if (!wire || wire.cut) return;
@@ -259,28 +587,49 @@ function hostApplyCutWire(playerId: string, wireIndex: number): void {
   const rivalId = getRivalId(currentRoom, playerId);
   if (!rivalId) return;
 
-  const now = Date.now();
   const activePlayer = currentRoom.players[playerId];
   const rivalPlayer = currentRoom.players[rivalId];
   if (!activePlayer || !rivalPlayer) return;
 
-  if (!wire.isCorrect) {
+  const isDeadly = wire.isCorrect || Boolean(wire.isOverloaded);
+  const doubleMult = round.doubleOrNothingActive ? 2 : 1;
+
+  if (!isDeadly) {
     wire.cut = true;
     wire.cutBy = playerId;
     wire.result = 'safe';
 
-    const points = Math.round(100 * DIFFICULTY_MULTIPLIERS[round.difficulty]);
-    round.pot += points;
     activePlayer.safeCuts += 1;
+    activePlayer.streak = (activePlayer.streak ?? 0) + 1;
+    activePlayer.maxStreak = Math.max(activePlayer.maxStreak ?? 0, activePlayer.streak);
 
-    const uncutCount = round.wires.filter((w) => !w.cut).length;
-    if (uncutCount <= 1) {
-      const awarded = round.pot + 300;
+    const streakMult = getStreakMultiplier(activePlayer.streak);
+    const points = Math.round(
+      100 *
+        DIFFICULTY_MULTIPLIERS[round.difficulty] *
+        round.modifierMultiplier *
+        streakMult *
+        doubleMult
+    );
+    round.pot += points;
+    round.doubleOrNothingActive = false;
+    round.doubleOrNothingBy = null;
+    round.hoverWireIndex = null;
+
+    const remainingSafe = round.wires.filter(
+      (w) => !w.cut && !w.isCorrect && !w.isOverloaded
+    ).length;
+
+    if (remainingSafe === 0) {
+      const bonus = Math.round(300 * round.modifierMultiplier * doubleMult);
+      const awarded = round.pot + bonus;
       round.outcome = 'defused';
       round.winnerId = playerId;
       round.loserId = null;
       round.awardedPoints = awarded;
       round.resultEndsAt = now + RESULT_DURATION_MS;
+      round.shieldActiveFor = null;
+      round.handcuffedPlayerId = null;
       activePlayer.score += awarded;
       activePlayer.defusals += 1;
       currentRoom.status = 'round_result';
@@ -291,9 +640,14 @@ function hostApplyCutWire(playerId: string, wireIndex: number): void {
         timestamp: now,
       };
     } else {
-      round.activePlayerId = rivalId;
+      if (round.handcuffedPlayerId === rivalId) {
+        round.activePlayerId = playerId;
+        round.handcuffedPlayerId = null;
+      } else {
+        round.activePlayerId = rivalId;
+      }
       round.turnStartedAt = now;
-      round.turnDeadline = now + currentRoom.config.turnSeconds * 1000;
+      round.turnDeadline = now + round.effectiveTurnSeconds * 1000;
       currentRoom.lastEvent = {
         type: 'safe_cut',
         byPlayerId: playerId,
@@ -301,18 +655,62 @@ function hostApplyCutWire(playerId: string, wireIndex: number): void {
         timestamp: now,
       };
     }
+  } else if (round.shieldActiveFor === playerId) {
+    wire.cut = true;
+    wire.cutBy = playerId;
+    wire.result = 'shielded';
+
+    round.shieldActiveFor = null;
+    round.doubleOrNothingActive = false;
+    round.doubleOrNothingBy = null;
+    round.hoverWireIndex = null;
+
+    const remainingDeadly = round.wires.filter(
+      (w) => !w.cut && (w.isCorrect || Boolean(w.isOverloaded))
+    ).length;
+
+    if (remainingDeadly === 0) {
+      const awarded = round.pot;
+      round.outcome = 'defused';
+      round.winnerId = playerId;
+      round.loserId = null;
+      round.awardedPoints = awarded;
+      round.resultEndsAt = now + RESULT_DURATION_MS;
+      round.handcuffedPlayerId = null;
+      activePlayer.score += awarded;
+      activePlayer.defusals += 1;
+      currentRoom.status = 'round_result';
+    } else {
+      round.activePlayerId = rivalId;
+      round.turnStartedAt = now;
+      round.turnDeadline = now + round.effectiveTurnSeconds * 1000;
+    }
+
+    currentRoom.lastEvent = {
+      type: 'shield_saved',
+      byPlayerId: playerId,
+      wireIndex,
+      timestamp: now,
+    };
   } else {
     wire.cut = true;
     wire.cutBy = playerId;
     wire.result = 'detonated';
 
-    const awarded = round.pot + 200;
+    activePlayer.streak = 0;
+    const bonus = Math.round(200 * round.modifierMultiplier);
+    const awarded = Math.round((round.pot + bonus) * doubleMult);
     round.outcome = 'exploded';
     round.loserId = playerId;
     round.winnerId = rivalId;
     round.triggeredWireIndex = wireIndex;
     round.awardedPoints = awarded;
     round.resultEndsAt = now + RESULT_DURATION_MS;
+    round.doubleOrNothingActive = false;
+    round.doubleOrNothingBy = null;
+    round.shieldActiveFor = null;
+    round.handcuffedPlayerId = null;
+    round.hoverWireIndex = null;
     rivalPlayer.score += awarded;
     activePlayer.explosions += 1;
     currentRoom.status = 'round_result';
@@ -332,6 +730,7 @@ function hostApplyTimeout(expectedRoundNumber: number, expectedActivePlayerId: s
   const round = currentRoom.currentRound;
   if (
     round.outcome !== 'playing' ||
+    round.bettingPhase?.active ||
     round.roundNumber !== expectedRoundNumber ||
     round.activePlayerId !== expectedActivePlayerId
   ) {
@@ -348,18 +747,30 @@ function hostApplyTimeout(expectedRoundNumber: number, expectedActivePlayerId: s
   const rivalPlayer = currentRoom.players[rivalId];
   if (!activePlayer || !rivalPlayer) return;
 
-  const bombWire = round.wires.find((w) => w.isCorrect);
+  const bombWire =
+    round.wires.find((w) => !w.cut && w.isCorrect) ??
+    round.wires.find((w) => !w.cut && Boolean(w.isOverloaded)) ??
+    round.wires.find((w) => w.isCorrect);
   if (bombWire) {
     bombWire.result = 'detonated';
     round.triggeredWireIndex = bombWire.index;
   }
 
-  const awarded = round.pot + 200;
+  const doubleMult = round.doubleOrNothingActive ? 2 : 1;
+  const bonus = Math.round(200 * round.modifierMultiplier);
+  const awarded = Math.round((round.pot + bonus) * doubleMult);
+
+  activePlayer.streak = 0;
   round.outcome = 'timeout';
   round.loserId = expectedActivePlayerId;
   round.winnerId = rivalId;
   round.awardedPoints = awarded;
   round.resultEndsAt = now + RESULT_DURATION_MS;
+  round.doubleOrNothingActive = false;
+  round.doubleOrNothingBy = null;
+  round.shieldActiveFor = null;
+  round.handcuffedPlayerId = null;
+  round.hoverWireIndex = null;
   rivalPlayer.score += awarded;
   activePlayer.explosions += 1;
   currentRoom.status = 'round_result';
@@ -388,24 +799,48 @@ function hostApplyAdvance(): void {
     return;
   }
 
+  const nextRoundNumber = prevRound.roundNumber + 1;
   const nextIndex = prevRound.roundNumber;
   const nextQuestionId = currentRoom.questionDeckIds[nextIndex];
   const question =
     (nextQuestionId ? getQuestionById(nextQuestionId) : undefined) ??
     buildQuestionDeck(currentRoom.config.category, currentRoom.config.difficulty, 1)[0];
 
+  const order = Array.isArray(currentRoom.playerOrder)
+    ? currentRoom.playerOrder
+    : Object.keys(currentRoom.players);
+
+  let supplyDropNotice: string | null = null;
+  if (currentRoom.config.gadgetsEnabled && nextRoundNumber >= 3 && nextRoundNumber % 2 === 1) {
+    for (const id of order) {
+      const player = currentRoom.players[id];
+      if (!player) continue;
+      const gadgets = Array.isArray(player.gadgets) ? [...player.gadgets] : [];
+      if (gadgets.length < MAX_GADGET_SLOTS) {
+        gadgets.push(pickRandomGadget());
+        player.gadgets = gadgets;
+      }
+    }
+    supplyDropNotice = '+1 GADGET EN LA BANDEJA';
+  }
+
   const nextStarter = getRivalId(currentRoom, prevRound.startingPlayerId) ?? currentRoom.hostId;
-  currentRoom.currentRound = createRoundState(
-    prevRound.roundNumber + 1,
+  const nextRound = createRoundState(
+    nextRoundNumber,
     question,
     nextStarter,
-    currentRoom.config.turnSeconds,
-    now
+    currentRoom.config,
+    order,
+    now,
+    prevRound.modifier,
+    supplyDropNotice
   );
+  currentRoom.currentRound = nextRound;
   currentRoom.status = 'playing';
   currentRoom.lastEvent = {
     type: 'round_start',
     byPlayerId: null,
+    modifier: nextRound.modifier,
     timestamp: now,
   };
 
@@ -419,12 +854,16 @@ function hostApplyStartOrRematch(): void {
     throw new Error('Se necesitan 2 jugadores para iniciar la partida.');
   }
 
+  const gadgetsEnabled = Boolean(currentRoom.config.gadgetsEnabled);
   for (const id of playerIds) {
     const p = currentRoom.players[id];
     p.score = 0;
     p.safeCuts = 0;
     p.explosions = 0;
     p.defusals = 0;
+    p.streak = 0;
+    p.maxStreak = 0;
+    p.gadgets = dealInitialGadgets(gadgetsEnabled);
   }
 
   const deck = buildQuestionDeck(
@@ -433,18 +872,23 @@ function hostApplyStartOrRematch(): void {
     currentRoom.config.totalBombs
   );
   const now = Date.now();
-  currentRoom.questionDeckIds = deck.map((q) => q.id);
-  currentRoom.currentRound = createRoundState(
+  const firstRound = createRoundState(
     1,
     deck[0],
     playerIds[0],
-    currentRoom.config.turnSeconds,
-    now
+    currentRoom.config,
+    playerIds,
+    now,
+    undefined,
+    null
   );
+  currentRoom.questionDeckIds = deck.map((q) => q.id);
+  currentRoom.currentRound = firstRound;
   currentRoom.status = 'playing';
   currentRoom.lastEvent = {
     type: 'round_start',
     byPlayerId: null,
+    modifier: firstRound.modifier,
     timestamp: now,
   };
 
@@ -471,6 +915,21 @@ function attachHostListeners(hostPeer: Peer): void {
           break;
         case 'REMATCH':
           hostApplyStartOrRematch();
+          break;
+        case 'PLACE_BET':
+          hostApplyPlaceBet(msg.playerId, msg.amount);
+          break;
+        case 'RESOLVE_BET_TIMEOUT':
+          hostApplyResolveBettingTimeout(msg.roundNumber);
+          break;
+        case 'USE_GADGET':
+          hostApplyUseGadget(msg.playerId, msg.gadget, msg.targetGadgetIndex);
+          break;
+        case 'HOVER_WIRE':
+          hostApplyHoverWire(msg.playerId, msg.wireIndex);
+          break;
+        case 'TAUNT':
+          hostApplySendTaunt(msg.playerId, msg.text);
           break;
         case 'LEAVE':
           if (currentRoom && currentRoom.players[msg.playerId]) {
@@ -539,6 +998,9 @@ export async function p2pCreateRoom(
         safeCuts: 0,
         explosions: 0,
         defusals: 0,
+        streak: 0,
+        maxStreak: 0,
+        gadgets: [],
       },
     },
     playerOrder: [playerId],
@@ -668,7 +1130,6 @@ export async function p2pReconnectRoom(
   const normalized = normalizeCode(roomCode);
   const snapshot = loadHostSnapshot();
 
-  // If this browser was the host of this room, restore host peer & snapshot
   if (snapshot && snapshot.code === normalized && snapshot.hostId === playerId) {
     try {
       cleanupPeer();
@@ -706,7 +1167,6 @@ export async function p2pReconnectRoom(
     }
   }
 
-  // Otherwise try reconnecting as guest
   try {
     await p2pJoinRoom(normalized, playerName, playerId);
     return true;
@@ -782,5 +1242,70 @@ export async function p2pRequestRematch(_roomCode: string): Promise<void> {
     hostApplyStartOrRematch();
   } else if (role === 'guest' && activeConn && activeConn.open) {
     activeConn.send({ type: 'REMATCH' } satisfies GuestMessage);
+  }
+}
+
+export async function p2pPlaceBet(
+  _roomCode: string,
+  playerId: string,
+  amount: number
+): Promise<void> {
+  if (role === 'host') {
+    hostApplyPlaceBet(playerId, amount);
+  } else if (role === 'guest' && activeConn && activeConn.open) {
+    activeConn.send({ type: 'PLACE_BET', playerId, amount } satisfies GuestMessage);
+  }
+}
+
+export async function p2pResolveBettingTimeout(
+  _roomCode: string,
+  roundNumber: number
+): Promise<void> {
+  if (role === 'host') {
+    hostApplyResolveBettingTimeout(roundNumber);
+  } else if (role === 'guest' && activeConn && activeConn.open) {
+    activeConn.send({ type: 'RESOLVE_BET_TIMEOUT', roundNumber } satisfies GuestMessage);
+  }
+}
+
+export async function p2pUseGadget(
+  _roomCode: string,
+  playerId: string,
+  gadget: GadgetType,
+  targetGadgetIndex?: number
+): Promise<void> {
+  if (role === 'host') {
+    hostApplyUseGadget(playerId, gadget, targetGadgetIndex);
+  } else if (role === 'guest' && activeConn && activeConn.open) {
+    activeConn.send({
+      type: 'USE_GADGET',
+      playerId,
+      gadget,
+      targetGadgetIndex,
+    } satisfies GuestMessage);
+  }
+}
+
+export async function p2pSetHoverWire(
+  _roomCode: string,
+  playerId: string,
+  wireIndex: number | null
+): Promise<void> {
+  if (role === 'host') {
+    hostApplyHoverWire(playerId, wireIndex);
+  } else if (role === 'guest' && activeConn && activeConn.open) {
+    activeConn.send({ type: 'HOVER_WIRE', playerId, wireIndex } satisfies GuestMessage);
+  }
+}
+
+export async function p2pSendTaunt(
+  _roomCode: string,
+  playerId: string,
+  text: string
+): Promise<void> {
+  if (role === 'host') {
+    hostApplySendTaunt(playerId, text);
+  } else if (role === 'guest' && activeConn && activeConn.open) {
+    activeConn.send({ type: 'TAUNT', playerId, text } satisfies GuestMessage);
   }
 }

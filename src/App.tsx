@@ -7,7 +7,7 @@ import { SoundToggle } from './components/SoundToggle';
 import { WaitingRoom } from './components/WaitingRoom';
 import { useRoom } from './hooks/useRoom';
 import { useTimer } from './hooks/useTimer';
-import { isFirebaseConfigured } from './lib/firebase';
+import { getServerNow, isFirebaseConfigured } from './lib/firebase';
 import {
   advanceToNextRound,
   clearSession,
@@ -17,13 +17,17 @@ import {
   handleTurnTimeout,
   joinRoom,
   leaveRoom,
+  placeBet,
   reconnectRoom,
   requestRematch,
+  sendTaunt,
+  setHoverWire,
   startGame,
   updateRoomConfig,
+  useGadget,
 } from './lib/roomService';
 import { soundEngine } from './lib/soundEngine';
-import type { RoomConfig } from './types/game';
+import type { GadgetType, RoomConfig } from './types/game';
 
 function getSalaFromUrl(): string {
   try {
@@ -63,10 +67,14 @@ export const App: React.FC = () => {
   const [reconnecting, setReconnecting] = useState<boolean>(false);
   const [actionLoading, setActionLoading] = useState<boolean>(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [introPassed, setIntroPassed] = useState<boolean>(true);
 
   const hasInitializedEventRef = useRef<boolean>(false);
   const lastEventTimestampRef = useRef<number | null>(null);
+  const hasInitializedTauntRef = useRef<boolean>(false);
+  const lastTauntIdRef = useRef<string | null>(null);
   const lastTickKeyRef = useRef<string | null>(null);
+  const lastHoveredWireRef = useRef<number | null>(null);
 
   // Automatic session reconnection on mount
   useEffect(() => {
@@ -117,11 +125,14 @@ export const App: React.FC = () => {
     }
   }, [roomCode]);
 
-  // Reset event tracking whenever we switch rooms
+  // Reset event & taunt tracking whenever we switch rooms
   useEffect(() => {
     hasInitializedEventRef.current = false;
     lastEventTimestampRef.current = null;
+    hasInitializedTauntRef.current = false;
+    lastTauntIdRef.current = null;
     lastTickKeyRef.current = null;
+    lastHoveredWireRef.current = null;
   }, [roomCode]);
 
   const { room, loading: roomLoading, error: roomError, isRivalDisconnected } = useRoom(
@@ -141,10 +152,34 @@ export const App: React.FC = () => {
   }, [roomCode, roomLoading, room, roomError]);
 
   const activeRound = room?.currentRound ?? null;
+
+  // Pause turn countdown until the 1.35s intro cinematic has finished
+  useEffect(() => {
+    if (!activeRound || room?.status !== 'playing' || activeRound.outcome !== 'playing') {
+      setIntroPassed(true);
+      return;
+    }
+
+    const remaining = activeRound.introEndsAt - getServerNow();
+    if (remaining <= 0) {
+      setIntroPassed(true);
+      return;
+    }
+
+    setIntroPassed(false);
+    const timeoutId = window.setTimeout(() => {
+      setIntroPassed(true);
+    }, remaining + 20);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [room?.status, activeRound?.roundNumber, activeRound?.introEndsAt, activeRound?.outcome]);
+
   const timerActive =
     room?.status === 'playing' &&
     Boolean(activeRound) &&
-    activeRound?.outcome === 'playing';
+    activeRound?.outcome === 'playing' &&
+    introPassed &&
+    !activeRound?.bettingPhase?.active;
   const timerDeadline = activeRound?.turnDeadline ?? null;
 
   const onTurnTimeout = useCallback(() => {
@@ -212,13 +247,46 @@ export const App: React.FC = () => {
         soundEngine.playDefuse();
         break;
       case 'round_start':
-        soundEngine.playModuleSwap();
+        soundEngine.playBombIntro(
+          event.modifier ?? room.currentRound?.modifier ?? 'standard'
+        );
+        break;
+      case 'gadget_used':
+        if (event.gadget) {
+          soundEngine.playGadget(event.gadget);
+        }
+        break;
+      case 'shield_saved':
+        soundEngine.playWireSnip();
+        soundEngine.playShieldSave();
+        break;
+      case 'bet_locked':
+        soundEngine.playBetLock();
         break;
       case 'game_over':
         soundEngine.playFanfare();
         break;
     }
   }, [room]);
+
+  // Play walkie-talkie squelch on new taunts
+  useEffect(() => {
+    if (!room) return;
+
+    const taunt = room.lastTaunt;
+    if (!hasInitializedTauntRef.current) {
+      hasInitializedTauntRef.current = true;
+      lastTauntIdRef.current = taunt?.id ?? null;
+      return;
+    }
+
+    if (!taunt || taunt.id === lastTauntIdRef.current) {
+      return;
+    }
+
+    lastTauntIdRef.current = taunt.id;
+    soundEngine.playWalkieTalkie();
+  }, [room?.lastTaunt?.id]);
 
   const handleToggleMute = useCallback(() => {
     const nextMuted = soundEngine.toggleMute();
@@ -301,6 +369,7 @@ export const App: React.FC = () => {
   const handleCutWire = useCallback(
     (wireIndex: number) => {
       if (!roomCode || !playerId) return;
+      lastHoveredWireRef.current = null;
       cutWire(roomCode, playerId, wireIndex).catch((err) => {
         console.warn('[App] Error al cortar cable:', err);
       });
@@ -314,6 +383,48 @@ export const App: React.FC = () => {
       console.warn('[App] Error al avanzar de ronda:', err);
     });
   }, [roomCode]);
+
+  const handleUseGadget = useCallback(
+    (gadget: GadgetType, targetGadgetIndex?: number) => {
+      if (!roomCode || !playerId) return;
+      useGadget(roomCode, playerId, gadget, targetGadgetIndex).catch((err) => {
+        console.warn('[App] Error al usar gadget:', err);
+      });
+    },
+    [roomCode, playerId]
+  );
+
+  const handlePlaceBet = useCallback(
+    (amount: number) => {
+      if (!roomCode || !playerId) return;
+      placeBet(roomCode, playerId, amount).catch((err) => {
+        console.warn('[App] Error al registrar apuesta:', err);
+      });
+    },
+    [roomCode, playerId]
+  );
+
+  const handleHoverWire = useCallback(
+    (wireIndex: number | null) => {
+      if (!roomCode || !playerId) return;
+      if (lastHoveredWireRef.current === wireIndex) return;
+      lastHoveredWireRef.current = wireIndex;
+      setHoverWire(roomCode, playerId, wireIndex).catch((err) => {
+        console.warn('[App] Error al actualizar cable en duda:', err);
+      });
+    },
+    [roomCode, playerId]
+  );
+
+  const handleSendTaunt = useCallback(
+    (text: string) => {
+      if (!roomCode || !playerId) return;
+      sendTaunt(roomCode, playerId, text).catch((err) => {
+        console.warn('[App] Error al enviar mensaje por walkie-talkie:', err);
+      });
+    },
+    [roomCode, playerId]
+  );
 
   const handleRematch = useCallback(() => {
     if (!roomCode) return;
@@ -387,6 +498,10 @@ export const App: React.FC = () => {
         isRivalDisconnected={isRivalDisconnected}
         onCutWire={handleCutWire}
         onAdvanceRound={handleAdvanceRound}
+        onUseGadget={handleUseGadget}
+        onPlaceBet={handlePlaceBet}
+        onHoverWire={handleHoverWire}
+        onSendTaunt={handleSendTaunt}
         onLeave={handleLeave}
         playClick={playClick}
       />

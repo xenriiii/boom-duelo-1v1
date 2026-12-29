@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import { Check, Copy, Link2, LogOut, Play, Shield, Sliders, Users } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  Link2,
+  LogOut,
+  Play,
+  Shield,
+  Sliders,
+  Sparkles,
+  Users,
+  Wrench,
+} from 'lucide-react';
 import {
   BOMB_COUNT_OPTIONS,
   CATEGORIES,
@@ -369,6 +380,138 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
                     </button>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* Hardware Toggle Switches: Special Bombs & Gadgets */}
+            <div className="pt-2 border-t border-[#2E313A] space-y-2.5">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                Modificadores tácticos
+              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {/* Módulos Especiales Toggle */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={room.config.specialBombsEnabled}
+                  disabled={!isHost}
+                  onClick={() => {
+                    playClick();
+                    onUpdateConfig({
+                      specialBombsEnabled: !room.config.specialBombsEnabled,
+                    });
+                  }}
+                  className={[
+                    'rounded-[5px] border-2 p-3 text-left transition-all duration-100 flex items-start justify-between gap-2.5',
+                    room.config.specialBombsEnabled
+                      ? 'bg-[#28241C] border-wireMustard/80'
+                      : 'bg-[#17181C] border-[#121316]',
+                    !isHost
+                      ? 'cursor-default opacity-85'
+                      : 'cursor-pointer hover:border-wireMustard active:translate-y-[1px]',
+                  ].join(' ')}
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <Sparkles
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          room.config.specialBombsEnabled ? 'text-wireMustard' : 'text-muted'
+                        }`}
+                      />
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-cream">
+                        Módulos Especiales
+                      </span>
+                    </div>
+                    <p className="text-[11px] leading-snug text-muted">
+                      Doble Detonador, Express, Cortocircuito, Apuesta y Dorada Final.
+                    </p>
+                  </div>
+
+                  {/* Physical Toggle Pill / Guest Status Badge */}
+                  {isHost ? (
+                    <span
+                      className={`shrink-0 mt-0.5 w-11 h-6 rounded-full border-2 border-[#0E0F12] p-0.5 flex items-center transition-colors ${
+                        room.config.specialBombsEnabled
+                          ? 'bg-wireMustard justify-end'
+                          : 'bg-[#25272C] justify-start'
+                      }`}
+                    >
+                      <span className="w-4 h-4 rounded-full bg-cream border border-[#121316] shadow-sm" />
+                    </span>
+                  ) : (
+                    <span
+                      className={`shrink-0 px-2 py-0.5 rounded-[3px] font-mono text-[10px] font-bold uppercase tracking-wider border ${
+                        room.config.specialBombsEnabled
+                          ? 'bg-wireMustard/20 text-wireMustard border-wireMustard/60'
+                          : 'bg-[#25272C] text-muted border-[#343842]'
+                      }`}
+                    >
+                      {room.config.specialBombsEnabled ? 'ON' : 'OFF'}
+                    </span>
+                  )}
+                </button>
+
+                {/* Caja de Gadgets Toggle */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={room.config.gadgetsEnabled}
+                  disabled={!isHost}
+                  onClick={() => {
+                    playClick();
+                    onUpdateConfig({
+                      gadgetsEnabled: !room.config.gadgetsEnabled,
+                    });
+                  }}
+                  className={[
+                    'rounded-[5px] border-2 p-3 text-left transition-all duration-100 flex items-start justify-between gap-2.5',
+                    room.config.gadgetsEnabled
+                      ? 'bg-[#1D2724] border-wireGreen/80'
+                      : 'bg-[#17181C] border-[#121316]',
+                    !isHost
+                      ? 'cursor-default opacity-85'
+                      : 'cursor-pointer hover:border-wireGreen active:translate-y-[1px]',
+                  ].join(' ')}
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <Wrench
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          room.config.gadgetsEnabled ? 'text-wireGreen' : 'text-muted'
+                        }`}
+                      />
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-cream">
+                        Caja de Gadgets
+                      </span>
+                    </div>
+                    <p className="text-[11px] leading-snug text-muted">
+                      Estilo Buckshot Roulette: 2 al inicio + 1 cada 2 rondas.
+                    </p>
+                  </div>
+
+                  {isHost ? (
+                    <span
+                      className={`shrink-0 mt-0.5 w-11 h-6 rounded-full border-2 border-[#0E0F12] p-0.5 flex items-center transition-colors ${
+                        room.config.gadgetsEnabled
+                          ? 'bg-wireGreen justify-end'
+                          : 'bg-[#25272C] justify-start'
+                      }`}
+                    >
+                      <span className="w-4 h-4 rounded-full bg-cream border border-[#121316] shadow-sm" />
+                    </span>
+                  ) : (
+                    <span
+                      className={`shrink-0 px-2 py-0.5 rounded-[3px] font-mono text-[10px] font-bold uppercase tracking-wider border ${
+                        room.config.gadgetsEnabled
+                          ? 'bg-wireGreen/20 text-wireGreen border-wireGreen/60'
+                          : 'bg-[#25272C] text-muted border-[#343842]'
+                      }`}
+                    >
+                      {room.config.gadgetsEnabled ? 'ON' : 'OFF'}
+                    </span>
+                  )}
+                </button>
               </div>
             </div>
           </div>

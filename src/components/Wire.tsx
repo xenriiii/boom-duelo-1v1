@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Shield, Zap } from 'lucide-react';
 import type { WireColor, WireState } from '../types/game';
 import { InkStamp, SparkBurst, WireCuttersIcon } from './Icons';
 
@@ -8,6 +9,10 @@ export interface WireProps {
   canCut: boolean;
   onCut: (index: number) => void;
   revealCorrect?: boolean;
+  isRivalHovering?: boolean;
+  onHoverChange?: (hovering: boolean) => void;
+  blackoutStage?: 'visible' | 'flicker' | 'hidden';
+  showOverloadFlash?: boolean;
 }
 
 const WIRE_PALETTE: Record<
@@ -42,6 +47,20 @@ const WIRE_PALETTE: Record<
     badgeText: 'C-04',
     label: 'VERDE',
   },
+  orange: {
+    main: '#E85D04',
+    highlight: '#FB923C',
+    shadow: '#9A3B00',
+    badgeText: 'C-05',
+    label: 'NARANJA',
+  },
+  slate: {
+    main: '#94A3B8',
+    highlight: '#CBD5E1',
+    shadow: '#475569',
+    badgeText: 'C-06',
+    label: 'ACERO',
+  },
 };
 
 export const Wire: React.FC<WireProps> = ({
@@ -50,11 +69,19 @@ export const Wire: React.FC<WireProps> = ({
   canCut,
   onCut,
   revealCorrect = false,
+  isRivalHovering = false,
+  onHoverChange,
+  blackoutStage = 'visible',
+  showOverloadFlash = false,
 }) => {
   const [showSparks, setShowSparks] = useState(false);
   const palette = WIRE_PALETTE[wire.color];
   const isInteractive = canCut && !disabled && !wire.cut;
   const showBombReveal = revealCorrect && wire.isCorrect && !wire.cut;
+  const showOverloadedReveal = revealCorrect && Boolean(wire.isOverloaded) && !wire.cut;
+  const isOverloadFlashing = Boolean(showOverloadFlash && wire.isOverloaded && !wire.cut);
+  const isTextHidden = blackoutStage === 'hidden' && !wire.cut && !revealCorrect;
+  const isTextFlickering = blackoutStage === 'flicker' && !wire.cut && !revealCorrect;
 
   useEffect(() => {
     if (wire.cut) {
@@ -67,54 +94,131 @@ export const Wire: React.FC<WireProps> = ({
 
   const handleClick = () => {
     if (!isInteractive) return;
+    onHoverChange?.(false);
     onCut(wire.index);
   };
+
+  const handleMouseEnter = () => {
+    if (!isInteractive) return;
+    onHoverChange?.(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (!isInteractive) return;
+    onHoverChange?.(false);
+  };
+
+  const handleTouchStart = () => {
+    if (!isInteractive) return;
+    onHoverChange?.(true);
+  };
+
+  const containerStyle = wire.cut
+    ? wire.result === 'detonated'
+      ? 'bg-[#291416] border-wireRed'
+      : wire.result === 'shielded'
+        ? 'bg-[#192622] border-wireMustard'
+        : wire.result === 'remote'
+          ? 'bg-[#181B22] border-[#3B4254] opacity-80'
+          : 'bg-[#1A1D1E] border-[#262A2D] opacity-85'
+    : isOverloadFlashing
+      ? 'bg-[#331215] border-wireRed shadow-[0_0_16px_rgba(214,40,40,0.45)]'
+      : showBombReveal || showOverloadedReveal
+        ? 'bg-[#2A1715] border-wireRed'
+        : isRivalHovering && !isInteractive
+          ? 'bg-[#261E18] border-safety/90 shadow-[0_0_12px_rgba(232,93,4,0.28)]'
+          : 'bg-[#1D1F24] border-[#111215]';
+
+  const ariaOptionText = isTextHidden ? 'etiqueta oculta por cortocircuito' : wire.text;
 
   return (
     <button
       type="button"
       onClick={handleClick}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchStart}
       disabled={!isInteractive}
-      aria-label={`Cable ${palette.label}: ${wire.text}${wire.cut ? ' (cortado)' : ''}`}
+      aria-label={`Cable ${palette.label}: ${ariaOptionText}${wire.cut ? ' (cortado)' : ''}`}
       className={[
-        'group relative w-full text-left rounded-[6px] border-2 p-3 sm:p-3.5 transition-all duration-150 select-none overflow-hidden',
-        wire.cut
-          ? wire.result === 'detonated'
-            ? 'bg-[#291416] border-wireRed'
-            : 'bg-[#1A1D1E] border-[#262A2D] opacity-85'
-          : showBombReveal
-            ? 'bg-[#2A1715] border-wireRed'
-            : 'bg-[#1D1F24] border-[#111215]',
+        'group relative w-full text-left rounded-[6px] border-2 px-3 py-2 sm:px-3.5 sm:py-2.5 transition-all duration-150 select-none overflow-hidden',
+        containerStyle,
         isInteractive
           ? 'cursor-pointer hover:bg-[#24272E] hover:border-safety/80 active:translate-y-[1px]'
           : 'cursor-default',
       ].join(' ')}
     >
-      {/* Top label plate + cutter badge */}
-      <div className="flex items-start justify-between gap-3 mb-2.5">
-        <div className="flex items-start gap-2.5 min-w-0">
+      {/* Top label plate + cutter / status badge */}
+      <div className="flex items-start justify-between gap-2.5 mb-1.5">
+        <div className="flex items-start gap-2 min-w-0">
           <span
             className="mt-0.5 px-1.5 py-0.5 rounded-[3px] font-mono text-[10px] font-bold tracking-wider text-cream border border-black/50 shrink-0"
             style={{ backgroundColor: palette.main }}
           >
             {palette.badgeText}
           </span>
-          <span
-            className={`font-sans font-bold text-sm sm:text-base leading-snug break-words ${
-              wire.cut && wire.result === 'safe'
-                ? 'text-muted line-through decoration-2'
-                : 'text-cream'
-            }`}
-          >
-            {wire.text}
-          </span>
+          {isTextHidden ? (
+            <span className="font-mono font-bold text-xs sm:text-sm tracking-[0.14em] text-wireMustard/75 uppercase leading-snug py-0.5">
+              CORTOCIRCUITO // ???
+            </span>
+          ) : (
+            <span
+              className={`font-sans font-bold text-xs sm:text-sm leading-snug break-words ${
+                wire.cut && (wire.result === 'safe' || wire.result === 'remote')
+                  ? 'text-muted line-through decoration-2'
+                  : isTextFlickering
+                    ? 'text-wireMustard animate-led-urgent'
+                    : 'text-cream'
+              }`}
+            >
+              {wire.text}
+            </span>
+          )}
         </div>
 
         {/* Right status badge */}
-        <div className="shrink-0 flex items-center gap-1.5">
+        <div className="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
           {wire.cut && wire.result === 'safe' && <InkStamp variant="safe" />}
           {wire.cut && wire.result === 'detonated' && <InkStamp variant="detonated" />}
-          {showBombReveal && <InkStamp variant="detonated" label="ERA LA BOMBA" />}
+          {wire.cut && wire.result === 'shielded' && (
+            <span
+              className="animate-stamp-slam inline-flex items-center gap-1 px-2.5 py-0.5 border-2 border-dashed border-wireMustard text-wireGreen bg-charcoal/95 rounded-[3px] font-display text-[11px] sm:text-xs tracking-[0.14em] uppercase select-none -rotate-6"
+              style={{ boxShadow: '0 0 0 1px rgba(224,159,62,0.45)' }}
+            >
+              <Shield className="w-3 h-3 text-wireMustard" />
+              FUSIBLE
+            </span>
+          )}
+          {wire.cut && wire.result === 'remote' && (
+            <span
+              className="animate-stamp-slam inline-flex items-center px-2 py-0.5 border-2 border-dashed border-[#608BF5]/80 text-[#93B4FA] bg-[#141822]/95 rounded-[3px] font-display text-[10px] sm:text-[11px] tracking-[0.12em] uppercase select-none -rotate-3"
+              style={{ boxShadow: '0 0 0 1px rgba(96,139,245,0.35)' }}
+            >
+              DESCARTADO
+            </span>
+          )}
+
+          {isOverloadFlashing && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-wireRed text-cream border border-[#FFD166] font-mono text-[10px] font-bold uppercase tracking-wider animate-pulse shadow-sm">
+              <Zap className="w-3 h-3 fill-current" />
+              999V SOBRECARGA
+            </span>
+          )}
+
+          {showBombReveal && <InkStamp variant="detonated" label="BOMBA" />}
+          {showOverloadedReveal && !showBombReveal && (
+            <InkStamp variant="detonated" label="999V" />
+          )}
+
+          {!wire.cut && isRivalHovering && !isInteractive && (
+            <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[4px] bg-safety/20 border border-safety text-safety animate-pulse">
+              <WireCuttersIcon className="w-3.5 h-3.5 -rotate-12" />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
+                RIVAL DUDANDO
+              </span>
+            </span>
+          )}
+
           {isInteractive && (
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-[4px] bg-[#141518] border border-[#343842] text-muted group-hover:text-safety group-hover:border-safety/70 transition-colors">
               <WireCuttersIcon className="w-4 h-4 transition-transform duration-150 group-hover:-rotate-12 group-hover:scale-110" />
@@ -127,14 +231,14 @@ export const Wire: React.FC<WireProps> = ({
       </div>
 
       {/* Physical Wire Assembly across metallic terminals */}
-      <div className="relative h-9 w-full flex items-center">
+      <div className="relative h-7 w-full flex items-center">
         {/* Left brass/steel terminal block */}
-        <div className="w-5 h-7 rounded-[3px] bg-[#363A43] border-2 border-[#0D0E10] flex items-center justify-center shrink-0 z-10 shadow-sm">
-          <div className="w-2 h-2 rounded-full bg-[#15161A] border border-[#5B606E]" />
+        <div className="w-4 h-6 rounded-[3px] bg-[#363A43] border-2 border-[#0D0E10] flex items-center justify-center shrink-0 z-10 shadow-sm">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#15161A] border border-[#5B606E]" />
         </div>
 
         {/* SVG Cable */}
-        <div className="relative flex-1 h-9 -mx-1">
+        <div className="relative flex-1 h-7 -mx-1">
           <svg
             viewBox="0 0 320 36"
             preserveAspectRatio="none"
@@ -248,8 +352,8 @@ export const Wire: React.FC<WireProps> = ({
         </div>
 
         {/* Right brass/steel terminal block */}
-        <div className="w-5 h-7 rounded-[3px] bg-[#363A43] border-2 border-[#0D0E10] flex items-center justify-center shrink-0 z-10 shadow-sm">
-          <div className="w-2 h-2 rounded-full bg-[#15161A] border border-[#5B606E]" />
+        <div className="w-4 h-6 rounded-[3px] bg-[#363A43] border-2 border-[#0D0E10] flex items-center justify-center shrink-0 z-10 shadow-sm">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#15161A] border border-[#5B606E]" />
         </div>
       </div>
     </button>

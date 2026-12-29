@@ -6,10 +6,13 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Flame,
   Plus,
   Radio,
   Scissors,
   ShieldCheck,
+  Sparkles,
+  Wrench,
   Zap,
 } from 'lucide-react';
 import { BombCaseLogo, ScrewHead } from './Icons';
@@ -124,7 +127,7 @@ export const Lobby: React.FC<LobbyProps> = ({
             </div>
 
             <p className="text-sm text-muted max-w-sm mt-1">
-              Cortar cables nunca fue tan tenso. Tres respuestas son falsas y seguras; una es la
+              Cortar cables nunca fue tan tenso. Cinco respuestas son falsas y seguras; una es la
               correcta y hace saltar todo por los aires.
             </p>
           </div>
@@ -255,8 +258,8 @@ export const Lobby: React.FC<LobbyProps> = ({
                 <div className="flex items-start gap-2.5">
                   <Scissors className="w-4 h-4 text-wireGreen shrink-0 mt-0.5" />
                   <p>
-                    <strong className="text-cream">Corta las falsas:</strong> Cada bomba tiene 4
-                    cables. <span className="text-wireGreen font-semibold">3 son falsos</span>{' '}
+                    <strong className="text-cream">Corta las falsas:</strong> Cada bomba tiene 6
+                    cables. <span className="text-wireGreen font-semibold">5 son falsos</span>{' '}
                     (seguros) y <span className="text-wireRed font-semibold">1 es el verdadero</span>{' '}
                     (detona la bomba). Por turnos, corta un cable que creas que es falso.
                   </p>
@@ -285,6 +288,38 @@ export const Lobby: React.FC<LobbyProps> = ({
                 </div>
 
                 <div className="flex items-start gap-2.5">
+                  <Sparkles className="w-4 h-4 text-wireMustard shrink-0 mt-0.5" />
+                  <p>
+                    <strong className="text-cream">5 Módulos Especiales:</strong>{' '}
+                    <em>Doble Detonador</em> (un cable con pico de 999V al inicio, ×2),{' '}
+                    <em>Express</em> (mitad de tiempo, ×1.5), <em>Cortocircuito</em> (etiquetas se
+                    apagan a los 5s, ×1.5), <em>Bomba de Apuesta</em> (apuesta puntos al bote) y{' '}
+                    <em>Dorada Final</em> (última ronda ×2).
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <Wrench className="w-4 h-4 text-wireGreen shrink-0 mt-0.5" />
+                  <p>
+                    <strong className="text-cream">Caja de Gadgets (Buckshot Roulette):</strong>{' '}
+                    <em>Cortacables Remoto</em> (descarta un falso), <em>Gancho Adrenalina</em>{' '}
+                    (roba y usa un gadget rival), <em>Fusible Escudo</em> (absorbe una explosión),{' '}
+                    <em>Doble o Nada</em> (×2 riesgo/premio) y <em>Esposas</em> (repites turno si
+                    aciertas).
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <Flame className="w-4 h-4 text-safety shrink-0 mt-0.5" />
+                  <p>
+                    <strong className="text-cream">Sangre Fría y Walkie-Talkie:</strong> Encadena
+                    cortes seguros para subir tu multiplicador de racha (×1.2 / ×1.5 / ×2.0) y usa
+                    el <em>Walkie-Talkie</em> para meter presión psicológica mientras ves sobre qué
+                    cable duda tu rival.
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-2.5">
                   <Clock className="w-4 h-4 text-safety shrink-0 mt-0.5" />
                   <p>
                     <strong className="text-cream">Cómo invitar:</strong> Pulsa{' '}
@@ -296,7 +331,7 @@ export const Lobby: React.FC<LobbyProps> = ({
             )}
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-muted/80">
-              <span>3 CABLES FALSOS = A SALVO</span>
+              <span>5 CABLES FALSOS = A SALVO</span>
               <span>1 CABLE CORRECTO = BOOM</span>
             </div>
           </div>

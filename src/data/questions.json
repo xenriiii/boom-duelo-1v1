@@ -8,7 +8,9 @@
       { "text": "Naranja", "isCorrect": true },
       { "text": "Verde", "isCorrect": false },
       { "text": "Negro", "isCorrect": false },
-      { "text": "Amarillo", "isCorrect": false }
+      { "text": "Amarillo", "isCorrect": false },
+      { "text": "Azul", "isCorrect": false },
+      { "text": "Rojo", "isCorrect": false }
     ],
     "explanation": "Los cinco aros olímpicos son azul, amarillo, negro, verde y rojo sobre fondo blanco; el naranja no forma parte de ella."
   },
@@ -21,7 +23,9 @@
       { "text": "Acordeón", "isCorrect": false },
       { "text": "Piano", "isCorrect": true },
       { "text": "Clave", "isCorrect": false },
-      { "text": "Órgano Hammond", "isCorrect": false }
+      { "text": "Órgano Hammond", "isCorrect": false },
+      { "text": "Celesta", "isCorrect": false },
+      { "text": "Melódica", "isCorrect": false }
     ],
     "explanation": "El piano moderno estándar cuenta con 88 teclas: 52 blancas y 36 negras."
   },
@@ -34,7 +38,9 @@
       { "text": "Salvador Dalí", "isCorrect": false },
       { "text": "Joan Miró", "isCorrect": false },
       { "text": "Pablo Picasso", "isCorrect": true },
-      { "text": "Diego Velázquez", "isCorrect": false }
+      { "text": "Diego Velázquez", "isCorrect": false },
+      { "text": "Francisco de Goya", "isCorrect": false },
+      { "text": "Joaquín Sorolla", "isCorrect": false }
     ],
     "explanation": "Pablo Picasso pintó 'El Guernica' en 1937 como denuncia del bombardeo sobre la localidad vasca."
   },
@@ -47,7 +53,9 @@
       { "text": "Argentina", "isCorrect": false },
       { "text": "Colombia", "isCorrect": false },
       { "text": "Perú", "isCorrect": false },
-      { "text": "Brasil", "isCorrect": true }
+      { "text": "Brasil", "isCorrect": true },
+      { "text": "México", "isCorrect": false },
+      { "text": "Chile", "isCorrect": false }
     ],
     "explanation": "La feijoada es uno de los platos nacionales más emblemáticos de Brasil, elaborado con frijoles negros y carne de cerdo."
   },
@@ -60,7 +68,9 @@
       { "text": "16 piezas", "isCorrect": true },
       { "text": "12 piezas", "isCorrect": false },
       { "text": "18 piezas", "isCorrect": false },
-      { "text": "20 piezas", "isCorrect": false }
+      { "text": "20 piezas", "isCorrect": false },
+      { "text": "14 piezas", "isCorrect": false },
+      { "text": "24 piezas", "isCorrect": false }
     ],
     "explanation": "Cada bando inicia una partida de ajedrez con 16 piezas: 8 peones, 2 torres, 2 caballos, 2 alfiles, 1 dama y 1 rey."
   },
@@ -73,7 +83,9 @@
       { "text": "Inglés", "isCorrect": false },
       { "text": "Chino mandarín", "isCorrect": true },
       { "text": "Español", "isCorrect": false },
-      { "text": "Hindi", "isCorrect": false }
+      { "text": "Hindi", "isCorrect": false },
+      { "text": "Árabe", "isCorrect": false },
+      { "text": "Portugués", "isCorrect": false }
     ],
     "explanation": "El chino mandarín supera los 900 millones de hablantes nativos, encabezando el ranking mundial."
   },
@@ -86,7 +98,9 @@
       { "text": "Florencia", "isCorrect": false },
       { "text": "Bolonia", "isCorrect": false },
       { "text": "Pisa", "isCorrect": true },
-      { "text": "Siena", "isCorrect": false }
+      { "text": "Siena", "isCorrect": false },
+      { "text": "Verona", "isCorrect": false },
+      { "text": "Milán", "isCorrect": false }
     ],
     "explanation": "La Torre de Pisa es el campanario de la catedral de Pisa y comenzó a inclinarse durante su construcción en el siglo XII."
   },
@@ -99,7 +113,9 @@
       { "text": "Claustrofobia", "isCorrect": false },
       { "text": "Acrofobia", "isCorrect": false },
       { "text": "Aracnofobia", "isCorrect": false },
-      { "text": "Agorafobia", "isCorrect": true }
+      { "text": "Agorafobia", "isCorrect": true },
+      { "text": "Hidrofobia", "isCorrect": false },
+      { "text": "Nictofobia", "isCorrect": false }
     ],
     "explanation": "La agorafobia deriva del griego 'ágora' (plaza pública) y refiere al temor a espacios abiertos o lugares de difícil escape."
   },
@@ -112,7 +128,9 @@
       { "text": "Aldous Huxley", "isCorrect": true },
       { "text": "George Orwell", "isCorrect": false },
       { "text": "Ray Bradbury", "isCorrect": false },
-      { "text": "H. G. Wells", "isCorrect": false }
+      { "text": "H. G. Wells", "isCorrect": false },
+      { "text": "Isaac Asimov", "isCorrect": false },
+      { "text": "Philip K. Dick", "isCorrect": false }
     ],
     "explanation": "Aldous Huxley publicó 'Un mundo feliz' en 1932, imaginando una sociedad controlada mediante ingeniería genética y consumo."
   },
@@ -125,7 +143,9 @@
       { "text": "Euro", "isCorrect": false },
       { "text": "Franco suizo", "isCorrect": true },
       { "text": "Corona suiza", "isCorrect": false },
-      { "text": "Marco alpino", "isCorrect": false }
+      { "text": "Marco alpino", "isCorrect": false },
+      { "text": "Florín helvético", "isCorrect": false },
+      { "text": "Libra suiza", "isCorrect": false }
     ],
     "explanation": "Suiza no pertenece a la eurozona y mantiene como moneda oficial el franco suizo (CHF)."
   },
@@ -138,7 +158,9 @@
       { "text": "Lluís Domènech i Montaner", "isCorrect": false },
       { "text": "Santiago Calatrava", "isCorrect": false },
       { "text": "Antoni Gaudí", "isCorrect": true },
-      { "text": "Rafael Moneo", "isCorrect": false }
+      { "text": "Rafael Moneo", "isCorrect": false },
+      { "text": "Josep Puig i Cadafalch", "isCorrect": false },
+      { "text": "Ricardo Bofill", "isCorrect": false }
     ],
     "explanation": "Antoni Gaudí remodeló por completo la Casa Batlló entre 1904 y 1906, convirtiéndola en un icono del modernismo catalán."
   },
@@ -151,7 +173,9 @@
       { "text": "Suiza", "isCorrect": false },
       { "text": "Bélgica", "isCorrect": false },
       { "text": "Austria", "isCorrect": false },
-      { "text": "Países Bajos", "isCorrect": true }
+      { "text": "Países Bajos", "isCorrect": true },
+      { "text": "Francia", "isCorrect": false },
+      { "text": "Luxemburgo", "isCorrect": false }
     ],
     "explanation": "La Corte Internacional de Justicia tiene su sede en el Palacio de la Paz, en La Haya, Países Bajos."
   },
@@ -164,7 +188,9 @@
       { "text": "Pink Floyd", "isCorrect": true },
       { "text": "Led Zeppelin", "isCorrect": false },
       { "text": "Queen", "isCorrect": false },
-      { "text": "The Rolling Stones", "isCorrect": false }
+      { "text": "The Rolling Stones", "isCorrect": false },
+      { "text": "Deep Purple", "isCorrect": false },
+      { "text": "The Who", "isCorrect": false }
     ],
     "explanation": "Pink Floyd editó 'The Dark Side of the Moon' en 1973, con su célebre portada del prisma descomponiendo la luz."
   },
@@ -177,7 +203,9 @@
       { "text": "Cardamomo", "isCorrect": false },
       { "text": "Azafrán", "isCorrect": true },
       { "text": "Vainilla de Madagascar", "isCorrect": false },
-      { "text": "Clavo de olor", "isCorrect": false }
+      { "text": "Clavo de olor", "isCorrect": false },
+      { "text": "Canela de Ceilán", "isCorrect": false },
+      { "text": "Nuez moscada", "isCorrect": false }
     ],
     "explanation": "El azafrán se obtiene a mano de los estigmas de la flor Crocus sativus, necesitando miles de flores para producir un solo gramo."
   },
@@ -190,7 +218,9 @@
       { "text": "Mario Vargas Llosa", "isCorrect": false },
       { "text": "Octavio Paz", "isCorrect": false },
       { "text": "Gabriel García Márquez", "isCorrect": true },
-      { "text": "Jorge Luis Borges", "isCorrect": false }
+      { "text": "Jorge Luis Borges", "isCorrect": false },
+      { "text": "Julio Cortázar", "isCorrect": false },
+      { "text": "Carlos Fuentes", "isCorrect": false }
     ],
     "explanation": "El colombiano Gabriel García Márquez recibió el Nobel de Literatura en 1982 como máximo exponente del realismo mágico."
   },
@@ -203,7 +233,9 @@
       { "text": "La K", "isCorrect": false },
       { "text": "La Ñ", "isCorrect": false },
       { "text": "La X", "isCorrect": false },
-      { "text": "La J", "isCorrect": true }
+      { "text": "La J", "isCorrect": true },
+      { "text": "La W", "isCorrect": false },
+      { "text": "La Z", "isCorrect": false }
     ],
     "explanation": "En español existen el kriptón, el estaño y el xenón, pero ningún elemento químico incluye la letra J en su nombre."
   },
@@ -216,7 +248,9 @@
       { "text": "Prosopopeya", "isCorrect": true },
       { "text": "Metonimia", "isCorrect": false },
       { "text": "Sinécdoque", "isCorrect": false },
-      { "text": "Oxímoron", "isCorrect": false }
+      { "text": "Oxímoron", "isCorrect": false },
+      { "text": "Hipérbole", "isCorrect": false },
+      { "text": "Anáfora", "isCorrect": false }
     ],
     "explanation": "La prosopopeya (o personificación) otorga rasgos, acciones o emociones humanas a seres inanimados o irracionales."
   },
@@ -229,7 +263,9 @@
       { "text": "Museo de Orsay (París)", "isCorrect": false },
       { "text": "MoMA (Nueva York)", "isCorrect": true },
       { "text": "Museo Van Gogh (Ámsterdam)", "isCorrect": false },
-      { "text": "National Gallery (Londres)", "isCorrect": false }
+      { "text": "National Gallery (Londres)", "isCorrect": false },
+      { "text": "Museo del Louvre (París)", "isCorrect": false },
+      { "text": "Museo del Prado (Madrid)", "isCorrect": false }
     ],
     "explanation": "'La noche estrellada' forma parte de la colección permanente del Museo de Arte Moderno (MoMA) de Nueva York desde 1941."
   },
@@ -242,7 +278,9 @@
       { "text": "Ludwig van Beethoven", "isCorrect": false },
       { "text": "Giuseppe Verdi", "isCorrect": false },
       { "text": "Wolfgang Amadeus Mozart", "isCorrect": true },
-      { "text": "Gioachino Rossini", "isCorrect": false }
+      { "text": "Gioachino Rossini", "isCorrect": false },
+      { "text": "Johann Sebastian Bach", "isCorrect": false },
+      { "text": "Richard Wagner", "isCorrect": false }
     ],
     "explanation": "Mozart estrenó 'La flauta mágica' en Viena en septiembre de 1791 y falleció en diciembre de ese mismo año."
   },
@@ -255,7 +293,9 @@
       { "text": "Glagolítico", "isCorrect": false },
       { "text": "Armenio", "isCorrect": false },
       { "text": "Copto", "isCorrect": false },
-      { "text": "Cirílico", "isCorrect": true }
+      { "text": "Cirílico", "isCorrect": true },
+      { "text": "Georgiano", "isCorrect": false },
+      { "text": "Fenicio", "isCorrect": false }
     ],
     "explanation": "El alfabeto cirílico fue desarrollado en el Primer Imperio búlgaro y hoy lo emplean el ruso, el búlgaro y el mongol, entre otros."
   },
@@ -268,7 +308,9 @@
       { "text": "Mascarpone", "isCorrect": true },
       { "text": "Ricotta", "isCorrect": false },
       { "text": "Burrata", "isCorrect": false },
-      { "text": "Provolone", "isCorrect": false }
+      { "text": "Provolone", "isCorrect": false },
+      { "text": "Mozzarella", "isCorrect": false },
+      { "text": "Gorgonzola", "isCorrect": false }
     ],
     "explanation": "El mascarpone aporta la textura cremosa característica del tiramisú tradicional del Véneto."
   },
@@ -281,7 +323,9 @@
       { "text": "James Cameron", "isCorrect": false },
       { "text": "Steven Spielberg", "isCorrect": true },
       { "text": "Ridley Scott", "isCorrect": false },
-      { "text": "George Lucas", "isCorrect": false }
+      { "text": "George Lucas", "isCorrect": false },
+      { "text": "Martin Scorsese", "isCorrect": false },
+      { "text": "Christopher Nolan", "isCorrect": false }
     ],
     "explanation": "Steven Spielberg estrenó ambas obras maestras en 1993, arrasando tanto en taquilla como en los premios Óscar."
   },
@@ -294,7 +338,9 @@
       { "text": "Derry", "isCorrect": false },
       { "text": "Sunnydale", "isCorrect": false },
       { "text": "Hawkins", "isCorrect": true },
-      { "text": "Riverdale", "isCorrect": false }
+      { "text": "Riverdale", "isCorrect": false },
+      { "text": "Twin Peaks", "isCorrect": false },
+      { "text": "Smallville", "isCorrect": false }
     ],
     "explanation": "La trama de 'Stranger Things' se desarrolla en Hawkins, una pequeña localidad ficticia del estado de Indiana."
   },
@@ -307,7 +353,9 @@
       { "text": "Chris Evans", "isCorrect": false },
       { "text": "Mark Ruffalo", "isCorrect": false },
       { "text": "Chris Hemsworth", "isCorrect": false },
-      { "text": "Robert Downey Jr.", "isCorrect": true }
+      { "text": "Robert Downey Jr.", "isCorrect": true },
+      { "text": "Jeremy Renner", "isCorrect": false },
+      { "text": "Paul Rudd", "isCorrect": false }
     ],
     "explanation": "Robert Downey Jr. inauguró el UCM en 2008 encarnando a Tony Stark en 'Iron Man'."
   },
@@ -320,7 +368,9 @@
       { "text": "Up", "isCorrect": true },
       { "text": "Coco", "isCorrect": false },
       { "text": "Soul", "isCorrect": false },
-      { "text": "WALL·E", "isCorrect": false }
+      { "text": "WALL·E", "isCorrect": false },
+      { "text": "Ratatouille", "isCorrect": false },
+      { "text": "Brave", "isCorrect": false }
     ],
     "explanation": "En 'Up' (2009), Carl Fredricksen viaja en su casa flotante hasta las Cataratas del Paraíso."
   },
@@ -333,7 +383,9 @@
       { "text": "Farmacéutico", "isCorrect": false },
       { "text": "Profesor de química", "isCorrect": true },
       { "text": "Médico forense", "isCorrect": false },
-      { "text": "Ingeniero industrial", "isCorrect": false }
+      { "text": "Ingeniero industrial", "isCorrect": false },
+      { "text": "Biólogo marino", "isCorrect": false },
+      { "text": "Técnico de laboratorio", "isCorrect": false }
     ],
     "explanation": "Walter White empieza la serie como un profesor de química de instituto en Albuquerque con graves apuros económicos."
   },
@@ -346,7 +398,9 @@
       { "text": "La Taberna de Barney", "isCorrect": false },
       { "text": "El Bar de Duff", "isCorrect": false },
       { "text": "La Taberna de Moe", "isCorrect": true },
-      { "text": "El Pub de Lenny", "isCorrect": false }
+      { "text": "El Pub de Lenny", "isCorrect": false },
+      { "text": "El Mesón de Carl", "isCorrect": false },
+      { "text": "La Cantina de Krusty", "isCorrect": false }
     ],
     "explanation": "La Taberna de Moe, regentada por Moe Szyslak, es el punto de reunión habitual de Homer y sus amigos en Springfield."
   },
@@ -359,7 +413,9 @@
       { "text": "Berlín", "isCorrect": false },
       { "text": "Palermo", "isCorrect": false },
       { "text": "Bogotá", "isCorrect": false },
-      { "text": "El Profesor", "isCorrect": true }
+      { "text": "El Profesor", "isCorrect": true },
+      { "text": "Helsinki", "isCorrect": false },
+      { "text": "Denver", "isCorrect": false }
     ],
     "explanation": "Sergio Marquina, conocido como El Profesor, es el cerebro que planifica los atracos en 'La Casa de Papel'."
   },
@@ -372,7 +428,9 @@
       { "text": "Parásitos", "isCorrect": true },
       { "text": "Oldboy", "isCorrect": false },
       { "text": "Tren a Busan", "isCorrect": false },
-      { "text": "La doncella", "isCorrect": false }
+      { "text": "La doncella", "isCorrect": false },
+      { "text": "Memories of Murder", "isCorrect": false },
+      { "text": "Burning", "isCorrect": false }
     ],
     "explanation": "'Parásitos', dirigida por Bong Joon-ho, fue la primera cinta de habla no inglesa en ganar el Óscar a Mejor Película."
   },
@@ -385,7 +443,9 @@
       { "text": "Brad Pitt", "isCorrect": false },
       { "text": "Will Smith", "isCorrect": true },
       { "text": "Tom Cruise", "isCorrect": false },
-      { "text": "Leonardo DiCaprio", "isCorrect": false }
+      { "text": "Leonardo DiCaprio", "isCorrect": false },
+      { "text": "Johnny Depp", "isCorrect": false },
+      { "text": "Nicolas Cage", "isCorrect": false }
     ],
     "explanation": "Will Smith ha contado en entrevistas que no entendió del todo la propuesta de 'Matrix' y optó por 'Wild Wild West'."
   },
@@ -398,7 +458,9 @@
       { "text": "Casa Lannister", "isCorrect": false },
       { "text": "Casa Baratheon", "isCorrect": false },
       { "text": "Casa Stark", "isCorrect": true },
-      { "text": "Casa Targaryen", "isCorrect": false }
+      { "text": "Casa Targaryen", "isCorrect": false },
+      { "text": "Casa Tyrell", "isCorrect": false },
+      { "text": "Casa Greyjoy", "isCorrect": false }
     ],
     "explanation": "'Se acerca el invierno' (Winter is Coming) es el célebre lema de la Casa Stark de Invernalia."
   },
@@ -411,7 +473,9 @@
       { "text": "Caladan", "isCorrect": false },
       { "text": "Tatooine", "isCorrect": false },
       { "text": "Giedi Prime", "isCorrect": false },
-      { "text": "Arrakis", "isCorrect": true }
+      { "text": "Arrakis", "isCorrect": true },
+      { "text": "Kaitain", "isCorrect": false },
+      { "text": "Salusa Secundus", "isCorrect": false }
     ],
     "explanation": "Arrakis es el único planeta del universo conocido donde se encuentra la valiosa especia melange."
   },
@@ -424,7 +488,9 @@
       { "text": "Hayao Miyazaki", "isCorrect": true },
       { "text": "Akira Kurosawa", "isCorrect": false },
       { "text": "Makoto Shinkai", "isCorrect": false },
-      { "text": "Satoshi Kon", "isCorrect": false }
+      { "text": "Satoshi Kon", "isCorrect": false },
+      { "text": "Mamoru Hosoda", "isCorrect": false },
+      { "text": "Katsuhiro Ōtomo", "isCorrect": false }
     ],
     "explanation": "Hayao Miyazaki cofundó Studio Ghibli en 1985 y dirigió clásicos como 'El viaje de Chihiro' y 'Mi vecino Totoro'."
   },
@@ -437,7 +503,9 @@
       { "text": "Reservoir Dogs", "isCorrect": false },
       { "text": "Pulp Fiction", "isCorrect": true },
       { "text": "Jackie Brown", "isCorrect": false },
-      { "text": "Malditos bastardos", "isCorrect": false }
+      { "text": "Malditos bastardos", "isCorrect": false },
+      { "text": "Kill Bill", "isCorrect": false },
+      { "text": "Django desencadenado", "isCorrect": false }
     ],
     "explanation": "'Pulp Fiction' emplea una narrativa no lineal que abre y cierra con Pumpkin y Honey Bunny atracando la cafetería."
   },
@@ -450,7 +518,9 @@
       { "text": "Sterling Cooper", "isCorrect": false },
       { "text": "Wernham Hogg", "isCorrect": false },
       { "text": "Dunder Mifflin", "isCorrect": true },
-      { "text": "Initech", "isCorrect": false }
+      { "text": "Initech", "isCorrect": false },
+      { "text": "Sabre Corp", "isCorrect": false },
+      { "text": "Vance Refrigeration", "isCorrect": false }
     ],
     "explanation": "La sucursal de Scranton de Dunder Mifflin es el escenario principal de la versión estadounidense de 'The Office'."
   },
@@ -463,7 +533,9 @@
       { "text": "Lo que el viento se llevó", "isCorrect": false },
       { "text": "Casablanca", "isCorrect": false },
       { "text": "Alguien voló sobre el nido del cuco", "isCorrect": false },
-      { "text": "Sucedió una noche", "isCorrect": true }
+      { "text": "Sucedió una noche", "isCorrect": true },
+      { "text": "El silencio de los corderos", "isCorrect": false },
+      { "text": "Ciudadano Kane", "isCorrect": false }
     ],
     "explanation": "'Sucedió una noche' (1934), de Frank Capra, fue la primera en ganar Película, Director, Actor, Actriz y Guion."
   },
@@ -476,7 +548,9 @@
       { "text": "Hans Zimmer", "isCorrect": true },
       { "text": "John Williams", "isCorrect": false },
       { "text": "Ennio Morricone", "isCorrect": false },
-      { "text": "Howard Shore", "isCorrect": false }
+      { "text": "Howard Shore", "isCorrect": false },
+      { "text": "Danny Elfman", "isCorrect": false },
+      { "text": "James Horner", "isCorrect": false }
     ],
     "explanation": "Hans Zimmer es el colaborador habitual de Christopher Nolan y compuso las partituras de ambas películas."
   },
@@ -489,7 +563,9 @@
       { "text": "1965", "isCorrect": false },
       { "text": "1968", "isCorrect": true },
       { "text": "1971", "isCorrect": false },
-      { "text": "1974", "isCorrect": false }
+      { "text": "1974", "isCorrect": false },
+      { "text": "1962", "isCorrect": false },
+      { "text": "1977", "isCorrect": false }
     ],
     "explanation": "Stanley Kubrick estrenó '2001: Una odisea del espacio' en abril de 1968, un año antes de la llegada del Apolo 11 a la Luna."
   },
@@ -502,7 +578,9 @@
       { "text": "Los Soprano", "isCorrect": false },
       { "text": "Boardwalk Empire", "isCorrect": false },
       { "text": "The Wire", "isCorrect": true },
-      { "text": "True Detective", "isCorrect": false }
+      { "text": "True Detective", "isCorrect": false },
+      { "text": "Oz", "isCorrect": false },
+      { "text": "Deadwood", "isCorrect": false }
     ],
     "explanation": "'The Wire' (2002-2008) analiza cada temporada una faceta distinta de Baltimore: policía, puertos, política, escuelas y prensa."
   },
@@ -515,7 +593,9 @@
       { "text": "Meryl Streep", "isCorrect": false },
       { "text": "Ingrid Bergman", "isCorrect": false },
       { "text": "Frances McDormand", "isCorrect": false },
-      { "text": "Katharine Hepburn", "isCorrect": true }
+      { "text": "Katharine Hepburn", "isCorrect": true },
+      { "text": "Bette Davis", "isCorrect": false },
+      { "text": "Audrey Hepburn", "isCorrect": false }
     ],
     "explanation": "Katharine Hepburn ganó cuatro premios Óscar a Mejor Actriz a lo largo de su carrera, récord aún imbatido."
   },
@@ -528,7 +608,9 @@
       { "text": "Pedro Almodóvar", "isCorrect": true },
       { "text": "Alejandro Amenábar", "isCorrect": false },
       { "text": "Fernando Trueba", "isCorrect": false },
-      { "text": "José Luis Garci", "isCorrect": false }
+      { "text": "José Luis Garci", "isCorrect": false },
+      { "text": "Álex de la Iglesia", "isCorrect": false },
+      { "text": "Juan Antonio Bayona", "isCorrect": false }
     ],
     "explanation": "Pedro Almodóvar obtuvo su primer Óscar en el año 2000 por 'Todo sobre mi madre' y luego ganó Mejor Guion Original por 'Hable con ella'."
   },
@@ -541,7 +623,9 @@
       { "text": "Overlook Motel", "isCorrect": false },
       { "text": "Bates Motel", "isCorrect": true },
       { "text": "Dusk Motel", "isCorrect": false },
-      { "text": "Crane Motel", "isCorrect": false }
+      { "text": "Crane Motel", "isCorrect": false },
+      { "text": "Fairvale Motel", "isCorrect": false },
+      { "text": "Pinewood Motel", "isCorrect": false }
     ],
     "explanation": "Norman Bates regenta el Bates Motel en la película 'Psicosis' (1960), basada en la novela de Robert Bloch."
   },
@@ -554,7 +638,9 @@
       { "text": "Wario", "isCorrect": false },
       { "text": "Toad", "isCorrect": false },
       { "text": "Luigi", "isCorrect": true },
-      { "text": "Yoshi", "isCorrect": false }
+      { "text": "Yoshi", "isCorrect": false },
+      { "text": "Waluigi", "isCorrect": false },
+      { "text": "Bowser", "isCorrect": false }
     ],
     "explanation": "Luigi es el hermano menor de Mario, reconocible por su gorra verde y su mayor altura."
   },
@@ -567,7 +653,9 @@
       { "text": "Terraria", "isCorrect": false },
       { "text": "Roblox", "isCorrect": false },
       { "text": "Fortnite", "isCorrect": false },
-      { "text": "Minecraft", "isCorrect": true }
+      { "text": "Minecraft", "isCorrect": true },
+      { "text": "LEGO Worlds", "isCorrect": false },
+      { "text": "Valheim", "isCorrect": false }
     ],
     "explanation": "Minecraft, creado originalmente por Markus 'Notch' Persson y desarrollado por Mojang, supera los 300 millones de copias vendidas."
   },
@@ -580,7 +668,9 @@
       { "text": "Azul", "isCorrect": true },
       { "text": "Rojo", "isCorrect": false },
       { "text": "Amarillo", "isCorrect": false },
-      { "text": "Verde", "isCorrect": false }
+      { "text": "Verde", "isCorrect": false },
+      { "text": "Morado", "isCorrect": false },
+      { "text": "Naranja", "isCorrect": false }
     ],
     "explanation": "Sonic es un erizo antropomórfico azul capaz de correr a velocidades supersónicas."
   },
@@ -593,7 +683,9 @@
       { "text": "Zelda", "isCorrect": false },
       { "text": "Link", "isCorrect": true },
       { "text": "Ganondorf", "isCorrect": false },
-      { "text": "Sheik", "isCorrect": false }
+      { "text": "Sheik", "isCorrect": false },
+      { "text": "Midna", "isCorrect": false },
+      { "text": "Impa", "isCorrect": false }
     ],
     "explanation": "Aunque la saga lleva el nombre de la princesa Zelda, el héroe jugable es Link."
   },
@@ -606,7 +698,9 @@
       { "text": "Eevee", "isCorrect": false },
       { "text": "Charmander", "isCorrect": false },
       { "text": "Pikachu", "isCorrect": true },
-      { "text": "Raichu", "isCorrect": false }
+      { "text": "Raichu", "isCorrect": false },
+      { "text": "Jolteon", "isCorrect": false },
+      { "text": "Electabuzz", "isCorrect": false }
     ],
     "explanation": "Pikachu, el Pokémon número 25 de la Pokédex, es el emblema mundial de la franquicia."
   },
@@ -619,7 +713,9 @@
       { "text": "Nintendo", "isCorrect": false },
       { "text": "Microsoft", "isCorrect": false },
       { "text": "SEGA", "isCorrect": false },
-      { "text": "Sony", "isCorrect": true }
+      { "text": "Sony", "isCorrect": true },
+      { "text": "Atari", "isCorrect": false },
+      { "text": "Valve", "isCorrect": false }
     ],
     "explanation": "Sony lanzó la primera PlayStation en Japón en diciembre de 1994 tras romperse su acuerdo de lector de CD con Nintendo."
   },
@@ -632,7 +728,9 @@
       { "text": "4", "isCorrect": true },
       { "text": "3", "isCorrect": false },
       { "text": "5", "isCorrect": false },
-      { "text": "6", "isCorrect": false }
+      { "text": "6", "isCorrect": false },
+      { "text": "2", "isCorrect": false },
+      { "text": "8", "isCorrect": false }
     ],
     "explanation": "En el 'Pac-Man' original hay cuatro fantasmas: Blinky (rojo), Pinky (rosa), Inky (cian) y Clyde (naranja)."
   },
@@ -645,7 +743,9 @@
       { "text": "Vice City", "isCorrect": false },
       { "text": "Los Santos", "isCorrect": true },
       { "text": "Liberty City", "isCorrect": false },
-      { "text": "San Fierro", "isCorrect": false }
+      { "text": "San Fierro", "isCorrect": false },
+      { "text": "Las Venturas", "isCorrect": false },
+      { "text": "Carcer City", "isCorrect": false }
     ],
     "explanation": "Los Santos está inspirada en Los Ángeles y es el escenario principal de 'GTA V' y parte de 'GTA: San Andreas'."
   },
@@ -658,7 +758,9 @@
       { "text": "Larian Studios", "isCorrect": false },
       { "text": "Remedy Entertainment", "isCorrect": false },
       { "text": "CD Projekt Red", "isCorrect": true },
-      { "text": "Techland", "isCorrect": false }
+      { "text": "Techland", "isCorrect": false },
+      { "text": "Bloober Team", "isCorrect": false },
+      { "text": "11 bit studios", "isCorrect": false }
     ],
     "explanation": "CD Projekt Red, con sede en Varsovia, adaptó las novelas de Andrzej Sapkowski al videojuego con enorme éxito."
   },
@@ -671,7 +773,9 @@
       { "text": "Columns", "isCorrect": false },
       { "text": "Arkanoid", "isCorrect": false },
       { "text": "Sokoban", "isCorrect": false },
-      { "text": "Tetris", "isCorrect": true }
+      { "text": "Tetris", "isCorrect": true },
+      { "text": "Puyo Puyo", "isCorrect": false },
+      { "text": "Dr. Mario", "isCorrect": false }
     ],
     "explanation": "Pázhitnov creó Tetris mientras trabajaba en la Academia de Ciencias de la URSS en Moscú."
   },
@@ -684,7 +788,9 @@
       { "text": "Kratos", "isCorrect": true },
       { "text": "Atreus", "isCorrect": false },
       { "text": "Deimos", "isCorrect": false },
-      { "text": "Ares", "isCorrect": false }
+      { "text": "Ares", "isCorrect": false },
+      { "text": "Zeus", "isCorrect": false },
+      { "text": "Perseo", "isCorrect": false }
     ],
     "explanation": "Kratos, el Fantasma de Esparta, protagoniza tanto la etapa griega como la nórdica de 'God of War'."
   },
@@ -697,7 +803,9 @@
       { "text": "Capcom", "isCorrect": false },
       { "text": "FromSoftware", "isCorrect": true },
       { "text": "Square Enix", "isCorrect": false },
-      { "text": "Bandai Namco", "isCorrect": false }
+      { "text": "Bandai Namco", "isCorrect": false },
+      { "text": "Konami", "isCorrect": false },
+      { "text": "Atlus", "isCorrect": false }
     ],
     "explanation": "FromSoftware, dirigida por Hidetaka Miyazaki, definió el subgénero 'soulslike' con estos títulos."
   },
@@ -710,7 +818,9 @@
       { "text": "SHODAN", "isCorrect": false },
       { "text": "Cortana", "isCorrect": false },
       { "text": "GLaDOS", "isCorrect": true },
-      { "text": "VEGA", "isCorrect": false }
+      { "text": "VEGA", "isCorrect": false },
+      { "text": "EDI", "isCorrect": false },
+      { "text": "JARVIS", "isCorrect": false }
     ],
     "explanation": "GLaDOS (Genetic Lifeform and Disk Operating System) controla las instalaciones de Aperture Science en 'Portal'."
   },
@@ -723,7 +833,9 @@
       { "text": "2001", "isCorrect": false },
       { "text": "2007", "isCorrect": false },
       { "text": "2009", "isCorrect": false },
-      { "text": "2004", "isCorrect": true }
+      { "text": "2004", "isCorrect": true },
+      { "text": "2002", "isCorrect": false },
+      { "text": "2006", "isCorrect": false }
     ],
     "explanation": "Blizzard Entertainment estrenó 'World of Warcraft' el 23 de noviembre de 2004, coincidiendo con el 10.º aniversario de la saga Warcraft."
   },
@@ -736,7 +848,9 @@
       { "text": "Jumpman", "isCorrect": true },
       { "text": "Mr. Video", "isCorrect": false },
       { "text": "Plumber Joe", "isCorrect": false },
-      { "text": "Red Cap", "isCorrect": false }
+      { "text": "Red Cap", "isCorrect": false },
+      { "text": "Super Luigi", "isCorrect": false },
+      { "text": "Hammer Man", "isCorrect": false }
     ],
     "explanation": "En 'Donkey Kong' (1981) el personaje se llamaba Jumpman; poco después adoptó el nombre de Mario en honor a Mario Segale."
   },
@@ -749,7 +863,9 @@
       { "text": "Unreal Engine", "isCorrect": false },
       { "text": "id Tech 2 (Quake Engine)", "isCorrect": true },
       { "text": "Source Engine", "isCorrect": false },
-      { "text": "CryEngine", "isCorrect": false }
+      { "text": "CryEngine", "isCorrect": false },
+      { "text": "Unity", "isCorrect": false },
+      { "text": "Frostbite", "isCorrect": false }
     ],
     "explanation": "John Carmack programó el Quake Engine (id Tech 2), pionero en renderizado 3D real en tiempo real para shooters."
   },
@@ -762,7 +878,9 @@
       { "text": "Contra (NES)", "isCorrect": false },
       { "text": "Castlevania (NES)", "isCorrect": false },
       { "text": "Gradius (NES)", "isCorrect": true },
-      { "text": "Metal Gear (MSX)", "isCorrect": false }
+      { "text": "Metal Gear (MSX)", "isCorrect": false },
+      { "text": "Silent Hill (PS1)", "isCorrect": false },
+      { "text": "Frogger (Arcade)", "isCorrect": false }
     ],
     "explanation": "Kazuhisa Hashimoto incluyó el Código Konami por primera vez en la versión de NES de 'Gradius' (1986) para facilitar las pruebas."
   },
@@ -775,7 +893,9 @@
       { "text": "MercurySteam", "isCorrect": false },
       { "text": "Tequila Works", "isCorrect": false },
       { "text": "Nomada Studio", "isCorrect": false },
-      { "text": "The Game Kitchen", "isCorrect": true }
+      { "text": "The Game Kitchen", "isCorrect": true },
+      { "text": "Pendulo Studios", "isCorrect": false },
+      { "text": "Pyro Studios", "isCorrect": false }
     ],
     "explanation": "The Game Kitchen, estudio afincado en Sevilla, creó 'Blasphemous' inspirándose en el folclore y el arte religioso andaluz."
   },
@@ -788,7 +908,9 @@
       { "text": "Magnavox Odyssey", "isCorrect": true },
       { "text": "Atari 2600", "isCorrect": false },
       { "text": "ColecoVision", "isCorrect": false },
-      { "text": "Intellivision", "isCorrect": false }
+      { "text": "Intellivision", "isCorrect": false },
+      { "text": "Nintendo NES", "isCorrect": false },
+      { "text": "Sega SG-1000", "isCorrect": false }
     ],
     "explanation": "La Magnavox Odyssey, diseñada por Ralph Baer, se lanzó en 1972 y es considerada la primera videoconsola doméstica comercial."
   },
@@ -801,7 +923,9 @@
       { "text": "Shinji Mikami", "isCorrect": false },
       { "text": "Hideo Kojima", "isCorrect": true },
       { "text": "Yu Suzuki", "isCorrect": false },
-      { "text": "Fumito Ueda", "isCorrect": false }
+      { "text": "Fumito Ueda", "isCorrect": false },
+      { "text": "Shigeru Miyamoto", "isCorrect": false },
+      { "text": "Hidetaka Miyazaki", "isCorrect": false }
     ],
     "explanation": "Hideo Kojima revolucionó el género del sigilo con 'Metal Gear' (1987) y fundó posteriormente Kojima Productions."
   },
@@ -814,7 +938,9 @@
       { "text": "Celeste", "isCorrect": false },
       { "text": "Dead Cells", "isCorrect": false },
       { "text": "Hollow Knight", "isCorrect": true },
-      { "text": "Ori and the Blind Forest", "isCorrect": false }
+      { "text": "Ori and the Blind Forest", "isCorrect": false },
+      { "text": "Cuphead", "isCorrect": false },
+      { "text": "Hades", "isCorrect": false }
     ],
     "explanation": "'Hollow Knight', creado por el estudio australiano Team Cherry, transcurre en el reino subterráneo de Hallownest."
   },
@@ -827,7 +953,9 @@
       { "text": "9", "isCorrect": false },
       { "text": "10", "isCorrect": false },
       { "text": "12", "isCorrect": false },
-      { "text": "11", "isCorrect": true }
+      { "text": "11", "isCorrect": true },
+      { "text": "7", "isCorrect": false },
+      { "text": "13", "isCorrect": false }
     ],
     "explanation": "En el fútbol reglamentario cada equipo juega con 11 futbolistas en el terreno de juego, incluido el portero."
   },
@@ -840,7 +968,9 @@
       { "text": "Tenis", "isCorrect": true },
       { "text": "Balonmano", "isCorrect": false },
       { "text": "Béisbol", "isCorrect": false },
-      { "text": "Rugby", "isCorrect": false }
+      { "text": "Rugby", "isCorrect": false },
+      { "text": "Baloncesto", "isCorrect": false },
+      { "text": "Waterpolo", "isCorrect": false }
     ],
     "explanation": "En el tenis (y también en el voleibol), un 'ace' es un saque legal que el oponente no consigue devolver ni tocar."
   },
@@ -853,7 +983,9 @@
       { "text": "Francia", "isCorrect": false },
       { "text": "Argentina", "isCorrect": true },
       { "text": "Brasil", "isCorrect": false },
-      { "text": "Croacia", "isCorrect": false }
+      { "text": "Croacia", "isCorrect": false },
+      { "text": "España", "isCorrect": false },
+      { "text": "Alemania", "isCorrect": false }
     ],
     "explanation": "Argentina derrotó a Francia en la tanda de penaltis tras un épico 3-3, logrando su tercera Copa del Mundo."
   },
@@ -866,7 +998,9 @@
       { "text": "2 puntos", "isCorrect": false },
       { "text": "4 puntos", "isCorrect": false },
       { "text": "3 puntos", "isCorrect": true },
-      { "text": "1 punto", "isCorrect": false }
+      { "text": "1 punto", "isCorrect": false },
+      { "text": "5 puntos", "isCorrect": false },
+      { "text": "6 puntos", "isCorrect": false }
     ],
     "explanation": "Un lanzamiento encestado desde fuera del arco de triple suma 3 puntos al marcador del equipo."
   },
@@ -879,7 +1013,9 @@
       { "text": "Carlos Alcaraz", "isCorrect": false },
       { "text": "David Ferrer", "isCorrect": false },
       { "text": "Juan Carlos Ferrero", "isCorrect": false },
-      { "text": "Rafael Nadal", "isCorrect": true }
+      { "text": "Rafael Nadal", "isCorrect": true },
+      { "text": "Carlos Moyá", "isCorrect": false },
+      { "text": "Álex Corretja", "isCorrect": false }
     ],
     "explanation": "Rafael Nadal conquistó 14 veces el torneo de Roland Garros, un récord absoluto en cualquier Grand Slam."
   },
@@ -892,7 +1028,9 @@
       { "text": "Cada 4 años", "isCorrect": true },
       { "text": "Cada 2 años", "isCorrect": false },
       { "text": "Cada 3 años", "isCorrect": false },
-      { "text": "Cada 5 años", "isCorrect": false }
+      { "text": "Cada 5 años", "isCorrect": false },
+      { "text": "Cada 6 años", "isCorrect": false },
+      { "text": "Cada 8 años", "isCorrect": false }
     ],
     "explanation": "Los Juegos Olímpicos de Verano se disputan cada cuatro años, periodo conocido tradicionalmente como una olimpiada."
   },
@@ -905,7 +1043,9 @@
       { "text": "Rosa", "isCorrect": false },
       { "text": "Amarillo", "isCorrect": true },
       { "text": "Rojo", "isCorrect": false },
-      { "text": "Blanco", "isCorrect": false }
+      { "text": "Blanco", "isCorrect": false },
+      { "text": "Verde", "isCorrect": false },
+      { "text": "Azul", "isCorrect": false }
     ],
     "explanation": "El maillot amarillo del Tour de Francia se instauró en 1919 en referencia al color de las páginas del diario L'Auto."
   },
@@ -918,7 +1058,9 @@
       { "text": "Yohan Blake", "isCorrect": false },
       { "text": "Asafa Powell", "isCorrect": false },
       { "text": "Usain Bolt", "isCorrect": true },
-      { "text": "Carl Lewis", "isCorrect": false }
+      { "text": "Carl Lewis", "isCorrect": false },
+      { "text": "Justin Gatlin", "isCorrect": false },
+      { "text": "Tyson Gay", "isCorrect": false }
     ],
     "explanation": "Usain Bolt marcó 9,58 segundos en el Mundial de Atletismo de Berlín en agosto de 2009."
   },
@@ -931,7 +1073,9 @@
       { "text": "40,000 km", "isCorrect": false },
       { "text": "45,195 km", "isCorrect": false },
       { "text": "38,500 km", "isCorrect": false },
-      { "text": "42,195 km", "isCorrect": true }
+      { "text": "42,195 km", "isCorrect": true },
+      { "text": "41,500 km", "isCorrect": false },
+      { "text": "44,000 km", "isCorrect": false }
     ],
     "explanation": "La distancia oficial de 42,195 km se fijó a partir de los Juegos Olímpicos de Londres 1908."
   },
@@ -944,7 +1088,9 @@
       { "text": "Ferrari", "isCorrect": true },
       { "text": "McLaren", "isCorrect": false },
       { "text": "Mercedes", "isCorrect": false },
-      { "text": "Williams", "isCorrect": false }
+      { "text": "Williams", "isCorrect": false },
+      { "text": "Red Bull Racing", "isCorrect": false },
+      { "text": "Renault", "isCorrect": false }
     ],
     "explanation": "Scuderia Ferrari acumula 16 títulos mundiales de constructores y ha participado en todas las temporadas desde 1950."
   },
@@ -957,7 +1103,9 @@
       { "text": "Mark Spitz", "isCorrect": false },
       { "text": "Michael Phelps", "isCorrect": true },
       { "text": "Ryan Lochte", "isCorrect": false },
-      { "text": "Caeleb Dressel", "isCorrect": false }
+      { "text": "Caeleb Dressel", "isCorrect": false },
+      { "text": "Ian Thorpe", "isCorrect": false },
+      { "text": "Matt Biondi", "isCorrect": false }
     ],
     "explanation": "Michael Phelps sumó 28 medallas olímpicas en total (23 oros, 3 platas y 2 bronces), récord histórico absoluto."
   },
@@ -970,7 +1118,9 @@
       { "text": "Los Angeles Lakers", "isCorrect": false },
       { "text": "Boston Celtics", "isCorrect": false },
       { "text": "Chicago Bulls", "isCorrect": true },
-      { "text": "Detroit Pistons", "isCorrect": false }
+      { "text": "Detroit Pistons", "isCorrect": false },
+      { "text": "New York Knicks", "isCorrect": false },
+      { "text": "Miami Heat", "isCorrect": false }
     ],
     "explanation": "Michael Jordan conquistó seis campeonatos con los Chicago Bulls en dos rachas de tres títulos (1991-93 y 1996-98)."
   },
@@ -983,7 +1133,9 @@
       { "text": "Corea del Sur", "isCorrect": false },
       { "text": "China", "isCorrect": false },
       { "text": "Tailandia", "isCorrect": false },
-      { "text": "Japón", "isCorrect": true }
+      { "text": "Japón", "isCorrect": true },
+      { "text": "Vietnam", "isCorrect": false },
+      { "text": "Filipinas", "isCorrect": false }
     ],
     "explanation": "Jigorō Kanō fundó el judo en Japón en 1882 al crear la escuela Kodokan en Tokio."
   },
@@ -996,7 +1148,9 @@
       { "text": "Wimbledon", "isCorrect": true },
       { "text": "US Open", "isCorrect": false },
       { "text": "Abierto de Australia", "isCorrect": false },
-      { "text": "Roland Garros", "isCorrect": false }
+      { "text": "Roland Garros", "isCorrect": false },
+      { "text": "Masters de Roma", "isCorrect": false },
+      { "text": "Mutua Madrid Open", "isCorrect": false }
     ],
     "explanation": "Wimbledon, celebrado en Londres desde 1877, es el único Grand Slam que sigue jugándose sobre césped."
   },
@@ -1009,7 +1163,9 @@
       { "text": "Italia", "isCorrect": false },
       { "text": "Uruguay", "isCorrect": true },
       { "text": "Argentina", "isCorrect": false },
-      { "text": "Brasil", "isCorrect": false }
+      { "text": "Brasil", "isCorrect": false },
+      { "text": "Inglaterra", "isCorrect": false },
+      { "text": "Francia", "isCorrect": false }
     ],
     "explanation": "Uruguay fue la sede del primer Mundial en 1930 y venció a Argentina por 4-2 en la final de Montevideo."
   },
@@ -1022,7 +1178,9 @@
       { "text": "Larisa Latynina", "isCorrect": false },
       { "text": "Olga Korbut", "isCorrect": false },
       { "text": "Nadia Comăneci", "isCorrect": true },
-      { "text": "Simone Biles", "isCorrect": false }
+      { "text": "Simone Biles", "isCorrect": false },
+      { "text": "Svetlana Khorkina", "isCorrect": false },
+      { "text": "Mary Lou Retton", "isCorrect": false }
     ],
     "explanation": "Con solo 14 años, Nadia Comăneci obtuvo el primer 10 perfecto en barras asimétricas; el marcador electrónico ni siquiera estaba preparado para mostrar un 10,00."
   },
@@ -1035,7 +1193,9 @@
       { "text": "12 hoyos", "isCorrect": false },
       { "text": "15 hoyos", "isCorrect": false },
       { "text": "21 hoyos", "isCorrect": false },
-      { "text": "18 hoyos", "isCorrect": true }
+      { "text": "18 hoyos", "isCorrect": true },
+      { "text": "16 hoyos", "isCorrect": false },
+      { "text": "24 hoyos", "isCorrect": false }
     ],
     "explanation": "Un campo estándar de golf tiene 18 hoyos, tradición estandarizada en el histórico club de St Andrews en Escocia."
   },
@@ -1048,7 +1208,9 @@
       { "text": "Eddy Merckx", "isCorrect": true },
       { "text": "Bernard Hinault", "isCorrect": false },
       { "text": "Miguel Induráin", "isCorrect": false },
-      { "text": "Jacques Anquetil", "isCorrect": false }
+      { "text": "Jacques Anquetil", "isCorrect": false },
+      { "text": "Fausto Coppi", "isCorrect": false },
+      { "text": "Alberto Contador", "isCorrect": false }
     ],
     "explanation": "Eddy Merckx es considerado el ciclista más grande de la historia tras sumar más de 500 victorias profesionales."
   },
@@ -1061,7 +1223,9 @@
       { "text": "París", "isCorrect": false },
       { "text": "Atenas", "isCorrect": true },
       { "text": "Londres", "isCorrect": false },
-      { "text": "Roma", "isCorrect": false }
+      { "text": "Roma", "isCorrect": false },
+      { "text": "Berlín", "isCorrect": false },
+      { "text": "Estocolmo", "isCorrect": false }
     ],
     "explanation": "Atenas acogió en abril de 1896 los primeros Juegos Olímpicos modernos impulsados por el barón Pierre de Coubertin."
   },
@@ -1074,7 +1238,9 @@
       { "text": "Marc Gasol", "isCorrect": false },
       { "text": "Ricky Rubio", "isCorrect": false },
       { "text": "Pau Gasol", "isCorrect": true },
-      { "text": "Juan Carlos Navarro", "isCorrect": false }
+      { "text": "Juan Carlos Navarro", "isCorrect": false },
+      { "text": "José Manuel Calderón", "isCorrect": false },
+      { "text": "Sergio Llull", "isCorrect": false }
     ],
     "explanation": "Pau Gasol fue Rookie del Año con Memphis Grizzlies y ganó los campeonatos de 2009 y 2010 junto a Kobe Bryant en los Lakers."
   },
@@ -1087,7 +1253,9 @@
       { "text": "5,00 kg", "isCorrect": false },
       { "text": "6,25 kg", "isCorrect": false },
       { "text": "8,50 kg", "isCorrect": false },
-      { "text": "7,26 kg", "isCorrect": true }
+      { "text": "7,26 kg", "isCorrect": true },
+      { "text": "4,00 kg", "isCorrect": false },
+      { "text": "9,10 kg", "isCorrect": false }
     ],
     "explanation": "La bola masculina sénior pesa exactamente 7,26 kg (equivalente a 16 libras), mientras que la femenina pesa 4 kg."
   },
@@ -1100,7 +1268,9 @@
       { "text": "Canberra", "isCorrect": true },
       { "text": "Sídney", "isCorrect": false },
       { "text": "Melbourne", "isCorrect": false },
-      { "text": "Brisbane", "isCorrect": false }
+      { "text": "Brisbane", "isCorrect": false },
+      { "text": "Perth", "isCorrect": false },
+      { "text": "Adelaida", "isCorrect": false }
     ],
     "explanation": "Canberra fue diseñada a propósito en 1913 como capital de compromiso entre las rivales Sídney y Melbourne."
   },
@@ -1113,7 +1283,9 @@
       { "text": "1482", "isCorrect": false },
       { "text": "1492", "isCorrect": true },
       { "text": "1502", "isCorrect": false },
-      { "text": "1519", "isCorrect": false }
+      { "text": "1519", "isCorrect": false },
+      { "text": "1476", "isCorrect": false },
+      { "text": "1512", "isCorrect": false }
     ],
     "explanation": "La expedición de Cristóbal Colón avistó tierra en la isla de Guanahani el 12 de octubre de 1492."
   },
@@ -1126,7 +1298,9 @@
       { "text": "Éufrates", "isCorrect": false },
       { "text": "Tigris", "isCorrect": false },
       { "text": "Nilo", "isCorrect": true },
-      { "text": "Congo", "isCorrect": false }
+      { "text": "Congo", "isCorrect": false },
+      { "text": "Níger", "isCorrect": false },
+      { "text": "Zambeze", "isCorrect": false }
     ],
     "explanation": "El río Nilo recorre el noreste de África de sur a norte y forma un amplio delta al desembocar en el Mediterráneo."
   },
@@ -1139,7 +1313,9 @@
       { "text": "Los Alpes", "isCorrect": false },
       { "text": "Los Apeninos", "isCorrect": false },
       { "text": "Los Cárpatos", "isCorrect": false },
-      { "text": "Los Pirineos", "isCorrect": true }
+      { "text": "Los Pirineos", "isCorrect": true },
+      { "text": "Los Urales", "isCorrect": false },
+      { "text": "Los Balcanes", "isCorrect": false }
     ],
     "explanation": "Los Pirineos se extienden a lo largo de unos 430 km entre el mar Cantábrico y el mar Mediterráneo, formando la frontera hispano-francesa."
   },
@@ -1152,7 +1328,9 @@
       { "text": "Inca", "isCorrect": true },
       { "text": "Maya", "isCorrect": false },
       { "text": "Azteca", "isCorrect": false },
-      { "text": "Olmeca", "isCorrect": false }
+      { "text": "Olmeca", "isCorrect": false },
+      { "text": "Tolteca", "isCorrect": false },
+      { "text": "Zapoteca", "isCorrect": false }
     ],
     "explanation": "Machu Picchu fue levantada por el Imperio inca en el siglo XV en lo alto de los Andes peruanos."
   },
@@ -1165,7 +1343,9 @@
       { "text": "Asia", "isCorrect": false },
       { "text": "África", "isCorrect": true },
       { "text": "Oceanía", "isCorrect": false },
-      { "text": "América", "isCorrect": false }
+      { "text": "América", "isCorrect": false },
+      { "text": "Europa", "isCorrect": false },
+      { "text": "Antártida", "isCorrect": false }
     ],
     "explanation": "El Sáhara ocupa gran parte del norte de África y es el desierto cálido más extenso del planeta."
   },
@@ -1178,7 +1358,9 @@
       { "text": "Canadá", "isCorrect": false },
       { "text": "China", "isCorrect": false },
       { "text": "Rusia", "isCorrect": true },
-      { "text": "Estados Unidos", "isCorrect": false }
+      { "text": "Estados Unidos", "isCorrect": false },
+      { "text": "Brasil", "isCorrect": false },
+      { "text": "Australia", "isCorrect": false }
     ],
     "explanation": "Rusia supera los 17 millones de kilómetros cuadrados y se extiende entre Europa Oriental y el norte de Asia."
   },
@@ -1191,7 +1373,9 @@
       { "text": "1985", "isCorrect": false },
       { "text": "1991", "isCorrect": false },
       { "text": "1987", "isCorrect": false },
-      { "text": "1989", "isCorrect": true }
+      { "text": "1989", "isCorrect": true },
+      { "text": "1983", "isCorrect": false },
+      { "text": "1993", "isCorrect": false }
     ],
     "explanation": "El Muro de Berlín cayó la noche del 9 de noviembre de 1989, simbolizando el fin de la Guerra Fría."
   },
@@ -1204,7 +1388,9 @@
       { "text": "Estrecho de Gibraltar", "isCorrect": true },
       { "text": "Estrecho del Bósforo", "isCorrect": false },
       { "text": "Estrecho de Ormuz", "isCorrect": false },
-      { "text": "Estrecho de Mesina", "isCorrect": false }
+      { "text": "Estrecho de Mesina", "isCorrect": false },
+      { "text": "Estrecho de Bering", "isCorrect": false },
+      { "text": "Estrecho de Magallanes", "isCorrect": false }
     ],
     "explanation": "El estrecho de Gibraltar une el océano Atlántico con el mar Mediterráneo y en su punto más angosto mide apenas 14,4 km."
   },
@@ -1217,7 +1403,9 @@
       { "text": "Julio César", "isCorrect": false },
       { "text": "Augusto", "isCorrect": true },
       { "text": "Nerón", "isCorrect": false },
-      { "text": "Trajano", "isCorrect": false }
+      { "text": "Trajano", "isCorrect": false },
+      { "text": "Tiberio", "isCorrect": false },
+      { "text": "Marco Aurelio", "isCorrect": false }
     ],
     "explanation": "Octavio Augusto inauguró el Imperio romano en el año 27 a. C.; Julio César fue dictador de la República, pero nunca emperador."
   },
@@ -1230,7 +1418,9 @@
       { "text": "Toronto", "isCorrect": false },
       { "text": "Montreal", "isCorrect": false },
       { "text": "Ottawa", "isCorrect": true },
-      { "text": "Vancouver", "isCorrect": false }
+      { "text": "Vancouver", "isCorrect": false },
+      { "text": "Calgary", "isCorrect": false },
+      { "text": "Quebec", "isCorrect": false }
     ],
     "explanation": "Ottawa, situada en la provincia de Ontario, fue elegida por la reina Victoria en 1857 como capital canadiense."
   },
@@ -1243,7 +1433,9 @@
       { "text": "Austerlitz", "isCorrect": false },
       { "text": "Trafalgar", "isCorrect": false },
       { "text": "Leipzig", "isCorrect": false },
-      { "text": "Waterloo", "isCorrect": true }
+      { "text": "Waterloo", "isCorrect": true },
+      { "text": "Borodinó", "isCorrect": false },
+      { "text": "Marengo", "isCorrect": false }
     ],
     "explanation": "En Waterloo (actual Bélgica), las fuerzas aliadas comandadas por Wellington y Blücher derrotaron a Napoleón el 18 de junio de 1815."
   },
@@ -1256,7 +1448,9 @@
       { "text": "Bolivia", "isCorrect": true },
       { "text": "Ecuador", "isCorrect": false },
       { "text": "Uruguay", "isCorrect": false },
-      { "text": "Surinam", "isCorrect": false }
+      { "text": "Surinam", "isCorrect": false },
+      { "text": "Colombia", "isCorrect": false },
+      { "text": "Perú", "isCorrect": false }
     ],
     "explanation": "Bolivia y Paraguay son los únicos dos países sin litoral de América del Sur."
   },
@@ -1269,7 +1463,9 @@
       { "text": "Vasco da Gama", "isCorrect": false },
       { "text": "Fernando de Magallanes", "isCorrect": true },
       { "text": "Bartolomé Díaz", "isCorrect": false },
-      { "text": "Pedro Álvares Cabral", "isCorrect": false }
+      { "text": "Pedro Álvares Cabral", "isCorrect": false },
+      { "text": "Américo Vespucio", "isCorrect": false },
+      { "text": "Enrique el Navegante", "isCorrect": false }
     ],
     "explanation": "Magallanes partió en 1519 al servicio de la Corona española y, tras su muerte en Filipinas, Juan Sebastián Elcano completó la circunnavegación."
   },
@@ -1282,7 +1478,9 @@
       { "text": "1618", "isCorrect": false },
       { "text": "1635", "isCorrect": false },
       { "text": "1648", "isCorrect": true },
-      { "text": "1660", "isCorrect": false }
+      { "text": "1660", "isCorrect": false },
+      { "text": "1629", "isCorrect": false },
+      { "text": "1672", "isCorrect": false }
     ],
     "explanation": "Los tratados de Osnabrück y Münster de 1648 pusieron fin a la Guerra de los Treinta Años y sentaron las bases del Estado moderno."
   },
@@ -1295,7 +1493,9 @@
       { "text": "Almatý", "isCorrect": false },
       { "text": "Taskent", "isCorrect": false },
       { "text": "Biskek", "isCorrect": false },
-      { "text": "Astaná", "isCorrect": true }
+      { "text": "Astaná", "isCorrect": true },
+      { "text": "Asjabad", "isCorrect": false },
+      { "text": "Dusambé", "isCorrect": false }
     ],
     "explanation": "Astaná sustituyó a Almatý como capital kazaja en 1997; se llamó brevemente Nursultán entre 2019 y 2022 antes de recuperar su nombre."
   },
@@ -1308,7 +1508,9 @@
       { "text": "Petra", "isCorrect": true },
       { "text": "Palmira", "isCorrect": false },
       { "text": "Persépolis", "isCorrect": false },
-      { "text": "Ur", "isCorrect": false }
+      { "text": "Ur", "isCorrect": false },
+      { "text": "Babilonia", "isCorrect": false },
+      { "text": "Cartago", "isCorrect": false }
     ],
     "explanation": "Petra fue la capital del reino nabateo y es célebre por monumentos como Al-Khazneh (El Tesoro), tallados en arenisca."
   },
@@ -1321,7 +1523,9 @@
       { "text": "Nueva Guinea", "isCorrect": false },
       { "text": "Groenlandia", "isCorrect": true },
       { "text": "Borneo", "isCorrect": false },
-      { "text": "Madagascar", "isCorrect": false }
+      { "text": "Madagascar", "isCorrect": false },
+      { "text": "Sumatra", "isCorrect": false },
+      { "text": "Islandia", "isCorrect": false }
     ],
     "explanation": "Groenlandia abarca unos 2,16 millones de km², siendo la mayor isla del planeta."
   },
@@ -1334,7 +1538,9 @@
       { "text": "Constantino I", "isCorrect": false },
       { "text": "Teodosio I", "isCorrect": false },
       { "text": "Justiniano I", "isCorrect": true },
-      { "text": "Heraclio", "isCorrect": false }
+      { "text": "Heraclio", "isCorrect": false },
+      { "text": "Basilio II", "isCorrect": false },
+      { "text": "Alejo I Comneno", "isCorrect": false }
     ],
     "explanation": "Justiniano I mandó levantar la actual Santa Sofía entre los años 532 y 537 bajo dirección de Antemio de Trales e Isidoro de Mileto."
   },
@@ -1347,7 +1553,9 @@
       { "text": "Lago Tanganica", "isCorrect": false },
       { "text": "Lago Superior", "isCorrect": false },
       { "text": "Lago Victoria", "isCorrect": false },
-      { "text": "Lago Baikal", "isCorrect": true }
+      { "text": "Lago Baikal", "isCorrect": true },
+      { "text": "Lago Titicaca", "isCorrect": false },
+      { "text": "Lago Malawi", "isCorrect": false }
     ],
     "explanation": "El lago Baikal, en Siberia (Rusia), alcanza 1.642 metros de profundidad y concentra alrededor del 20 % del agua dulce superficial no congelada."
   },
@@ -1360,7 +1568,9 @@
       { "text": "Tratado de Tordesillas", "isCorrect": true },
       { "text": "Tratado de Utrecht", "isCorrect": false },
       { "text": "Tratado de Zaragoza", "isCorrect": false },
-      { "text": "Tratado de Alcáçovas", "isCorrect": false }
+      { "text": "Tratado de Alcáçovas", "isCorrect": false },
+      { "text": "Tratado de Versalles", "isCorrect": false },
+      { "text": "Tratado de París", "isCorrect": false }
     ],
     "explanation": "El Tratado de Tordesillas trazó un meridiano 370 leguas al oeste de Cabo Verde, adjudicando el este a Portugal y el oeste a Castilla."
   },
@@ -1373,7 +1583,9 @@
       { "text": "Ag", "isCorrect": false },
       { "text": "Au", "isCorrect": true },
       { "text": "Or", "isCorrect": false },
-      { "text": "Fe", "isCorrect": false }
+      { "text": "Fe", "isCorrect": false },
+      { "text": "Cu", "isCorrect": false },
+      { "text": "Go", "isCorrect": false }
     ],
     "explanation": "El símbolo Au proviene del latín 'aurum', que significa oro."
   },
@@ -1386,7 +1598,9 @@
       { "text": "Venus", "isCorrect": false },
       { "text": "Júpiter", "isCorrect": false },
       { "text": "Marte", "isCorrect": true },
-      { "text": "Mercurio", "isCorrect": false }
+      { "text": "Mercurio", "isCorrect": false },
+      { "text": "Saturno", "isCorrect": false },
+      { "text": "Neptuno", "isCorrect": false }
     ],
     "explanation": "Marte debe su color rojizo a la gran cantidad de óxido de hierro presente en su superficie."
   },
@@ -1399,7 +1613,9 @@
       { "text": "El hígado", "isCorrect": false },
       { "text": "El cerebro", "isCorrect": false },
       { "text": "Los pulmones", "isCorrect": false },
-      { "text": "La piel", "isCorrect": true }
+      { "text": "La piel", "isCorrect": true },
+      { "text": "El estómago", "isCorrect": false },
+      { "text": "El corazón", "isCorrect": false }
     ],
     "explanation": "La piel es el órgano más extenso y pesado del cuerpo humano, cubriendo unos 2 metros cuadrados en un adulto."
   },
@@ -1412,7 +1628,9 @@
       { "text": "Nitrógeno", "isCorrect": true },
       { "text": "Oxígeno", "isCorrect": false },
       { "text": "Dióxido de carbono", "isCorrect": false },
-      { "text": "Argón", "isCorrect": false }
+      { "text": "Argón", "isCorrect": false },
+      { "text": "Hidrógeno", "isCorrect": false },
+      { "text": "Helio", "isCorrect": false }
     ],
     "explanation": "El aire que respiramos es un 78 % nitrógeno, un 21 % oxígeno y un 1 % de otros gases como argón y CO2."
   },
@@ -1425,7 +1643,9 @@
       { "text": "Uno", "isCorrect": false },
       { "text": "Tres", "isCorrect": true },
       { "text": "Dos", "isCorrect": false },
-      { "text": "Cuatro", "isCorrect": false }
+      { "text": "Cuatro", "isCorrect": false },
+      { "text": "Cinco", "isCorrect": false },
+      { "text": "Seis", "isCorrect": false }
     ],
     "explanation": "Los pulpos poseen tres corazones: dos bombean sangre a las branquias y uno la impulsa al resto del cuerpo."
   },
@@ -1438,7 +1658,9 @@
       { "text": "90 °C", "isCorrect": false },
       { "text": "110 °C", "isCorrect": false },
       { "text": "100 °C", "isCorrect": true },
-      { "text": "80 °C", "isCorrect": false }
+      { "text": "80 °C", "isCorrect": false },
+      { "text": "95 °C", "isCorrect": false },
+      { "text": "120 °C", "isCorrect": false }
     ],
     "explanation": "A una presión atmosférica estándar de 1 atm, el punto de ebullición del agua pura es exactamente 100 °C."
   },
@@ -1451,7 +1673,9 @@
       { "text": "Vitamina C", "isCorrect": false },
       { "text": "Vitamina B12", "isCorrect": false },
       { "text": "Vitamina K", "isCorrect": false },
-      { "text": "Vitamina D", "isCorrect": true }
+      { "text": "Vitamina D", "isCorrect": true },
+      { "text": "Vitamina A", "isCorrect": false },
+      { "text": "Vitamina E", "isCorrect": false }
     ],
     "explanation": "La radiación ultravioleta B estimula la síntesis de vitamina D en la piel, esencial para la salud ósea."
   },
@@ -1464,7 +1688,9 @@
       { "text": "Alexander Fleming", "isCorrect": true },
       { "text": "Louis Pasteur", "isCorrect": false },
       { "text": "Robert Koch", "isCorrect": false },
-      { "text": "Edward Jenner", "isCorrect": false }
+      { "text": "Edward Jenner", "isCorrect": false },
+      { "text": "Gregor Mendel", "isCorrect": false },
+      { "text": "Jonas Salk", "isCorrect": false }
     ],
     "explanation": "Alexander Fleming observó que un hongo del género Penicillium impedía el crecimiento de bacterias en una placa de Petri olvidada."
   },
@@ -1477,7 +1703,9 @@
       { "text": "La ardilla voladora", "isCorrect": false },
       { "text": "El murciélago", "isCorrect": true },
       { "text": "El petauro del azúcar", "isCorrect": false },
-      { "text": "El colugo", "isCorrect": false }
+      { "text": "El colugo", "isCorrect": false },
+      { "text": "El ornitorrinco", "isCorrect": false },
+      { "text": "El tarsero", "isCorrect": false }
     ],
     "explanation": "Los murciélagos son los únicos mamíferos con vuelo verdadero; otros, como las ardillas voladoras, solo planean."
   },
@@ -1490,7 +1718,9 @@
       { "text": "La tibia", "isCorrect": false },
       { "text": "El húmero", "isCorrect": false },
       { "text": "El fémur", "isCorrect": true },
-      { "text": "El peroné", "isCorrect": false }
+      { "text": "El peroné", "isCorrect": false },
+      { "text": "El radio", "isCorrect": false },
+      { "text": "El cúbito", "isCorrect": false }
     ],
     "explanation": "El fémur, situado en el muslo, es el hueso más largo y resistente del esqueleto humano."
   },
@@ -1503,7 +1733,9 @@
       { "text": "Mercurio", "isCorrect": false },
       { "text": "Urano", "isCorrect": false },
       { "text": "Neptuno", "isCorrect": false },
-      { "text": "Venus", "isCorrect": true }
+      { "text": "Venus", "isCorrect": true },
+      { "text": "Marte", "isCorrect": false },
+      { "text": "Saturno", "isCorrect": false }
     ],
     "explanation": "Venus tarda 243 días terrestres en completar una rotación sideral, pero solo 225 días en dar una vuelta al Sol."
   },
@@ -1516,7 +1748,9 @@
       { "text": "Mercurio", "isCorrect": true },
       { "text": "Plomo", "isCorrect": false },
       { "text": "Estaño", "isCorrect": false },
-      { "text": "Zinc", "isCorrect": false }
+      { "text": "Zinc", "isCorrect": false },
+      { "text": "Cobre", "isCorrect": false },
+      { "text": "Aluminio", "isCorrect": false }
     ],
     "explanation": "El mercurio tiene un punto de fusión de -38,8 °C, por lo que permanece líquido a temperatura ambiente."
   },
@@ -1529,7 +1763,9 @@
       { "text": "Ribosoma", "isCorrect": false },
       { "text": "Núcleo", "isCorrect": true },
       { "text": "Aparato de Golgi", "isCorrect": false },
-      { "text": "Lisosoma", "isCorrect": false }
+      { "text": "Lisosoma", "isCorrect": false },
+      { "text": "Vacuola", "isCorrect": false },
+      { "text": "Retículo endoplasmático", "isCorrect": false }
     ],
     "explanation": "El núcleo celular resguarda los cromosomas donde se almacena casi todo el ADN de la célula eucariota."
   },
@@ -1542,7 +1778,9 @@
       { "text": "Rosalind Franklin", "isCorrect": false },
       { "text": "Ada Lovelace", "isCorrect": false },
       { "text": "Marie Curie", "isCorrect": true },
-      { "text": "Lise Meitner", "isCorrect": false }
+      { "text": "Lise Meitner", "isCorrect": false },
+      { "text": "Dorothy Hodgkin", "isCorrect": false },
+      { "text": "Barbara McClintock", "isCorrect": false }
     ],
     "explanation": "Marie Curie obtuvo el Nobel de Física en 1903 y el de Química en 1911 por sus investigaciones sobre la radiactividad."
   },
@@ -1555,7 +1793,9 @@
       { "text": "El neutrino estéril", "isCorrect": false },
       { "text": "El quark cima", "isCorrect": false },
       { "text": "El positrón", "isCorrect": false },
-      { "text": "El bosón de Higgs", "isCorrect": true }
+      { "text": "El bosón de Higgs", "isCorrect": true },
+      { "text": "El gravitón", "isCorrect": false },
+      { "text": "El taquión", "isCorrect": false }
     ],
     "explanation": "El Gran Colisionador de Hadrones (LHC) del CERN anunció en julio de 2012 el hallazgo del bosón de Higgs, clave para explicar la masa."
   },
@@ -1568,7 +1808,9 @@
       { "text": "300.000 km/s", "isCorrect": true },
       { "text": "150.000 km/s", "isCorrect": false },
       { "text": "30.000 km/s", "isCorrect": false },
-      { "text": "1.080.000 km/s", "isCorrect": false }
+      { "text": "1.080.000 km/s", "isCorrect": false },
+      { "text": "500.000 km/s", "isCorrect": false },
+      { "text": "90.000 km/s", "isCorrect": false }
     ],
     "explanation": "La luz viaja en el vacío a exactamente 299.792.458 metros por segundo, cerca de 300.000 km/s."
   },
@@ -1581,7 +1823,9 @@
       { "text": "Corindón", "isCorrect": false },
       { "text": "Diamante", "isCorrect": true },
       { "text": "Cuarzo", "isCorrect": false },
-      { "text": "Topacio", "isCorrect": false }
+      { "text": "Topacio", "isCorrect": false },
+      { "text": "Ortoclasa", "isCorrect": false },
+      { "text": "Apatito", "isCorrect": false }
     ],
     "explanation": "El diamante es el mineral natural más duro conocido y encabeza la escala de Mohs con el valor 10."
   },
@@ -1594,7 +1838,9 @@
       { "text": "Efecto Coriolis", "isCorrect": false },
       { "text": "Efecto fotoeléctrico", "isCorrect": false },
       { "text": "Efecto Doppler", "isCorrect": true },
-      { "text": "Efecto Venturi", "isCorrect": false }
+      { "text": "Efecto Venturi", "isCorrect": false },
+      { "text": "Efecto Tyndall", "isCorrect": false },
+      { "text": "Efecto Faraday", "isCorrect": false }
     ],
     "explanation": "El efecto Doppler describe el cambio aparente de frecuencia de una onda debido al movimiento relativo entre la fuente y el observador."
   },
@@ -1607,7 +1853,9 @@
       { "text": "21 pares", "isCorrect": false },
       { "text": "24 pares", "isCorrect": false },
       { "text": "46 pares", "isCorrect": false },
-      { "text": "23 pares", "isCorrect": true }
+      { "text": "23 pares", "isCorrect": true },
+      { "text": "22 pares", "isCorrect": false },
+      { "text": "26 pares", "isCorrect": false }
     ],
     "explanation": "Las células somáticas humanas poseen 46 cromosomas organizados en 23 pares (22 autosómicos y 1 par sexual)."
   },
@@ -1620,7 +1868,9 @@
       { "text": "Próxima Centauri", "isCorrect": true },
       { "text": "Sirio", "isCorrect": false },
       { "text": "Betelgeuse", "isCorrect": false },
-      { "text": "Vega", "isCorrect": false }
+      { "text": "Vega", "isCorrect": false },
+      { "text": "Rigel", "isCorrect": false },
+      { "text": "Aldebarán", "isCorrect": false }
     ],
     "explanation": "Próxima Centauri es una enana roja situada a unos 4,24 años luz de distancia de nuestro sistema solar."
   },
@@ -1633,7 +1883,9 @@
       { "text": "4", "isCorrect": false },
       { "text": "6", "isCorrect": true },
       { "text": "8", "isCorrect": false },
-      { "text": "12", "isCorrect": false }
+      { "text": "12", "isCorrect": false },
+      { "text": "10", "isCorrect": false },
+      { "text": "14", "isCorrect": false }
     ],
     "explanation": "El carbono tiene número atómico 6 porque posee seis protones en su núcleo; 12 es su masa atómica más común."
   }

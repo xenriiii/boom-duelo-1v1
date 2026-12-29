@@ -124,7 +124,7 @@ export function buildQuestionDeck(
 }
 
 /**
- * Shuffles a question's 4 options and maps them onto the 4 bomb wires.
+ * Shuffles a question's 6 options and maps them onto the 6 bomb wires.
  */
 export function buildWiresForQuestion(question: Question): WireState[] {
   const shuffledOptions = shuffleArray(question.options);

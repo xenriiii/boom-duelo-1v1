@@ -7,26 +7,48 @@ import {
   p2pHandleTurnTimeout,
   p2pJoinRoom,
   p2pLeaveRoom,
+  p2pPlaceBet,
   p2pReconnectRoom,
   p2pRequestRematch,
+  p2pResolveBettingTimeout,
+  p2pSendTaunt,
+  p2pSetHoverWire,
   p2pStartGame,
   p2pUpdateRoomConfig,
+  p2pUseGadget,
 } from './p2pRoom';
 import { buildQuestionDeck, buildWiresForQuestion, getQuestionById } from './questionLoader';
 import {
+  ALL_GADGETS,
+  BET_OPTIONS,
+  BETTING_DURATION_MS,
+  BOMB_MODIFIER_META,
   DIFFICULTY_MULTIPLIERS,
+  INTRO_CINEMATIC_MS,
+  MAX_GADGET_SLOTS,
+  getStreakMultiplier,
   type AvatarShape,
+  type BombModifier,
+  type GadgetType,
   type Player,
   type Question,
   type RoomConfig,
   type RoomState,
   type RoundState,
+  type TauntMessage,
 } from '../types/game';
 
 const SESSION_STORAGE_KEY = 'boom_duelo_session_v1';
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const ROOM_CODE_LENGTH = 4;
 const RESULT_DURATION_MS = 4000;
+
+const SPECIAL_MODIFIERS: BombModifier[] = [
+  'double_detonator',
+  'express',
+  'blackout',
+  'betting',
+];
 
 const AVATAR_COLORS = ['#E85D04', '#2A9D8F', '#E09F3E', '#D62828', '#1D4ED8'] as const;
 const AVATAR_SHAPES: readonly AvatarShape[] = [
@@ -40,8 +62,10 @@ const AVATAR_SHAPES: readonly AvatarShape[] = [
 const DEFAULT_ROOM_CONFIG: RoomConfig = {
   totalBombs: 10,
   difficulty: 'mixto',
-  turnSeconds: 15,
+  turnSeconds: 30,
   category: 'Cultura General Mix',
+  specialBombsEnabled: true,
+  gadgetsEnabled: true,
 };
 
 export interface StoredSession {
@@ -147,33 +171,207 @@ function getRivalId(room: RoomState, playerId: string): string | null {
   return order.find((id) => id !== playerId) ?? null;
 }
 
+function pickRandomGadget(): GadgetType {
+  return ALL_GADGETS[Math.floor(Math.random() * ALL_GADGETS.length)];
+}
+
+function dealInitialGadgets(gadgetsEnabled: boolean): GadgetType[] {
+  if (!gadgetsEnabled) return [];
+  return [pickRandomGadget(), pickRandomGadget()];
+}
+
+function pickBombModifier(
+  roundNumber: number,
+  totalBombs: number,
+  specialBombsEnabled: boolean,
+  previousModifier?: BombModifier
+): BombModifier {
+  if (!specialBombsEnabled) return 'standard';
+  if (roundNumber === totalBombs) return 'golden_final';
+  if (roundNumber === 1) return 'standard';
+  if (Math.random() < 0.65) {
+    const pool = SPECIAL_MODIFIERS.filter((m) => m !== previousModifier);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  return 'standard';
+}
+
 function createRoundState(
   roundNumber: number,
   question: Question,
   startingPlayerId: string,
-  turnSeconds: number,
-  now: number
+  config: RoomConfig,
+  playerIds: string[],
+  now: number,
+  previousModifier?: BombModifier,
+  supplyDropNotice: string | null = null
 ): RoundState {
+  const modifier = pickBombModifier(
+    roundNumber,
+    config.totalBombs,
+    Boolean(config.specialBombsEnabled),
+    previousModifier
+  );
+  const modifierMultiplier = BOMB_MODIFIER_META[modifier].multiplier;
+  const effectiveTurnSeconds =
+    modifier === 'express'
+      ? Math.max(10, Math.round(config.turnSeconds / 2))
+      : config.turnSeconds;
+
+  const wires = buildWiresForQuestion(question);
+  if (modifier === 'double_detonator') {
+    const safeCandidates = wires.filter((w) => !w.isCorrect);
+    if (safeCandidates.length > 0) {
+      const overloaded = safeCandidates[Math.floor(Math.random() * safeCandidates.length)];
+      overloaded.isOverloaded = true;
+    }
+  }
+
+  const introEndsAt = now + INTRO_CINEMATIC_MS;
+  let bettingPhase: RoundState['bettingPhase'] = null;
+  let roundStartedAt = introEndsAt;
+  let turnStartedAt = introEndsAt;
+  let turnDeadline = introEndsAt + effectiveTurnSeconds * 1000;
+
+  if (modifier === 'betting') {
+    const bets: Record<string, number | null> = {};
+    for (const id of playerIds) {
+      bets[id] = null;
+    }
+    const bettingEndsAt = introEndsAt + BETTING_DURATION_MS;
+    bettingPhase = {
+      active: true,
+      bets,
+      endsAt: bettingEndsAt,
+    };
+    roundStartedAt = bettingEndsAt;
+    turnStartedAt = bettingEndsAt;
+    turnDeadline = bettingEndsAt + effectiveTurnSeconds * 1000;
+  }
+
   return {
     roundNumber,
     questionId: question.id,
     category: question.category,
     difficulty: question.difficulty,
+    modifier,
+    modifierMultiplier,
+    effectiveTurnSeconds,
     question: question.question,
     explanation: question.explanation,
-    wires: buildWiresForQuestion(question),
+    wires,
     pot: 0,
     activePlayerId: startingPlayerId,
     startingPlayerId,
-    turnStartedAt: now,
-    turnDeadline: now + turnSeconds * 1000,
+    introEndsAt,
+    roundStartedAt,
+    turnStartedAt,
+    turnDeadline,
+    doubleOrNothingActive: false,
+    doubleOrNothingBy: null,
+    shieldActiveFor: null,
+    handcuffedPlayerId: null,
+    bettingPhase,
+    hoverWireIndex: null,
     outcome: 'playing',
     loserId: null,
     winnerId: null,
     awardedPoints: 0,
     triggeredWireIndex: null,
     resultEndsAt: null,
+    supplyDropNotice,
   };
+}
+
+function finalizeBettingPhaseInRoom(
+  room: RoomState,
+  byPlayerId: string | null,
+  now: number
+): RoomState {
+  const round = room.currentRound;
+  if (!round || !round.bettingPhase) return room;
+
+  const order = Array.isArray(room.playerOrder)
+    ? room.playerOrder
+    : Object.keys(room.players ?? {});
+
+  const updatedPlayers: Record<string, Player> = { ...room.players };
+  const updatedBets: Record<string, number | null> = { ...(round.bettingPhase.bets ?? {}) };
+  let newPot = round.pot;
+
+  for (const id of order) {
+    const player = updatedPlayers[id];
+    if (!player) continue;
+    const rawBet = updatedBets[id];
+    const bet = typeof rawBet === 'number' ? rawBet : 0;
+    updatedBets[id] = bet;
+    const deducted = Math.min(player.score, bet);
+    updatedPlayers[id] = {
+      ...player,
+      score: Math.max(0, player.score - deducted),
+    };
+    newPot += bet;
+  }
+
+  return {
+    ...room,
+    players: updatedPlayers,
+    currentRound: {
+      ...round,
+      pot: newPot,
+      roundStartedAt: now,
+      turnStartedAt: now,
+      turnDeadline: now + round.effectiveTurnSeconds * 1000,
+      bettingPhase: {
+        ...round.bettingPhase,
+        active: false,
+        bets: updatedBets,
+      },
+    },
+    lastEvent: {
+      type: 'bet_locked',
+      byPlayerId,
+      timestamp: now,
+    },
+  };
+}
+
+function applyNonAdrenalineGadget(
+  gadget: Exclude<GadgetType, 'adrenaline'>,
+  playerId: string,
+  rivalId: string,
+  round: RoundState
+): boolean {
+  switch (gadget) {
+    case 'double_or_nothing': {
+      if (round.doubleOrNothingActive) return false;
+      round.doubleOrNothingActive = true;
+      round.doubleOrNothingBy = playerId;
+      return true;
+    }
+    case 'shield_fuse': {
+      if (round.shieldActiveFor === playerId) return false;
+      round.shieldActiveFor = playerId;
+      return true;
+    }
+    case 'handcuffs': {
+      if (round.handcuffedPlayerId === rivalId) return false;
+      round.handcuffedPlayerId = rivalId;
+      return true;
+    }
+    case 'remote_snip': {
+      const safeUncut = round.wires.filter((w) => !w.cut && !w.isCorrect && !w.isOverloaded);
+      if (safeUncut.length < 2) return false;
+      const chosen = safeUncut[Math.floor(Math.random() * safeUncut.length)];
+      chosen.cut = true;
+      chosen.cutBy = playerId;
+      chosen.result = 'remote';
+      if (round.hoverWireIndex === chosen.index) {
+        round.hoverWireIndex = null;
+      }
+      return true;
+    }
+  }
 }
 
 export async function createRoom(
@@ -220,6 +418,9 @@ export async function createRoom(
     safeCuts: 0,
     explosions: 0,
     defusals: 0,
+    streak: 0,
+    maxStreak: 0,
+    gadgets: [],
   };
 
   const roomState: RoomState = {
@@ -261,9 +462,6 @@ export async function joinRoom(
     return result;
   }
   const database = requireDb();
-  if (!cleanName) {
-    throw new Error('Escribe tu nombre antes de unirte.');
-  }
 
   const stored = getStoredSession();
   const existingPlayerId = stored && stored.roomCode === code ? stored.playerId : null;
@@ -274,7 +472,6 @@ export async function joinRoom(
 
   const roomRef = ref(database, `rooms/${code}`);
 
-  // Pre-check existence because RTDB runTransaction can receive null on initial cache miss
   const initialSnap = await get(roomRef);
   if (!initialSnap.exists()) {
     throw new Error('No encontramos esa sala. Revisa el código.');
@@ -289,7 +486,6 @@ export async function joinRoom(
     const players = current.players ?? {};
     const now = getServerNow();
 
-    // Allow rejoining if this browser already belongs to the room
     if (existingPlayerId && players[existingPlayerId]) {
       assignedPlayerId = existingPlayerId;
       players[existingPlayerId] = {
@@ -328,6 +524,9 @@ export async function joinRoom(
       safeCuts: 0,
       explosions: 0,
       defusals: 0,
+      streak: 0,
+      maxStreak: 0,
+      gadgets: [],
     };
 
     const currentOrder = Array.isArray(current.playerOrder)
@@ -523,13 +722,7 @@ export async function startGame(roomCode: string): Promise<void> {
 
     const now = getServerNow();
     const startingPlayerId = order[0];
-    const firstRound = createRoundState(
-      1,
-      deck[0],
-      startingPlayerId,
-      room.config.turnSeconds,
-      now
-    );
+    const gadgetsEnabled = Boolean(room.config.gadgetsEnabled);
 
     const resetPlayers: Record<string, Player> = {};
     for (const [id, player] of Object.entries(room.players)) {
@@ -539,8 +732,22 @@ export async function startGame(roomCode: string): Promise<void> {
         safeCuts: 0,
         explosions: 0,
         defusals: 0,
+        streak: 0,
+        maxStreak: 0,
+        gadgets: dealInitialGadgets(gadgetsEnabled),
       };
     }
+
+    const firstRound = createRoundState(
+      1,
+      deck[0],
+      startingPlayerId,
+      room.config,
+      order,
+      now,
+      undefined,
+      null
+    );
 
     return {
       ...room,
@@ -552,6 +759,7 @@ export async function startGame(roomCode: string): Promise<void> {
       lastEvent: {
         type: 'round_start',
         byPlayerId: null,
+        modifier: firstRound.modifier,
         timestamp: now,
       },
     };
@@ -560,6 +768,278 @@ export async function startGame(roomCode: string): Promise<void> {
   if (errorMessage) {
     throw new Error(errorMessage);
   }
+}
+
+export async function placeBet(
+  roomCode: string,
+  playerId: string,
+  amount: number
+): Promise<void> {
+  if (!isFirebaseConfigured || !db) {
+    await p2pPlaceBet(roomCode, playerId, amount);
+    return;
+  }
+  const database = requireDb();
+  const code = normalizeRoomCode(roomCode);
+  const roomRef = ref(database, `rooms/${code}`);
+
+  await runTransaction(roomRef, (room: RoomState | null) => {
+    if (!room || room.status !== 'playing' || !room.currentRound) {
+      return;
+    }
+    const round = room.currentRound;
+    if (round.outcome !== 'playing' || !round.bettingPhase || !round.bettingPhase.active) {
+      return;
+    }
+    if (!(BET_OPTIONS as readonly number[]).includes(amount)) {
+      return;
+    }
+    if (!room.players?.[playerId]) {
+      return;
+    }
+
+    const existingBets: Record<string, number | null> = { ...(round.bettingPhase.bets ?? {}) };
+    if (typeof existingBets[playerId] === 'number') {
+      return;
+    }
+
+    existingBets[playerId] = amount;
+
+    const updatedRoom: RoomState = {
+      ...room,
+      currentRound: {
+        ...round,
+        bettingPhase: {
+          ...round.bettingPhase,
+          bets: existingBets,
+        },
+      },
+    };
+
+    const order = Array.isArray(room.playerOrder)
+      ? room.playerOrder
+      : Object.keys(room.players ?? {});
+    const allBet = order.every((id) => typeof existingBets[id] === 'number');
+
+    if (allBet) {
+      return finalizeBettingPhaseInRoom(updatedRoom, playerId, getServerNow());
+    }
+
+    return updatedRoom;
+  });
+}
+
+export async function resolveBettingTimeout(
+  roomCode: string,
+  roundNumber: number
+): Promise<void> {
+  if (!isFirebaseConfigured || !db) {
+    await p2pResolveBettingTimeout(roomCode, roundNumber);
+    return;
+  }
+  const database = requireDb();
+  const code = normalizeRoomCode(roomCode);
+  const roomRef = ref(database, `rooms/${code}`);
+
+  await runTransaction(roomRef, (room: RoomState | null) => {
+    if (!room || room.status !== 'playing' || !room.currentRound) {
+      return;
+    }
+    const round = room.currentRound;
+    const now = getServerNow();
+    if (
+      round.outcome !== 'playing' ||
+      round.roundNumber !== roundNumber ||
+      !round.bettingPhase ||
+      !round.bettingPhase.active ||
+      now < round.bettingPhase.endsAt - 250
+    ) {
+      return;
+    }
+
+    return finalizeBettingPhaseInRoom(room, null, now);
+  });
+}
+
+export async function useGadget(
+  roomCode: string,
+  playerId: string,
+  gadget: GadgetType,
+  targetGadgetIndex?: number
+): Promise<void> {
+  if (!isFirebaseConfigured || !db) {
+    await p2pUseGadget(roomCode, playerId, gadget, targetGadgetIndex);
+    return;
+  }
+  const database = requireDb();
+  const code = normalizeRoomCode(roomCode);
+  const roomRef = ref(database, `rooms/${code}`);
+
+  await runTransaction(roomRef, (room: RoomState | null) => {
+    if (!room || room.status !== 'playing' || !room.currentRound) {
+      return;
+    }
+    const round = room.currentRound;
+    if (
+      round.outcome !== 'playing' ||
+      round.bettingPhase?.active ||
+      round.activePlayerId !== playerId
+    ) {
+      return;
+    }
+
+    const rivalId = getRivalId(room, playerId);
+    if (!rivalId || !room.players?.[playerId] || !room.players?.[rivalId]) {
+      return;
+    }
+
+    const activePlayer: Player = {
+      ...room.players[playerId],
+      gadgets: Array.isArray(room.players[playerId].gadgets)
+        ? [...room.players[playerId].gadgets]
+        : [],
+    };
+    const rivalPlayer: Player = {
+      ...room.players[rivalId],
+      gadgets: Array.isArray(room.players[rivalId].gadgets)
+        ? [...room.players[rivalId].gadgets]
+        : [],
+    };
+
+    const gadgetIndex = activePlayer.gadgets.indexOf(gadget);
+    if (gadgetIndex === -1) {
+      return;
+    }
+
+    const clonedRound: RoundState = {
+      ...round,
+      wires: Array.isArray(round.wires) ? round.wires.map((w) => ({ ...w })) : [],
+    };
+    const now = getServerNow();
+
+    if (gadget === 'adrenaline') {
+      let stealIdx = -1;
+      if (
+        typeof targetGadgetIndex === 'number' &&
+        targetGadgetIndex >= 0 &&
+        targetGadgetIndex < rivalPlayer.gadgets.length &&
+        rivalPlayer.gadgets[targetGadgetIndex] !== 'adrenaline'
+      ) {
+        stealIdx = targetGadgetIndex;
+      } else {
+        stealIdx = rivalPlayer.gadgets.findIndex((g) => g !== 'adrenaline');
+      }
+      if (stealIdx === -1) {
+        return;
+      }
+
+      const stolen = rivalPlayer.gadgets[stealIdx] as Exclude<GadgetType, 'adrenaline'>;
+      const applied = applyNonAdrenalineGadget(stolen, playerId, rivalId, clonedRound);
+      if (!applied) {
+        return;
+      }
+
+      rivalPlayer.gadgets.splice(stealIdx, 1);
+      activePlayer.gadgets.splice(gadgetIndex, 1);
+
+      return {
+        ...room,
+        players: {
+          ...room.players,
+          [playerId]: activePlayer,
+          [rivalId]: rivalPlayer,
+        },
+        currentRound: clonedRound,
+        lastEvent: {
+          type: 'gadget_used',
+          byPlayerId: playerId,
+          gadget: 'adrenaline',
+          timestamp: now,
+        },
+      };
+    }
+
+    const applied = applyNonAdrenalineGadget(gadget, playerId, rivalId, clonedRound);
+    if (!applied) {
+      return;
+    }
+
+    activePlayer.gadgets.splice(gadgetIndex, 1);
+
+    return {
+      ...room,
+      players: {
+        ...room.players,
+        [playerId]: activePlayer,
+      },
+      currentRound: clonedRound,
+      lastEvent: {
+        type: 'gadget_used',
+        byPlayerId: playerId,
+        gadget,
+        timestamp: now,
+      },
+    };
+  });
+}
+
+export async function setHoverWire(
+  roomCode: string,
+  playerId: string,
+  wireIndex: number | null
+): Promise<void> {
+  if (!isFirebaseConfigured || !db) {
+    await p2pSetHoverWire(roomCode, playerId, wireIndex);
+    return;
+  }
+  const database = requireDb();
+  const code = normalizeRoomCode(roomCode);
+  const roundRef = ref(database, `rooms/${code}/currentRound`);
+
+  await runTransaction(roundRef, (round: RoundState | null) => {
+    if (!round || round.outcome !== 'playing' || round.activePlayerId !== playerId) {
+      return;
+    }
+    if (round.hoverWireIndex === wireIndex) {
+      return;
+    }
+    return {
+      ...round,
+      hoverWireIndex: wireIndex,
+    };
+  });
+}
+
+export async function sendTaunt(
+  roomCode: string,
+  playerId: string,
+  text: string
+): Promise<void> {
+  const cleanText = text.trim();
+  if (!cleanText) return;
+  if (!isFirebaseConfigured || !db) {
+    await p2pSendTaunt(roomCode, playerId, cleanText);
+    return;
+  }
+  const database = requireDb();
+  const code = normalizeRoomCode(roomCode);
+
+  const playerSnap = await get(ref(database, `rooms/${code}/players/${playerId}/name`));
+  const fromPlayerName =
+    playerSnap.exists() && typeof playerSnap.val() === 'string'
+      ? (playerSnap.val() as string)
+      : 'Artificiero';
+
+  const now = getServerNow();
+  const taunt: TauntMessage = {
+    id: `t_${now.toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+    fromPlayerId: playerId,
+    fromPlayerName,
+    text: cleanText,
+    timestamp: now,
+  };
+
+  await set(ref(database, `rooms/${code}/lastTaunt`), taunt);
 }
 
 export async function cutWire(
@@ -584,6 +1064,14 @@ export async function cutWire(
     if (round.outcome !== 'playing' || round.activePlayerId !== playerId) {
       return;
     }
+    if (round.bettingPhase?.active) {
+      return;
+    }
+
+    const now = getServerNow();
+    if (now < round.introEndsAt - 200) {
+      return;
+    }
 
     const wires = Array.isArray(round.wires) ? round.wires.map((w) => ({ ...w })) : [];
     const targetWire = wires[wireIndex];
@@ -596,27 +1084,41 @@ export async function cutWire(
       return;
     }
 
-    const now = getServerNow();
     const updatedPlayers: Record<string, Player> = {
       ...room.players,
       [playerId]: { ...room.players[playerId] },
       [rivalId]: { ...room.players[rivalId] },
     };
 
-    if (!targetWire.isCorrect) {
+    const isDeadly = targetWire.isCorrect || Boolean(targetWire.isOverloaded);
+    const doubleMult = round.doubleOrNothingActive ? 2 : 1;
+
+    if (!isDeadly) {
       targetWire.cut = true;
       targetWire.cutBy = playerId;
       targetWire.result = 'safe';
 
-      const multiplier = DIFFICULTY_MULTIPLIERS[round.difficulty] ?? 1;
-      const points = Math.round(100 * multiplier);
-      const newPot = round.pot + points;
       updatedPlayers[playerId].safeCuts += 1;
+      updatedPlayers[playerId].streak = (updatedPlayers[playerId].streak ?? 0) + 1;
+      updatedPlayers[playerId].maxStreak = Math.max(
+        updatedPlayers[playerId].maxStreak ?? 0,
+        updatedPlayers[playerId].streak
+      );
 
-      const uncutCount = wires.filter((w) => !w.cut).length;
+      const diffMult = DIFFICULTY_MULTIPLIERS[round.difficulty] ?? 1;
+      const streakMult = getStreakMultiplier(updatedPlayers[playerId].streak);
+      const points = Math.round(
+        100 * diffMult * round.modifierMultiplier * streakMult * doubleMult
+      );
+      const newPot = round.pot + points;
 
-      if (uncutCount === 1) {
-        const awardedPoints = newPot + 300;
+      const remainingSafe = wires.filter(
+        (w) => !w.cut && !w.isCorrect && !w.isOverloaded
+      ).length;
+
+      if (remainingSafe === 0) {
+        const bonus = Math.round(300 * round.modifierMultiplier * doubleMult);
+        const awardedPoints = newPot + bonus;
         updatedPlayers[playerId].score += awardedPoints;
         updatedPlayers[playerId].defusals += 1;
 
@@ -628,6 +1130,11 @@ export async function cutWire(
             ...round,
             wires,
             pot: newPot,
+            doubleOrNothingActive: false,
+            doubleOrNothingBy: null,
+            shieldActiveFor: null,
+            handcuffedPlayerId: null,
+            hoverWireIndex: null,
             outcome: 'defused',
             winnerId: playerId,
             loserId: null,
@@ -643,6 +1150,9 @@ export async function cutWire(
         };
       }
 
+      const handcuffsTriggered = round.handcuffedPlayerId === rivalId;
+      const nextActivePlayerId = handcuffsTriggered ? playerId : rivalId;
+
       return {
         ...room,
         players: updatedPlayers,
@@ -650,9 +1160,13 @@ export async function cutWire(
           ...round,
           wires,
           pot: newPot,
-          activePlayerId: rivalId,
+          activePlayerId: nextActivePlayerId,
+          handcuffedPlayerId: handcuffsTriggered ? null : round.handcuffedPlayerId,
+          doubleOrNothingActive: false,
+          doubleOrNothingBy: null,
+          hoverWireIndex: null,
           turnStartedAt: now,
-          turnDeadline: now + room.config.turnSeconds * 1000,
+          turnDeadline: now + round.effectiveTurnSeconds * 1000,
         },
         lastEvent: {
           type: 'safe_cut',
@@ -663,12 +1177,79 @@ export async function cutWire(
       };
     }
 
-    // Wire is the correct answer -> DETONATED!
+    // Deadly wire cut: check Fusible Escudo
+    if (round.shieldActiveFor === playerId) {
+      targetWire.cut = true;
+      targetWire.cutBy = playerId;
+      targetWire.result = 'shielded';
+
+      const remainingDeadly = wires.filter(
+        (w) => !w.cut && (w.isCorrect || Boolean(w.isOverloaded))
+      ).length;
+
+      if (remainingDeadly === 0) {
+        const awardedPoints = round.pot;
+        updatedPlayers[playerId].score += awardedPoints;
+        updatedPlayers[playerId].defusals += 1;
+
+        return {
+          ...room,
+          status: 'round_result',
+          players: updatedPlayers,
+          currentRound: {
+            ...round,
+            wires,
+            shieldActiveFor: null,
+            doubleOrNothingActive: false,
+            doubleOrNothingBy: null,
+            handcuffedPlayerId: null,
+            hoverWireIndex: null,
+            outcome: 'defused',
+            winnerId: playerId,
+            loserId: null,
+            awardedPoints,
+            resultEndsAt: now + RESULT_DURATION_MS,
+          },
+          lastEvent: {
+            type: 'shield_saved',
+            byPlayerId: playerId,
+            wireIndex,
+            timestamp: now,
+          },
+        };
+      }
+
+      return {
+        ...room,
+        players: updatedPlayers,
+        currentRound: {
+          ...round,
+          wires,
+          shieldActiveFor: null,
+          doubleOrNothingActive: false,
+          doubleOrNothingBy: null,
+          hoverWireIndex: null,
+          activePlayerId: rivalId,
+          turnStartedAt: now,
+          turnDeadline: now + round.effectiveTurnSeconds * 1000,
+        },
+        lastEvent: {
+          type: 'shield_saved',
+          byPlayerId: playerId,
+          wireIndex,
+          timestamp: now,
+        },
+      };
+    }
+
+    // Real explosion!
     targetWire.cut = true;
     targetWire.cutBy = playerId;
     targetWire.result = 'detonated';
 
-    const awardedPoints = round.pot + 200;
+    updatedPlayers[playerId].streak = 0;
+    const bonus = Math.round(200 * round.modifierMultiplier);
+    const awardedPoints = Math.round((round.pot + bonus) * doubleMult);
     updatedPlayers[rivalId].score += awardedPoints;
     updatedPlayers[playerId].explosions += 1;
 
@@ -679,6 +1260,11 @@ export async function cutWire(
       currentRound: {
         ...round,
         wires,
+        doubleOrNothingActive: false,
+        doubleOrNothingBy: null,
+        shieldActiveFor: null,
+        handcuffedPlayerId: null,
+        hoverWireIndex: null,
         outcome: 'exploded',
         loserId: playerId,
         winnerId: rivalId,
@@ -719,6 +1305,7 @@ export async function handleTurnTimeout(
 
     if (
       round.outcome !== 'playing' ||
+      round.bettingPhase?.active ||
       round.roundNumber !== expectedRoundNumber ||
       round.activePlayerId !== expectedActivePlayerId ||
       now < round.turnDeadline - 150
@@ -732,16 +1319,26 @@ export async function handleTurnTimeout(
     }
 
     const wires = Array.isArray(round.wires) ? round.wires.map((w) => ({ ...w })) : [];
-    const bombWireIndex = wires.findIndex((w) => w.isCorrect);
+    const bombWireIndex =
+      wires.findIndex((w) => !w.cut && w.isCorrect) !== -1
+        ? wires.findIndex((w) => !w.cut && w.isCorrect)
+        : wires.findIndex((w) => !w.cut && Boolean(w.isOverloaded)) !== -1
+          ? wires.findIndex((w) => !w.cut && Boolean(w.isOverloaded))
+          : wires.findIndex((w) => w.isCorrect);
+
     if (bombWireIndex >= 0) {
       wires[bombWireIndex].result = 'detonated';
     }
 
-    const awardedPoints = round.pot + 200;
+    const doubleMult = round.doubleOrNothingActive ? 2 : 1;
+    const bonus = Math.round(200 * round.modifierMultiplier);
+    const awardedPoints = Math.round((round.pot + bonus) * doubleMult);
+
     const updatedPlayers: Record<string, Player> = {
       ...room.players,
       [expectedActivePlayerId]: {
         ...room.players[expectedActivePlayerId],
+        streak: 0,
         explosions: room.players[expectedActivePlayerId].explosions + 1,
       },
       [rivalId]: {
@@ -757,6 +1354,11 @@ export async function handleTurnTimeout(
       currentRound: {
         ...round,
         wires,
+        doubleOrNothingActive: false,
+        doubleOrNothingBy: null,
+        shieldActiveFor: null,
+        handcuffedPlayerId: null,
+        hoverWireIndex: null,
         outcome: 'timeout',
         loserId: expectedActivePlayerId,
         winnerId: rivalId,
@@ -829,21 +1431,46 @@ export async function advanceToNextRound(roomCode: string): Promise<void> {
     const nextStartingPlayerId =
       order.find((id) => id !== round.startingPlayerId) ?? order[0];
 
+    const nextRoundNumber = round.roundNumber + 1;
+    const updatedPlayers: Record<string, Player> = { ...room.players };
+    let supplyDropNotice: string | null = null;
+
+    if (room.config.gadgetsEnabled && nextRoundNumber >= 3 && nextRoundNumber % 2 === 1) {
+      for (const id of order) {
+        const player = updatedPlayers[id];
+        if (!player) continue;
+        const gadgets = Array.isArray(player.gadgets) ? [...player.gadgets] : [];
+        if (gadgets.length < MAX_GADGET_SLOTS) {
+          gadgets.push(pickRandomGadget());
+        }
+        updatedPlayers[id] = {
+          ...player,
+          gadgets,
+        };
+      }
+      supplyDropNotice = '+1 GADGET EN LA BANDEJA';
+    }
+
     const nextRound = createRoundState(
-      round.roundNumber + 1,
+      nextRoundNumber,
       nextQuestion,
       nextStartingPlayerId,
-      room.config.turnSeconds,
-      now
+      room.config,
+      order,
+      now,
+      round.modifier,
+      supplyDropNotice
     );
 
     return {
       ...room,
       status: 'playing',
+      players: updatedPlayers,
       currentRound: nextRound,
       lastEvent: {
         type: 'round_start',
         byPlayerId: null,
+        modifier: nextRound.modifier,
         timestamp: now,
       },
     };
@@ -883,6 +1510,7 @@ export async function requestRematch(roomCode: string): Promise<void> {
     }
 
     const now = getServerNow();
+    const gadgetsEnabled = Boolean(room.config.gadgetsEnabled);
     const resetPlayers: Record<string, Player> = {};
     for (const [id, player] of Object.entries(room.players ?? {})) {
       resetPlayers[id] = {
@@ -891,6 +1519,9 @@ export async function requestRematch(roomCode: string): Promise<void> {
         safeCuts: 0,
         explosions: 0,
         defusals: 0,
+        streak: 0,
+        maxStreak: 0,
+        gadgets: dealInitialGadgets(gadgetsEnabled),
       };
     }
 
@@ -898,8 +1529,11 @@ export async function requestRematch(roomCode: string): Promise<void> {
       1,
       deck[0],
       order[0],
-      room.config.turnSeconds,
-      now
+      room.config,
+      order,
+      now,
+      undefined,
+      null
     );
 
     return {
@@ -912,6 +1546,7 @@ export async function requestRematch(roomCode: string): Promise<void> {
       lastEvent: {
         type: 'round_start',
         byPlayerId: null,
+        modifier: firstRound.modifier,
         timestamp: now,
       },
     };
