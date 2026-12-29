@@ -76,8 +76,9 @@ type GuestAction =
   | { type: 'SEND_TAUNT'; playerId: string; text: string; ts: number };
 
 interface RetainedStatePayload {
-  room: RoomState;
-  hostNow: number;
+  room?: RoomState;
+  hostNow?: number;
+  error?: { targetPlayerId: string; message: string };
 }
 
 type RoomSubscriber = (room: RoomState | null, error?: string | null) => void;
@@ -87,6 +88,7 @@ let activeRoomCode: string | null = null;
 let mqttClient: MqttClient | null = null;
 let currentRoom: RoomState | null = null;
 let visibilityCleanup: (() => void) | null = null;
+let hostHeartbeatTimer: number | null = null;
 const subscribers = new Set<RoomSubscriber>();
 
 function stateTopic(code: string): string {
@@ -311,6 +313,10 @@ function adjustTimestampsForGuest(room: RoomState, hostNow: number): RoomState {
 }
 
 function cleanupConnection(): void {
+  if (hostHeartbeatTimer !== null) {
+    window.clearInterval(hostHeartbeatTimer);
+    hostHeartbeatTimer = null;
+  }
   if (visibilityCleanup) {
     visibilityCleanup();
     visibilityCleanup = null;
@@ -332,11 +338,15 @@ function attachVisibilityReconnect(client: MqttClient): void {
     visibilityCleanup();
   }
   const onVisible = () => {
-    if (document.visibilityState === 'visible' && !client.connected) {
-      try {
-        client.reconnect();
-      } catch {
-        // Ignore reconnect errors
+    if (document.visibilityState === 'visible') {
+      if (!client.connected) {
+        try {
+          client.reconnect();
+        } catch {
+          // Ignore reconnect errors
+        }
+      } else if (role === 'host' && currentRoom) {
+        broadcastFromHost();
       }
     }
   };
@@ -393,6 +403,14 @@ function sendGuestAction(action: GuestAction): void {
 
 // --- Host authoritative mutations ---
 
+function hostSendError(targetPlayerId: string, message: string): void {
+  if (!mqttClient || !activeRoomCode || !mqttClient.connected) return;
+  const payload: RetainedStatePayload = {
+    error: { targetPlayerId, message },
+  };
+  mqttClient.publish(stateTopic(activeRoomCode), JSON.stringify(payload), { qos: 1 });
+}
+
 function hostApplyJoin(playerId: string, playerName: string): void {
   if (!currentRoom) return;
 
@@ -405,7 +423,12 @@ function hostApplyJoin(playerId: string, playerName: string): void {
   }
 
   const playerCount = Object.keys(currentRoom.players).length;
-  if (playerCount >= 2 || currentRoom.status !== 'waiting') {
+  if (playerCount >= 2) {
+    hostSendError(playerId, 'Esa sala ya está llena.');
+    return;
+  }
+  if (currentRoom.status !== 'waiting') {
+    hostSendError(playerId, 'La partida ya ha empezado.');
     return;
   }
 
@@ -998,6 +1021,16 @@ function attachHostMessageHandler(client: MqttClient, roomCode: string): void {
 
   client.subscribe([aTopic, jTopic], { qos: 1 });
 
+  // Periodic heartbeat while waiting so guests always discover the room even without broker retain
+  if (hostHeartbeatTimer !== null) {
+    window.clearInterval(hostHeartbeatTimer);
+  }
+  hostHeartbeatTimer = window.setInterval(() => {
+    if (role === 'host' && currentRoom && currentRoom.status === 'waiting' && client.connected) {
+      broadcastFromHost();
+    }
+  }, 2500);
+
   client.on('reconnect', () => {
     client.subscribe([aTopic, jTopic], { qos: 1 });
     broadcastFromHost();
@@ -1146,14 +1179,20 @@ export async function p2pJoinRoom(
 
   await new Promise<void>((resolve, reject) => {
     let settled = false;
-    let joinedSent = false;
-    let optimisticTimer: number | null = null;
+    let retryInterval: number | null = null;
+
+    const clearTimers = () => {
+      window.clearTimeout(notFoundTimer);
+      if (retryInterval !== null) {
+        window.clearInterval(retryInterval);
+        retryInterval = null;
+      }
+    };
 
     const fail = (message: string) => {
       if (settled) return;
       settled = true;
-      window.clearTimeout(notFoundTimer);
-      if (optimisticTimer !== null) window.clearTimeout(optimisticTimer);
+      clearTimers();
       client.end(true);
       reject(new Error(message));
     };
@@ -1161,8 +1200,7 @@ export async function p2pJoinRoom(
     const succeed = (syncedRoom: RoomState) => {
       if (settled) return;
       settled = true;
-      window.clearTimeout(notFoundTimer);
-      if (optimisticTimer !== null) window.clearTimeout(optimisticTimer);
+      clearTimers();
       mqttClient = client;
       role = 'guest';
       activeRoomCode = normalized;
@@ -1171,9 +1209,22 @@ export async function p2pJoinRoom(
       resolve();
     };
 
+    const sendJoinPing = () => {
+      if (settled || !client.connected) return;
+      const joinMsg: GuestAction = {
+        type: 'JOIN',
+        playerId,
+        playerName: trimmedName,
+        ts: Date.now(),
+      };
+      const msgStr = JSON.stringify(joinMsg);
+      client.publish(aTopic, msgStr, { qos: 1 });
+      client.publish(jTopic, msgStr, { qos: 1, retain: true });
+    };
+
     const notFoundTimer = window.setTimeout(() => {
       fail('No encontramos esa sala. Revisa el código.');
-    }, 5500);
+    }, 8000);
 
     client.on('reconnect', () => {
       client.subscribe(sTopic, { qos: 1 });
@@ -1196,9 +1247,16 @@ export async function p2pJoinRoom(
       } catch {
         return;
       }
-      if (!parsed || !parsed.room) return;
+      if (!parsed) return;
 
-      const synced = adjustTimestampsForGuest(parsed.room, parsed.hostNow);
+      if (parsed.error && parsed.error.targetPlayerId === playerId) {
+        fail(parsed.error.message);
+        return;
+      }
+
+      if (!parsed.room) return;
+
+      const synced = adjustTimestampsForGuest(parsed.room, parsed.hostNow ?? Date.now());
 
       if (settled) {
         currentRoom = synced;
@@ -1209,69 +1267,31 @@ export async function p2pJoinRoom(
       const alreadyIn = Boolean(synced.players[playerId]);
       const count = Object.keys(synced.players).length;
 
-      if (!alreadyIn && count >= 2) {
-        fail('Esa sala ya está llena.');
-        return;
-      }
-      if (!alreadyIn && synced.status !== 'waiting') {
-        fail('La partida ya ha empezado.');
-        return;
-      }
-
       if (alreadyIn) {
         succeed(synced);
         return;
       }
 
-      if (!joinedSent) {
-        joinedSent = true;
-        const joinMsg: GuestAction = {
-          type: 'JOIN',
-          playerId,
-          playerName: trimmedName,
-          ts: Date.now(),
-        };
-        const msgStr = JSON.stringify(joinMsg);
-        // Publish both retained join (in case host is in WhatsApp) and live action
-        client.publish(jTopic, msgStr, { qos: 1, retain: true });
-        client.publish(aTopic, msgStr, { qos: 1 });
-
-        // If host is briefly backgrounded on mobile, still enter waiting room cleanly
-        optimisticTimer = window.setTimeout(() => {
-          if (!settled) {
-            const avatar = generateAvatar(Object.values(synced.players));
-            const optimisticRoom: RoomState = {
-              ...synced,
-              players: {
-                ...synced.players,
-                [playerId]: {
-                  id: playerId,
-                  name: trimmedName,
-                  avatarColor: avatar.avatarColor,
-                  avatarShape: avatar.avatarShape,
-                  isHost: false,
-                  connected: true,
-                  lastSeen: Date.now(),
-                  score: 0,
-                  safeCuts: 0,
-                  explosions: 0,
-                  defusals: 0,
-                  streak: 0,
-                  maxStreak: 0,
-                  gadgets: [],
-                },
-              },
-              playerOrder: synced.playerOrder.includes(playerId)
-                ? synced.playerOrder
-                : [...synced.playerOrder, playerId],
-            };
-            succeed(optimisticRoom);
-          }
-        }, 1600);
+      if (count >= 2) {
+        fail('Esa sala ya está llena.');
+        return;
       }
+      if (synced.status !== 'waiting') {
+        fail('La partida ya ha empezado.');
+        return;
+      }
+
+      // Room exists and has a slot open: ping host immediately to register us
+      sendJoinPing();
     });
 
-    client.subscribe(sTopic, { qos: 1 });
+    // Subscribe to state topic and immediately send active JOIN ping + periodic retries
+    client.subscribe(sTopic, { qos: 1 }, () => {
+      sendJoinPing();
+      retryInterval = window.setInterval(() => {
+        sendJoinPing();
+      }, 1200);
+    });
   });
 
   return { roomCode: normalized, playerId };
